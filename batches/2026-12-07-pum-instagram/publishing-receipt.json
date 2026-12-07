@@ -1,0 +1,137 @@
+{
+  "campaignId": "pum-instagram-2026",
+  "status": "scheduled_and_reconciled",
+  "verifiedAt": "2026-12-07T10:45:37.097Z",
+  "target": {
+    "handle": "pum_indonesia",
+    "service": "instagram",
+    "timezone": "Asia/Makassar",
+    "channelId": "6a977f85065799be466f19c3"
+  },
+  "publicationTimezone": "Asia/Makassar",
+  "publicationTime": "10:00",
+  "publicationWeekday": "Monday",
+  "scheduledCount": 10,
+  "finalReconciliation": {
+    "inspectedPosts": 83,
+    "matchedCampaignPosts": 10,
+    "wouldCreate": 0,
+    "missingOverdue": 0,
+    "exactCaptions": true,
+    "automaticFeedPosts": true,
+    "originalPngSha256Verified": true
+  },
+  "githubWorkflow": "https://github.com/awthedev-888/pum-content/actions/workflows/pum-buffer-mondays.yml",
+  "bufferQueue": "https://publish.buffer.com/channels/6a977f85065799be466f19c3/schedule",
+  "runs": {
+    "initialDryRun": 47802977147,
+    "liveScheduling": 47803128041,
+    "finalDryRun": 47803257784
+  },
+  "credential": {
+    "secretName": "BUFFER_API_KEY",
+    "storage": "GitHub encrypted repository Actions secret",
+    "expiresOn": "2027-03-07",
+    "scopes": [
+      "account:read",
+      "posts:read",
+      "posts:write",
+      "assets:read",
+      "assets:write"
+    ]
+  },
+  "brandStatus": "pending; publication explicitly authorised by user",
+  "futurePublicationConfirmed": false,
+  "posts": [
+    {
+      "id": "01",
+      "slug": "01-suara-pelanggan",
+      "dueAt": "2026-12-14T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/01-suara-pelanggan.png",
+      "imageSha256": "c2e671564088d10a4eebcef1b0636f3d813e1a4b64722ae8c097f1c7fba86439",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/01-suara-pelanggan.md",
+      "captionSha256": "225274e80e25542ac3853f6ad8e9c3deb931802957860997da2045c84a3091a0"
+    },
+    {
+      "id": "02",
+      "slug": "02-janji-merek",
+      "dueAt": "2026-12-21T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/02-janji-merek.png",
+      "imageSha256": "a3f92176968b79393223bd2eaa7abf903409356c014dae3426400ede75a04294",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/02-janji-merek.md",
+      "captionSha256": "46ba38892975bab6d2dc2b98ef8b47570bb5cd4aabe941bd46865771b6af31db"
+    },
+    {
+      "id": "03",
+      "slug": "03-kemasan-produk",
+      "dueAt": "2026-12-28T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/03-kemasan-produk.png",
+      "imageSha256": "5ad777645d46ce2f3e1020316e02b9919de8d621adafe06c6d468b577026639f",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/03-kemasan-produk.md",
+      "captionSha256": "e660922e74e6faa1727435e8ca6ef5dbf2ca5bd51dbe9a28876d50ddcbe5b226"
+    },
+    {
+      "id": "04",
+      "slug": "04-validasi-pasar",
+      "dueAt": "2027-01-04T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/04-validasi-pasar.png",
+      "imageSha256": "1c26624bb5d7c6820eb8b6d8fc911c21dba2fb676cd269018948886880d6f110",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/04-validasi-pasar.md",
+      "captionSha256": "1cec2e35094feb23667b01bc5dcc885d6e2257b55dbef71c3e01d6b829ad000f"
+    },
+    {
+      "id": "05",
+      "slug": "05-stok-tertata",
+      "dueAt": "2027-01-11T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/05-stok-tertata.png",
+      "imageSha256": "1ada122cf4b8678698a3e7466965ac6c13515479a251e58555c8b44c6f16b89c",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/05-stok-tertata.md",
+      "captionSha256": "4e29ef6b6be08847a8d3eab5cc6c1de09fc4b75682a47942b95dfb104039455f"
+    },
+    {
+      "id": "06",
+      "slug": "06-pemasok-alternatif",
+      "dueAt": "2027-01-18T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/06-pemasok-alternatif.png",
+      "imageSha256": "1f0599305181af53877a27dd68aead98daf17eb6e158115b5c84a43f2587373c",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/06-pemasok-alternatif.md",
+      "captionSha256": "c51f70e99bf1667d19ceb10cd3ba664ed236d2e7e145aff01db2605872e39290"
+    },
+    {
+      "id": "07",
+      "slug": "07-efisiensi-energi",
+      "dueAt": "2027-01-25T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/07-efisiensi-energi.png",
+      "imageSha256": "9da1fa609a83481593323cf4069ffaf1f14c0b8c4b78b77e9db478490808a55f",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/07-efisiensi-energi.md",
+      "captionSha256": "9f8fed80cc3aa9c74c5b5fbb1b6a172c036d4f9d94c415b58cde676a7dc71e95"
+    },
+    {
+      "id": "08",
+      "slug": "08-pembukuan-usaha",
+      "dueAt": "2027-02-01T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/08-pembukuan-usaha.png",
+      "imageSha256": "3ca9c3666983053bc995829059e83f2cb0d9bb87f5d033f3cfc235b0378bdcee",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/08-pembukuan-usaha.md",
+      "captionSha256": "e0b68367a670edd439e237177bebf87146fbb02c0961886fb9a6d167f45c5647"
+    },
+    {
+      "id": "09",
+      "slug": "09-akses-pelanggan",
+      "dueAt": "2027-02-08T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/09-akses-pelanggan.png",
+      "imageSha256": "5d10ef0eb944864a33c6f986efecad0c50b7abf4b3a21e649f7604193baea854",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/09-akses-pelanggan.md",
+      "captionSha256": "5c1dcf4160bacacd837c8361a8051bc6d7e69b552acbbbaec96133faeafc6632"
+    },
+    {
+      "id": "10",
+      "slug": "10-perawatan-alat",
+      "dueAt": "2027-02-15T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/10-perawatan-alat.png",
+      "imageSha256": "1a2bcf7cd8aa8ded4cafb9ec4431e9e48e2ab9bf56a08292c8ddc77edbd55142",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/10-perawatan-alat.md",
+      "captionSha256": "a53dd47378ec4f6141e7c11360c57af8b64fc2df58bb58218479197fff6b3364"
+    }
+  ]
+}
