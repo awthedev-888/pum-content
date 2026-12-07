@@ -49,4 +49,12 @@ Verified against the current official documentation on 7 December 2026:
 - [Rate limits](https://developers.buffer.com/guides/api-limits.html)
 - [GraphQL reference](https://developers.buffer.com/reference.md)
 
-Deployment, credential creation, live scheduling and resulting Buffer post IDs must be verified separately. This document describes the implementation and does not claim that activation has occurred.
+## Activation verified — 7 December 2026
+
+The campaign is active on `main`. The user-approved Buffer key is stored only as the encrypted repository secret `BUFFER_API_KEY`, with the five scopes listed above and expiry 7 March 2027.
+
+- [Initial dry run](https://github.com/awthedev-888/pum-content/actions/runs/47802977147): inspected 73 historical posts; planned all ten, with no conflicts.
+- [Live scheduling](https://github.com/awthedev-888/pum-content/actions/runs/47803128041): confirmed all ten automatic feed posts with exact captions and custom dates.
+- [Final dry run](https://github.com/awthedev-888/pum-content/actions/runs/47803257784): inspected 83 posts; verified all ten existing image/caption/date matches, including original image bytes; would create zero additional posts.
+
+Buffer's refreshed publishing interface shows ten queued posts and Makassar timezone. See the [verification report](../../docs/superpowers/verification/2026-12-07-pum-buffer.md) and [activation receipt](../../batches/2026-12-07-pum-instagram/publishing-receipt.json). These confirm scheduling; future publication remains dependent on Buffer's connected Instagram account.
