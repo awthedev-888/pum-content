@@ -229,7 +229,7 @@ def main():
             result = render_image(post)
 
             mock_quote.assert_called_once()
-            mock_instance.render.assert_called_once_with(post.template_data)
+            mock_instance.render.assert_called_once_with(post.template_data, photo=None)
             mock_instance.save.assert_called_once()
             if "pum_post_" not in result:
                 errors.append(
@@ -252,7 +252,7 @@ def main():
             result = render_image(post)
 
             mock_tips.assert_called_once()
-            mock_instance.render.assert_called_once_with(post.template_data)
+            mock_instance.render.assert_called_once_with(post.template_data, photo=None)
             mock_instance.save.assert_called_once()
             if "pum_post_" not in result:
                 errors.append(
@@ -275,7 +275,7 @@ def main():
             result = render_image(post)
 
             mock_impact.assert_called_once()
-            mock_instance.render.assert_called_once_with(post.template_data)
+            mock_instance.render.assert_called_once_with(post.template_data, photo=None)
             mock_instance.save.assert_called_once()
             if "pum_post_" not in result:
                 errors.append(
