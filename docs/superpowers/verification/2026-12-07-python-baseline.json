@@ -1,0 +1,81 @@
+{
+  "method": "Standalone script tests with no dotenv credentials and socket network disabled",
+  "results": [
+    {
+      "test": "test_base_template.py",
+      "exit_code": 0,
+      "summary": [
+        "=== All BaseTemplate smoke tests passed (15/15) ==="
+      ]
+    },
+    {
+      "test": "test_brand_config.py",
+      "exit_code": 0,
+      "summary": [
+        "=== All brand asset checks passed ==="
+      ]
+    },
+    {
+      "test": "test_content_generator.py",
+      "exit_code": 0,
+      "summary": [
+        "12/12 checks passed (1 skipped)",
+        "All offline checks passed!"
+      ]
+    },
+    {
+      "test": "test_email_sender.py",
+      "exit_code": 0,
+      "summary": [
+        "Email Sender Tests: 27/27 passed",
+        "All tests passed!"
+      ]
+    },
+    {
+      "test": "test_main.py",
+      "exit_code": 0,
+      "summary": [
+        "Main Pipeline Tests: 12/12 passed",
+        "All tests passed!"
+      ]
+    },
+    {
+      "test": "test_pillars.py",
+      "exit_code": 0,
+      "summary": [
+        "All 8 checks passed"
+      ]
+    },
+    {
+      "test": "test_research_aggregator.py",
+      "exit_code": 0,
+      "summary": [
+        "10/10 checks passed",
+        "All offline checks passed!"
+      ]
+    },
+    {
+      "test": "test_research_inputs.py",
+      "exit_code": 0,
+      "summary": [
+        "10/10 checks passed",
+        "All offline checks passed!"
+      ]
+    },
+    {
+      "test": "test_research_scraper.py",
+      "exit_code": 0,
+      "summary": [
+        "10/10 checks passed (1 skipped)",
+        "All offline checks passed!"
+      ]
+    },
+    {
+      "test": "test_templates.py",
+      "exit_code": 0,
+      "summary": [
+        "10/10 template checks passed"
+      ]
+    }
+  ]
+}
