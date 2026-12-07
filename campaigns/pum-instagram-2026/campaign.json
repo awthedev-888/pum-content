@@ -1,0 +1,117 @@
+{
+  "campaignId": "pum-instagram-2026",
+  "target": {
+    "handle": "pum_indonesia",
+    "service": "instagram",
+    "timezone": "Asia/Makassar",
+    "channelId": "6a977f85065799be466f19c3"
+  },
+  "queueLimit": 10,
+  "brandStatus": "pending",
+  "publicationAuthorization": {
+    "date": "2026-12-07",
+    "scope": "User authorised scheduling these ten existing review drafts to @pum_indonesia through Buffer and GitHub Actions; this is not brand verification."
+  },
+  "posts": [
+    {
+      "id": "01",
+      "slug": "01-suara-pelanggan",
+      "dueAt": "2026-12-14T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/01-suara-pelanggan.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/01-suara-pelanggan.md",
+      "imageSha256": "c2e671564088d10a4eebcef1b0636f3d813e1a4b64722ae8c097f1c7fba86439",
+      "captionSha256": "225274e80e25542ac3853f6ad8e9c3deb931802957860997da2045c84a3091a0",
+      "altText": "Ilustrasi pemilik usaha keramik mendengarkan pelanggan yang menunjukkan sebuah cangkir."
+    },
+    {
+      "id": "02",
+      "slug": "02-janji-merek",
+      "dueAt": "2026-12-21T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/02-janji-merek.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/02-janji-merek.md",
+      "imageSha256": "a3f92176968b79393223bd2eaa7abf903409356c014dae3426400ede75a04294",
+      "captionSha256": "46ba38892975bab6d2dc2b98ef8b47570bb5cd4aabe941bd46865771b6af31db",
+      "altText": "Ilustrasi penjual pakaian menyerahkan kemeja kepada pelanggan di toko kecil."
+    },
+    {
+      "id": "03",
+      "slug": "03-kemasan-produk",
+      "dueAt": "2026-12-28T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/03-kemasan-produk.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/03-kemasan-produk.md",
+      "imageSha256": "5ad777645d46ce2f3e1020316e02b9919de8d621adafe06c6d468b577026639f",
+      "captionSha256": "e660922e74e6faa1727435e8ca6ef5dbf2ca5bd51dbe9a28876d50ddcbe5b226",
+      "altText": "Ilustrasi pengusaha memeriksa mangkuk keramik dan kemasan pelindungnya."
+    },
+    {
+      "id": "04",
+      "slug": "04-validasi-pasar",
+      "dueAt": "2027-01-04T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/04-validasi-pasar.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/04-validasi-pasar.md",
+      "imageSha256": "1c26624bb5d7c6820eb8b6d8fc911c21dba2fb676cd269018948886880d6f110",
+      "captionSha256": "1cec2e35094feb23667b01bc5dcc885d6e2257b55dbef71c3e01d6b829ad000f",
+      "altText": "Ilustrasi dua pelaku usaha mendengarkan calon pelanggan yang mencoba contoh tas kain."
+    },
+    {
+      "id": "05",
+      "slug": "05-stok-tertata",
+      "dueAt": "2027-01-11T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/05-stok-tertata.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/05-stok-tertata.md",
+      "imageSha256": "1ada122cf4b8678698a3e7466965ac6c13515479a251e58555c8b44c6f16b89c",
+      "captionSha256": "4e29ef6b6be08847a8d3eab5cc6c1de09fc4b75682a47942b95dfb104039455f",
+      "altText": "Ilustrasi dua anggota tim menghitung stok dan memeriksa catatan di rak usaha."
+    },
+    {
+      "id": "06",
+      "slug": "06-pemasok-alternatif",
+      "dueAt": "2027-01-18T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/06-pemasok-alternatif.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/06-pemasok-alternatif.md",
+      "imageSha256": "1f0599305181af53877a27dd68aead98daf17eb6e158115b5c84a43f2587373c",
+      "captionSha256": "c51f70e99bf1667d19ceb10cd3ba664ed236d2e7e145aff01db2605872e39290",
+      "altText": "Ilustrasi dua pelaku usaha roti berdiskusi dengan pemasok mengenai bahan produksi."
+    },
+    {
+      "id": "07",
+      "slug": "07-efisiensi-energi",
+      "dueAt": "2027-01-25T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/07-efisiensi-energi.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/07-efisiensi-energi.md",
+      "imageSha256": "9da1fa609a83481593323cf4069ffaf1f14c0b8c4b78b77e9db478490808a55f",
+      "captionSha256": "9f8fed80cc3aa9c74c5b5fbb1b6a172c036d4f9d94c415b58cde676a7dc71e95",
+      "altText": "Ilustrasi dua pengusaha di ruang jahit mengamati meter energi dan peralatan kerja."
+    },
+    {
+      "id": "08",
+      "slug": "08-pembukuan-usaha",
+      "dueAt": "2027-02-01T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/08-pembukuan-usaha.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/08-pembukuan-usaha.md",
+      "imageSha256": "3ca9c3666983053bc995829059e83f2cb0d9bb87f5d033f3cfc235b0378bdcee",
+      "captionSha256": "e0b68367a670edd439e237177bebf87146fbb02c0961886fb9a6d167f45c5647",
+      "altText": "Ilustrasi dua pelaku usaha merapikan bukti transaksi dan buku catatan."
+    },
+    {
+      "id": "09",
+      "slug": "09-akses-pelanggan",
+      "dueAt": "2027-02-08T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/09-akses-pelanggan.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/09-akses-pelanggan.md",
+      "imageSha256": "5d10ef0eb944864a33c6f986efecad0c50b7abf4b3a21e649f7604193baea854",
+      "captionSha256": "5c1dcf4160bacacd837c8361a8051bc6d7e69b552acbbbaec96133faeafc6632",
+      "altText": "Ilustrasi pemilik kafe menyambut pelanggan pengguna kursi roda di pintu masuk dengan jalur landai."
+    },
+    {
+      "id": "10",
+      "slug": "10-perawatan-alat",
+      "dueAt": "2027-02-15T02:00:00.000Z",
+      "imagePath": "batches/2026-12-07-pum-instagram/images/10-perawatan-alat.png",
+      "captionPath": "batches/2026-12-07-pum-instagram/captions/10-perawatan-alat.md",
+      "imageSha256": "1a2bcf7cd8aa8ded4cafb9ec4431e9e48e2ab9bf56a08292c8ddc77edbd55142",
+      "captionSha256": "a53dd47378ec4f6141e7c11360c57af8b64fc2df58bb58218479197fff6b3364",
+      "altText": "Ilustrasi dua rekan usaha memeriksa mesin tertutup dan catatan perawatan di bengkel kayu."
+    }
+  ]
+}

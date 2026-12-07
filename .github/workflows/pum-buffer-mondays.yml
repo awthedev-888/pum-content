@@ -1,0 +1,65 @@
+name: PUM Buffer Mondays
+
+on:
+  pull_request:
+  push:
+  schedule:
+    # Monday 10:15 WITA. Buffer publishes the queued posts at 10:00 WITA.
+    - cron: '15 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Read-only reconciliation; do not upload or schedule posts'
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pum-buffer-mondays
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate PUM campaign
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check campaign script
+        run: node --check scripts/refill-pum-buffer.mjs
+      - name: Test campaign safeguards without network access
+        run: node --test tests/refill-pum-buffer.test.mjs
+      - name: Validate source files without Buffer credentials
+        run: node scripts/refill-pum-buffer.mjs --validate-only
+      - name: Validate explicitly authorised review drafts
+        run: python3 scripts/validate_batch.py batches/2026-12-07-pum-instagram --expected 10 --allow-drafts
+
+  refill:
+    name: Reconcile PUM Buffer queue
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile the ten original posts
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRY_RUN: ${{ github.event_name != 'schedule' && inputs.dry_run && 'true' || 'false' }}
+        run: node scripts/refill-pum-buffer.mjs

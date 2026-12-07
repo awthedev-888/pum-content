@@ -1,0 +1,44 @@
+[
+  {
+    "file": "brand/logos/PUM_logo-donkergroen-rgb.png",
+    "source": "/Users/anitawulandari/Downloads/PUM Brand Kit/PUM_logo-donkergroen-rgb.png",
+    "sha256": "56ee6fcbee088dcbbda8b4f6becc5bba72b6b9002c61393191a7696c7e485651",
+    "verified_date": "2026-12-07"
+  },
+  {
+    "file": "brand/logos/PUM_logo-slogan-alternatief-wit-rgb_1.png",
+    "source": "/Users/anitawulandari/Downloads/PUM Brand Kit/PUM_logo-slogan-alternatief-wit-rgb_1.png",
+    "sha256": "cd0f859925106a4c6c46f803d9cf4a6b7ca54026038993e9c485d8005637547b",
+    "verified_date": "2026-12-07"
+  },
+  {
+    "file": "brand/templates/PUM_social_1080x1350_sjabloon_01.svg",
+    "source": "/Users/anitawulandari/Downloads/PUM Brand Kit/PUM_social_1080x1350_sjabloon_01.svg",
+    "sha256": "a9bb736501b5614114e3db2329567a583691641dfa78144a6393d68ffffffe17",
+    "verified_date": "2026-12-07"
+  },
+  {
+    "file": "brand/templates/PUM_social_1080x1350_sjabloon_02.svg",
+    "source": "/Users/anitawulandari/Downloads/PUM Brand Kit/PUM_social_1080x1350_sjabloon_02.svg",
+    "sha256": "099ecd8d1a2b0ee28b2bd347c26b9dfc2140e09c76298f3e65a7faac0fb63e6a",
+    "verified_date": "2026-12-07"
+  },
+  {
+    "file": "brand/templates/PUM_social_1080x1350_sjabloon_09.svg",
+    "source": "/Users/anitawulandari/Downloads/PUM Brand Kit/PUM_social_1080x1350_sjabloon_09.svg",
+    "sha256": "69a29f6097110c0c2bf057d041f27e2ae242fbcfd711f351ce08a8d10b7f53de",
+    "verified_date": "2026-12-07"
+  },
+  {
+    "file": "brand/templates/PUM_social_scribbles_donkergroen.svg",
+    "source": "/Users/anitawulandari/Downloads/PUM Brand Kit/PUM_social_scribbles_donkergroen.svg",
+    "sha256": "d1e1f8d3cf9ccbdc0e307316f46f4d1f01ef4d7341bc4110e9e326d272791a47",
+    "verified_date": "2026-12-07"
+  },
+  {
+    "file": "brand/templates/PUM_social_scribbles_oranje.svg",
+    "source": "/Users/anitawulandari/Downloads/PUM Brand Kit/PUM_social_scribbles_oranje.svg",
+    "sha256": "ba82739104cb3d849575dc29fd04eafbf98ad9a2b306a1bd7c30b612de02c454",
+    "verified_date": "2026-12-07"
+  }
+]
