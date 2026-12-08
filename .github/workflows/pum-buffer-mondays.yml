@@ -24,6 +24,8 @@ concurrency:
 jobs:
   validate:
     name: Validate PUM campaign
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -37,16 +39,22 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check campaign script
-        run: node --check scripts/refill-pum-buffer.mjs
+        run: |
+          node --check scripts/refill-pum-buffer.mjs
+          node --check scripts/record-pum-workflow-run.mjs
       - name: Test campaign safeguards without network access
-        run: node --test tests/refill-pum-buffer.test.mjs
+        run: node --test tests/*.test.mjs
       - name: Validate source files without Buffer credentials
         run: node scripts/refill-pum-buffer.mjs --validate-only
-      - name: Validate explicitly authorised review drafts
+      - name: Validate the original ten authorised review drafts
         run: python3 scripts/validate_batch.py batches/2026-12-07-pum-instagram --expected 10 --allow-drafts
+      - name: Validate the thirty additional authorised review drafts
+        run: python3 scripts/validate_batch.py batches/2026-12-07-pum-instagram-30 --expected 30 --allow-drafts
 
   refill:
     name: Reconcile PUM Buffer queue
+    permissions:
+      contents: read
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: validate
     runs-on: ubuntu-latest
@@ -58,8 +66,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Reconcile the ten original posts
+      - name: Reconcile four finite rounds of ten posts
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           DRY_RUN: ${{ github.event_name != 'schedule' && inputs.dry_run && 'true' || 'false' }}
         run: node scripts/refill-pum-buffer.mjs
+
+  journal:
+    name: Record actual weekly execution
+    if: >-
+      always() && github.repository == 'awthedev-888/pum-content' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+    needs: [validate, refill]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record validation and reconciliation outcomes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || (inputs.dry_run && 'true' || 'false') }}
+          VALIDATE_RESULT: ${{ needs.validate.result }}
+          REFILL_RESULT: ${{ needs.refill.result }}
+        run: node scripts/record-pum-workflow-run.mjs

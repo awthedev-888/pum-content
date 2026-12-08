@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const script = path.join(root, 'scripts/refill-pum-buffer.mjs');
-const dates = ['2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25', '2027-02-01', '2027-02-08', '2027-02-15'];
+const dates = Array.from({ length: 40 }, (_, index) => new Date(Date.parse('2026-12-14T02:00:00Z') + index * 604800000).toISOString().slice(0, 10));
 const before = new Date('2026-12-07T06:00:00Z');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const api = () => import('../scripts/refill-pum-buffer.mjs');
@@ -20,7 +20,13 @@ function campaign() {
     queueLimit: 10, brandStatus: 'pending',
     posts: dates.map((date, index) => {
       const id = String(index + 1).padStart(2, '0');
-      return { id, slug: `${id}-topic`, dueAt: `${date}T02:00:00.000Z`, text: `Caption ${id} untuk usaha.`, imagePath: `batches/2026-12-07-pum-instagram/images/${id}-topic.png`, captionPath: `batches/2026-12-07-pum-instagram/captions/${id}-topic.md`, imageSha256: String(index).padStart(64, 'a'), captionSha256: 'b'.repeat(64), altText: `Ilustrasi ${id}` };
+      const batch = index < 10 ? '2026-12-07-pum-instagram' : '2026-12-07-pum-instagram-30';
+      const imageBytes = Buffer.alloc(46);
+      Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex').copy(imageBytes);
+      imageBytes.writeUInt32BE(1080, 16); imageBytes.writeUInt32BE(1350, 20); imageBytes[29] = index;
+      Buffer.from('0000000049454e44ae426082', 'hex').copy(imageBytes, 34);
+      const text = `Caption ${id} untuk usaha.`;
+      return { id, slug: `${id}-topic`, dueAt: `${date}T02:00:00.000Z`, text, imageBytes, captionBytes: Buffer.from(`${text}\n`), imagePath: `batches/${batch}/images/${id}-topic.png`, captionPath: `batches/${batch}/captions/${id}-topic.md`, imageSha256: hash(imageBytes), captionSha256: hash(`${text}\n`), altText: `Ilustrasi ${id}` };
     }),
   };
 }
@@ -61,52 +67,62 @@ function fakeFetch({ channels = [channel()], pages = [[]], create, upload, media
   return { calls, fetchImpl };
 }
 
-test('offline CLI validates all ten actual source images and captions without a token', () => {
-  const result = spawnSync(process.execPath, [script, '--validate-only'], { cwd: root, encoding: 'utf8', env: { PATH: process.env.PATH } });
+async function sourceFixture(t, change = () => {}) {
+  const temp = await mkdtemp(path.join(tmpdir(), 'pum-source-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const spec = campaign();
+  for (const post of spec.posts) {
+    for (const key of ['imagePath', 'captionPath']) {
+      const destination = path.join(temp, post[key]);
+      await mkdir(path.dirname(destination), { recursive: true });
+      await writeFile(destination, key === 'imagePath' ? post.imageBytes : `${post.text}\n`);
+    }
+    delete post.text; delete post.imageBytes; delete post.captionBytes;
+  }
+  await change(spec, temp);
+  await mkdir(path.join(temp, 'campaigns/pum-instagram-2026'), { recursive: true });
+  await writeFile(path.join(temp, 'campaigns/pum-instagram-2026/campaign.json'), JSON.stringify(spec));
+  return realpath(temp);
+}
+
+test('offline CLI validates all forty fixture source pairs without a token', async t => {
+  const temp = await sourceFixture(t);
+  await mkdir(path.join(temp, 'scripts'), { recursive: true });
+  const fixtureScript = path.join(temp, 'scripts/refill-pum-buffer.mjs');
+  await writeFile(fixtureScript, await readFile(script));
+  const result = spawnSync(process.execPath, [fixtureScript, '--validate-only'], { cwd: temp, encoding: 'utf8', env: { PATH: process.env.PATH } });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Validated 10/);
+  assert.match(result.stdout, /Validated 40/);
 });
 
-test('campaign fixes ten Mondays at 10:00 Makassar and preserves all caption bytes', async () => {
+test('campaign fixes forty Mondays and pairs both batches without changing source bytes', async t => {
   const { loadCampaign } = await api();
-  const loaded = await loadCampaign({ root });
-  assert.deepEqual(loaded.posts.map(p => p.dueAt), dates.map(d => `${d}T02:00:00.000Z`));
+  const temp = await sourceFixture(t);
+  const loaded = await loadCampaign({ root: temp });
+  assert.equal(loaded.posts.length, 40);
+  assert.deepEqual([loaded.posts[0].dueAt, loaded.posts[9].dueAt, loaded.posts[10].dueAt, loaded.posts[19].dueAt, loaded.posts[20].dueAt, loaded.posts[29].dueAt, loaded.posts[30].dueAt, loaded.posts[39].dueAt], ['2026-12-14T02:00:00.000Z', '2027-02-15T02:00:00.000Z', '2027-02-22T02:00:00.000Z', '2027-04-26T02:00:00.000Z', '2027-05-03T02:00:00.000Z', '2027-07-05T02:00:00.000Z', '2027-07-12T02:00:00.000Z', '2027-09-13T02:00:00.000Z']);
   for (const post of loaded.posts) {
-    assert.equal(post.text, (await readFile(path.join(root, post.captionPath), 'utf8')).trim());
+    assert.equal(post.text, (await readFile(path.join(temp, post.captionPath), 'utf8')).trim());
     assert.equal(hash(post.imageBytes), post.imageSha256);
     assert.equal(post.imageBytes.readUInt32BE(16), 1080);
     assert.equal(post.imageBytes.readUInt32BE(20), 1350);
   }
-  assert.equal(loaded.brandStatus, 'pending');
 });
 
-test('changed image bytes, missing caption, mismatched pairing and wrong dimensions stop source validation', async t => {
+test('changed image bytes, missing caption, mismatched pairing and wrong dimensions stop all forty source validation', async t => {
   const { loadCampaign } = await api();
-  for (const defect of ['hash', 'missing', 'pairing', 'dimensions']) await t.test(defect, async () => {
-    const temp = await mkdtemp(path.join(tmpdir(), 'pum-source-'));
-    try {
-      const spec = JSON.parse(await readFile(path.join(root, 'campaigns/pum-instagram-2026/campaign.json'), 'utf8'));
-      for (const post of spec.posts) {
-        for (const key of ['imagePath', 'captionPath']) {
-          const dest = path.join(temp, post[key]);
-          await mkdir(path.dirname(dest), { recursive: true });
-          await writeFile(dest, await readFile(path.join(root, post[key])));
-        }
-      }
-      const first = spec.posts[0];
-      if (defect === 'hash') await writeFile(path.join(temp, first.imagePath), 'changed');
-      if (defect === 'missing') await rm(path.join(temp, first.captionPath));
-      if (defect === 'pairing') first.captionPath = spec.posts[1].captionPath;
+  for (const defect of ['hash', 'missing', 'pairing', 'dimensions']) await t.test(defect, async t => {
+    const temp = await sourceFixture(t, async (spec, temp) => {
+      const last = spec.posts[39];
+      if (defect === 'hash') await writeFile(path.join(temp, last.imagePath), 'changed');
+      if (defect === 'missing') await rm(path.join(temp, last.captionPath));
+      if (defect === 'pairing') last.captionPath = spec.posts[38].captionPath;
       if (defect === 'dimensions') {
-        const bytes = await readFile(path.join(temp, first.imagePath));
-        bytes.writeUInt32BE(900, 16);
-        first.imageSha256 = hash(bytes);
-        await writeFile(path.join(temp, first.imagePath), bytes);
+        const bytes = await readFile(path.join(temp, last.imagePath)); bytes.writeUInt32BE(900, 16);
+        last.imageSha256 = hash(bytes); await writeFile(path.join(temp, last.imagePath), bytes);
       }
-      await mkdir(path.join(temp, 'campaigns/pum-instagram-2026'), { recursive: true });
-      await writeFile(path.join(temp, 'campaigns/pum-instagram-2026/campaign.json'), JSON.stringify(spec));
-      await assert.rejects(loadCampaign({ root: temp }), /hash|missing|ENOENT|pair|dimensions|PNG/i);
-    } finally { await rm(temp, { recursive: true, force: true }); }
+    });
+    await assert.rejects(loadCampaign({ root: temp }), /hash|missing|ENOENT|pair|dimensions|PNG/i);
   });
 });
 
@@ -118,17 +134,17 @@ test('campaign rejects altered dates, duplicates, target changes and extra entri
   }
 });
 
-test('reconciliation is idempotent across all ten existing automatic posts', async () => {
+test('reconciliation is idempotent across forty sent posts and a complete first scheduled round', async () => {
   const { selectPostsToCreate } = await api();
   const c = campaign();
-  assert.equal(selectPostsToCreate({ campaign: c, existingPosts: c.posts.map(p => existing(p)), now: before }).planned.length, 0);
-  assert.equal(selectPostsToCreate({ campaign: c, existingPosts: c.posts.map(p => existing(p, { status: 'sent' })), now: new Date('2027-02-16') }).planned.length, 0);
+  assert.equal(selectPostsToCreate({ campaign: c, existingPosts: c.posts.slice(0, 10).map(p => existing(p)), now: before }).planned.length, 0);
+  assert.equal(selectPostsToCreate({ campaign: c, existingPosts: c.posts.map(p => existing(p, { status: 'sent' })), now: new Date('2027-09-14') }).planned.length, 0);
 });
 
 test('capacity includes unrelated queued and sending posts', async () => {
   const { selectPostsToCreate } = await api();
   const other = Array.from({ length: 9 }, (_, n) => ({ id: `other-${n}`, dueAt: '2027-03-01T00:00:00Z', text: `Unrelated ${n}`, status: n ? 'scheduled' : 'sending' }));
-  assert.deepEqual(selectPostsToCreate({ campaign: campaign(), existingPosts: other, now: before }).planned.map(p => p.id), ['01']);
+  assert.deepEqual(selectPostsToCreate({ campaign: campaign(), existingPosts: other, now: before }).planned.map(p => p.id), []);
   other.push({ id: 'other-10', status: 'scheduled', text: 'Different', dueAt: null });
   assert.equal(selectPostsToCreate({ campaign: campaign(), existingPosts: other, now: before }).planned.length, 0);
 });
@@ -137,8 +153,8 @@ test('missing overdue entries are reported and never caught up or replaced', asy
   const { selectPostsToCreate } = await api();
   const result = selectPostsToCreate({ campaign: campaign(), existingPosts: [], now: new Date('2026-12-14T02:15:00Z') });
   assert.deepEqual(result.expired.map(p => p.id), ['01']);
-  assert.equal(result.planned[0].id, '02');
-  assert.equal(selectPostsToCreate({ campaign: campaign(), existingPosts: [], now: new Date('2027-02-16') }).planned.length, 0);
+  assert.equal(result.planned.length, 0);
+  assert.equal(selectPostsToCreate({ campaign: campaign(), existingPosts: [], now: new Date('2027-09-14') }).planned.length, 0);
 });
 
 test('same caption at another date, occupied slot, duplicates, failures and reminders block before writes', async () => {
@@ -157,8 +173,8 @@ test('edited captions and Stories cannot be accepted as the authorised feed post
 });
 
 test('a matching caption and date with different image bytes fails before any writes', async () => {
-  const { BufferClient, runRefill, loadCampaign } = await api();
-  const c = await loadCampaign({ root });
+  const { BufferClient, runRefill } = await api();
+  const c = campaign();
   const wire = fakeFetch({ pages: [[existing(c.posts[0], { channelId: c.target.channelId })]], mediaBytes: c.posts[1].imageBytes });
   const client = new BufferClient({ token: 'secret', ...wire });
   await assert.rejects(runRefill({ client, campaign: c, dryRun: false, now: before, clock: () => before }), /hash|image|review/i);
@@ -166,10 +182,9 @@ test('a matching caption and date with different image bytes fails before any wr
 });
 
 test('a live upload crossing its deadline never creates a late post', async () => {
-  const { BufferClient, runRefill, loadCampaign } = await api();
-  const c = await loadCampaign({ root });
-  const unrelated = Array.from({ length: 9 }, (_, i) => ({ id: `unrelated-${i}`, channelId: c.target.channelId, text: `Other ${i}`, dueAt: '2027-03-01T00:00:00Z', status: 'scheduled' }));
-  const wire = fakeFetch({ pages: [unrelated] });
+  const { BufferClient, runRefill } = await api();
+  const c = campaign();
+  const wire = fakeFetch();
   let reads = 0;
   const result = await runRefill({ client: new BufferClient({ token: 'secret', ...wire }), campaign: c, dryRun: false, now: before, clock: () => new Date(reads++ ? '2026-12-14T02:00:01Z' : '2026-12-14T01:59:59Z') });
   assert.equal(result.created.length, 0);
@@ -206,17 +221,17 @@ test('all history pages are inspected including wrong-date captions beyond the f
 });
 
 test('read-only dry run makes no upload or create mutation', async () => {
-  const { BufferClient, runRefill, loadCampaign } = await api();
+  const { BufferClient, runRefill } = await api();
   const wire = fakeFetch(), client = new BufferClient({ token: 'secret', ...wire });
-  const result = await runRefill({ client, campaign: await loadCampaign({ root }), dryRun: true, now: before });
+  const result = await runRefill({ client, campaign: campaign(), dryRun: true, now: before });
   assert.equal(result.planned.length, 10);
   assert.equal(result.created.length, 0);
   assert.ok(wire.calls.every(c => c.url === 'https://api.buffer.com' && !JSON.parse(c.options.body).query.includes('mutation')));
 });
 
 test('file upload transmits original bytes using tus and create attaches the returned asset ID', async () => {
-  const { BufferClient, loadCampaign } = await api();
-  const c = await loadCampaign({ root }), p = c.posts[0], wire = fakeFetch();
+  const { BufferClient } = await api();
+  const c = campaign(), p = c.posts[0], wire = fakeFetch();
   const client = new BufferClient({ token: 'secret', ...wire });
   const asset = await client.uploadImage({ organizationId: 'org-pum', post: p });
   const result = await client.createScheduledImagePost({ channelId: 'channel-pum', post: p, assetId: asset.id });
@@ -229,8 +244,8 @@ test('file upload transmits original bytes using tus and create attaches the ret
 });
 
 test('a full live refill creates ten exact posts and a repeat verifies ten originals without writes', async () => {
-  const { BufferClient, runRefill, loadCampaign } = await api();
-  const c = await loadCampaign({ root }), assets = new Map(), queued = [];
+  const { BufferClient, runRefill } = await api();
+  const c = campaign(), assets = new Map(), queued = [];
   const wire = fakeFetch({
     upload: options => {
       const id = `uploaded-${assets.size + 1}`;
@@ -245,8 +260,8 @@ test('a full live refill creates ten exact posts and a repeat verifies ten origi
   });
   const result = await runRefill({ client: new BufferClient({ token: 'secret', ...wire }), campaign: c, dryRun: false, now: before, clock: () => before });
   assert.equal(result.created.length, 10);
-  assert.deepEqual(queued.map(p => p.dueAt), dates.map(d => `${d}T02:00:00.000Z`));
-  assert.deepEqual(queued.map(p => p.text), c.posts.map(p => p.text));
+  assert.deepEqual(queued.map(p => p.dueAt), dates.slice(0, 10).map(d => `${d}T02:00:00.000Z`));
+  assert.deepEqual(queued.map(p => p.text), c.posts.slice(0, 10).map(p => p.text));
   assert.equal(assets.size, 10);
   const repeatWire = fakeFetch({ pages: [queued], mediaBytes: url => assets.get(url.split('/').at(-1)) });
   const repeat = await runRefill({ client: new BufferClient({ token: 'secret', ...repeatWire }), campaign: c, dryRun: true, now: before });
@@ -259,8 +274,8 @@ test('a full live refill creates ten exact posts and a repeat verifies ten origi
 });
 
 test('partial failure records the first confirmed post and never continues to the third', async () => {
-  const { BufferClient, runRefill, loadCampaign } = await api();
-  const c = await loadCampaign({ root });
+  const { BufferClient, runRefill } = await api();
+  const c = campaign();
   let creates = 0;
   const wire = fakeFetch({ create: input => {
     if (++creates === 2) return json({ data: { createPost: { message: 'Remote private message is not logged' } } });
@@ -277,11 +292,11 @@ test('partial failure records the first confirmed post and never continues to th
 });
 
 test('a timeout after upload or create is not retried and later entries are untouched', async () => {
-  const { BufferClient, runRefill, loadCampaign } = await api();
+  const { BufferClient, runRefill } = await api();
   for (const phase of ['upload', 'create']) {
     const wire = fakeFetch({ [phase]: async () => { throw new Error('timeout with secret should never escape'); } });
     const client = new BufferClient({ token: 'secret', ...wire });
-    await assert.rejects(runRefill({ client, campaign: await loadCampaign({ root }), dryRun: false, now: before, clock: () => before }), error => {
+    await assert.rejects(runRefill({ client, campaign: campaign(), dryRun: false, now: before, clock: () => before }), error => {
       assert.equal(error.failedCampaignId, '01');
       assert.match(error.message, /uncertain|review/i);
       assert.ok(!error.message.includes('secret'));
@@ -293,8 +308,8 @@ test('a timeout after upload or create is not retried and later entries are unto
 });
 
 test('failed or processing upload and non-scheduled create results fail clearly', async () => {
-  const { BufferClient, loadCampaign } = await api();
-  const post = (await loadCampaign({ root })).posts[0];
+  const { BufferClient } = await api();
+  const post = (campaign()).posts[0];
   for (const status of ['failed', 'processing']) {
     const client = new BufferClient({ token: 'secret', ...fakeFetch({ upload: () => json({ id: 'asset', status, type: 'image', mimeType: 'image/png' }, 201) }) });
     await assert.rejects(client.uploadImage({ organizationId: 'org-pum', post }), /ready|review/i);
@@ -311,4 +326,80 @@ test('rate limits and malformed pagination stop without replaying requests or le
   assert.equal(calls, 1);
   const broken = new BufferClient({ token: 'secret', fetchImpl: async () => json({ data: { posts: { edges: [], pageInfo: { hasNextPage: true, endCursor: null } } } }) });
   await assert.rejects(broken.listPosts({ organizationId: 'org', channelId: 'channel-pum' }), /pagination|cursor/i);
+});
+
+// These tests catch a vacancy-based refiller advancing rounds without ten proven sends.
+test('the next round starts only after ten successful sends and ten free queue slots', async () => {
+  const { selectPostsToCreate } = await api();
+  const c = campaign();
+  const sent = c.posts.slice(0, 10).map(p => existing(p, { status: 'sent' }));
+  const now = new Date('2027-02-15T02:15:00Z');
+  for (let free = 0; free < 10; free++) {
+    const unrelated = Array.from({ length: 10 - free }, (_, i) => ({ id: `other-${i}`, text: `Other ${i}`, dueAt: null, status: i ? 'scheduled' : 'sending' }));
+    assert.deepEqual(selectPostsToCreate({ campaign: c, existingPosts: [...sent, ...unrelated], now }).planned, [], `${free} slots must wait`);
+  }
+  assert.deepEqual(selectPostsToCreate({ campaign: c, existingPosts: sent, now }).planned.map(p => p.id), ['11', '12', '13', '14', '15', '16', '17', '18', '19', '20']);
+  const notAllSent = sent.map((p, i) => i === 9 ? { ...p, status: 'sending' } : p);
+  assert.equal(selectPostsToCreate({ campaign: c, existingPosts: notAllSent, now }).planned.length, 0);
+});
+
+test('round boundaries advance exactly one fixed group of ten and stop after forty', async () => {
+  const { selectPostsToCreate } = await api();
+  const c = campaign();
+  for (const [count, now, ids] of [
+    [0, before, ['01', '10']],
+    [10, new Date('2027-02-15T02:15:00Z'), ['11', '20']],
+    [20, new Date('2027-04-26T02:15:00Z'), ['21', '30']],
+    [30, new Date('2027-07-05T02:15:00Z'), ['31', '40']],
+  ]) {
+    const result = selectPostsToCreate({ campaign: c, existingPosts: c.posts.slice(0, count).map(p => existing(p, { status: 'sent' })), now });
+    assert.equal(result.planned.length, 10); assert.equal(result.planned[0].id, ids[0]); assert.equal(result.planned[9].id, ids[1]);
+  }
+  assert.equal(selectPostsToCreate({ campaign: c, existingPosts: c.posts.map(p => existing(p, { status: 'sent' })), now: new Date('2027-09-14') }).planned.length, 0);
+});
+
+test('empty queues and deleted or missing predecessors never count as successful sends', async () => {
+  const { selectPostsToCreate } = await api();
+  const c = campaign(), now = new Date('2027-02-15T02:15:00Z');
+  for (const existingPosts of [[], c.posts.slice(0, 9).map(p => existing(p, { status: 'sent' }))]) {
+    const result = selectPostsToCreate({ campaign: c, existingPosts, now });
+    assert.equal(result.planned.length, 0); assert.ok(result.expired.some(p => p.id === '10'));
+  }
+});
+
+test('future-round scheduled posts, drafts and errors fail closed before a predecessor finishes', async () => {
+  const { selectPostsToCreate } = await api();
+  const c = campaign();
+  for (const status of ['scheduled', 'sending', 'sent', 'draft', 'error', 'needs_approval']) {
+    assert.throws(() => selectPostsToCreate({ campaign: c, existingPosts: [existing(c.posts[10], { status })], now: before }), /future|round|status|review/i);
+  }
+});
+
+test('a partial current round recovers only its missing future entries with enough capacity', async () => {
+  const { selectPostsToCreate } = await api();
+  const c = campaign(), now = new Date('2027-02-15T02:15:00Z');
+  const prior = c.posts.slice(0, 10).map(p => existing(p, { status: 'sent' }));
+  const partial = c.posts.slice(10, 13).map(p => existing(p));
+  assert.deepEqual(selectPostsToCreate({ campaign: c, existingPosts: [...prior, ...partial], now }).planned.map(p => p.id), ['14', '15', '16', '17', '18', '19', '20']);
+  const other = { id: 'unrelated', status: 'scheduled', text: 'Other', dueAt: null };
+  assert.equal(selectPostsToCreate({ campaign: c, existingPosts: [...prior, ...partial, other], now }).planned.length, 0);
+  assert.equal(selectPostsToCreate({ campaign: c, existingPosts: [...prior, ...partial], now: new Date('2027-03-15T02:15:00Z') }).planned.length, 0);
+});
+
+test('the fortieth image is checked before even the first Buffer API read', async () => {
+  const { runRefill } = await api();
+  const c = campaign(); c.posts[39].imageBytes = Buffer.from('changed');
+  let calls = 0;
+  const client = { discoverInstagramChannel() { calls++; throw new Error('must not read'); } };
+  await assert.rejects(runRefill({ client, campaign: c, now: before }), /hash|PNG|image/i);
+  assert.equal(calls, 0);
+});
+
+test('the fortieth loaded caption cannot be edited before the first Buffer API read', async () => {
+  const { runRefill } = await api();
+  const c = campaign(); c.posts[39].text = 'A changed caption.';
+  let calls = 0;
+  const client = { discoverInstagramChannel() { calls++; throw new Error('must not read'); } };
+  await assert.rejects(runRefill({ client, campaign: c, now: before }), /caption|hash/i);
+  assert.equal(calls, 0);
 });

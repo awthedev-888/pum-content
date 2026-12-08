@@ -1,0 +1,431 @@
+{
+  "checked_date": "2026-12-08",
+  "method": "Individual full-size 1080x1350 and phone-size 360x450 visual inspection; records are bound to the exact final PNG SHA-256",
+  "posts": [
+    {
+      "slug": "11-harga-menghargai-proses",
+      "final_sha256": "9fdcea665a968fa5fa67212175b6bae6bf1ebab3695f39dfbca335bb2e8cd786",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Headline spelling matches reviewed copy; two lines fit generous margins.",
+        "One coherent ceramics scene; generated notebook contains no readable text; authentic original PUM logo placed separately without distortion.",
+        "Portrait artwork remains intentionally narrower than the full canvas to retain the complete scene and original proportions; main action and headline readable at 360px."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi dua perajin keramik meninjau cangkir dan buku catatan di meja kerja.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "12-janji-waktu",
+      "final_sha256": "180fc05d66f3944e89b14a96a3309c2f0e060a36d4f6f71d53be9ebd4cd472c6",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Two-line headline, exact Indonesian spelling, clear safe margins.",
+        "Furniture maker and customer review a blank calendar beside one chair; no fabricated readable calendar text.",
+        "Complete scene retained at native proportions; headline, central chair and discussion remain clear on phone."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi pembuat furnitur menunjukkan kalender sederhana kepada pelanggan di samping satu kursi kayu.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "13-foto-produk-jujur",
+      "final_sha256": "d6bb0f9db837495b274469ef92b24b5787e79d6f8f0b733d5c4c943676fe84bc",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Two-line headline, exact Indonesian spelling, clear white-on-teal contrast.",
+        "One photographer and one basket; phone screen consistently depicts the same product, with no generated interface wording or logo.",
+        "Intended over-shoulder framing preserved; basket, action and CTA clear at phone size."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi pengusaha memotret tas anyaman dengan ponsel di dekat jendela; produk yang sama terlihat pada layar.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "14-ukuran-yang-jelas",
+      "final_sha256": "8968f15e99be44deff2ddf9312e9857ba68671905e74c23eec8782a329d76da2",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Two-line headline, exact Indonesian spelling and safe margins.",
+        "One shirt is measured by two business partners; tape has ticks without invented numerals or readable text.",
+        "Natural overhead scene, clear product and main action at phone size; original PUM logo unobstructed."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi penjahit mengukur satu kemeja dengan pita ukur di meja bersama rekannya.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "15-katalog-ringkas",
+      "final_sha256": "e17fad6b589028ce47b44060aae133a890d643efff3e0e0f30db4dd8b397f9e5",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and clear safe margins.",
+        "One entrepreneur presents a tablet catalogue and spice jars; product tiles belong to the screen within one coherent scene, not a collage of posts; no readable invented text.",
+        "Central catalogue action, headline, CTA and original logo remain legible on phone."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi pemilik usaha rempah menggunakan katalog pada tablet di samping tiga stoples rempah.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "16-akun-usaha-aman",
+      "final_sha256": "7bb3271c9aa762506fa03bd0048671d9bff79bfeaf32bb32533ae81d7f684083",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact single-line headline; strong white-on-teal contrast and safe margins.",
+        "Two colleagues at one laptop with a simple padlock symbol; no generated login text or imitation logo.",
+        "Main action and security symbol clear at phone size; native artwork proportions and full intended frame retained."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi dua rekan usaha di depan laptop yang menampilkan simbol gembok.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "17-cadangan-data",
+      "final_sha256": "7d2440f202ad3de5943b4bc98018f1abf6505916455c71deee2d9f39ada855fc",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and safe margins.",
+        "One print-business owner uses an external drive connected to a laptop; no readable generated text.",
+        "Drive, laptop and business context visible on phone; original logo and CTA unobstructed."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi pemilik percetakan menggunakan laptop yang terhubung ke media penyimpanan terpisah.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "18-data-pelanggan",
+      "final_sha256": "9455549a8e046264f74b2cd3fcee5a4a15f685e1d6ea78b1b6ae1cabb01d6b89",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline with safe margins.",
+        "Florist closes a laptop while a colleague prepares flowers; no personal data or invented readable text is depicted.",
+        "Main laptop action and privacy message readable at phone size; original logo and CTA intact."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi pemilik toko bunga menutup laptop sementara rekannya menata buket di sampingnya.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "19-periksa-pembayaran",
+      "final_sha256": "ee2fd10b3d516980ddc1c9f219adcb993a948cce492910ff74b827225ec97748",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact three-line headline fits within the header with ample bottom clearance and strong contrast.",
+        "Cashier checks a phone with customer present; no fake payment amount, success message or other generated wording.",
+        "Phone-view headline, action, CTA and original logo clear; one coherent café scene."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi kasir kedai memeriksa ponsel di hadapan pelanggan; isi layar tidak ditampilkan.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "20-serah-terima-pesanan",
+      "final_sha256": "4d2ac8c71eb1a70d62f5be9710f51e01dc96b68e533fb027a70a7446e9a29660",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and safe margins.",
+        "Shop owner and courier complete one parcel handover; clipboard has no readable fabricated receipt or signature.",
+        "Parcel and checking action clear on phone; all intended composition retained without distortion."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi pemilik usaha memegang paket tertutup sementara kurir memeriksa papan catatan.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "21-alur-ruang-kerja",
+      "final_sha256": "734d0f0d80511fa64a3825896dfa3a2c949e2bab15d9dfffeeda3d9675409045",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline, ample spacing and safe margins.",
+        "Two capable partners inspect a ceramics workspace with a clear aisle and ordered shelves; single coherent scene.",
+        "Workspace and central pottery action readable on phone; no headline, CTA or logo clipping."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi dua rekan di ruang produksi keramik dengan meja kerja, jalur kosong, dan rak yang tertata.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "22-kapasitas-realistis",
+      "final_sha256": "fc57f1da7e8c7791c0b926ce1e2d413e576fc3f8ffbb519a9da4daf3634ca5f6",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline with strong white-on-teal contrast.",
+        "Two bakers review a blank planning calendar beside bread; calendar is one contextual prop, with no fabricated numbers or text.",
+        "Main planning action clear at phone size; image proportions and intended framing retained."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi dua pembuat roti meninjau kalender kosong di samping loyang roti.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "23-rapat-singkat",
+      "final_sha256": "3d492dc8aad7d9b9a5dd1a18e937890c7b9ab38007887f692dee01712828c84f",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and safe margins.",
+        "Three workshop colleagues discuss a clipboard before one blank task board; board cards contain no invented words.",
+        "Meeting focus, headline, CTA and original PUM logo remain clear on phone."
+      ],
+      "brand_status": "pending",
+      "alt_text": "Ilustrasi tiga rekan bengkel berdiskusi dengan papan catatan dan papan tugas tanpa tulisan.",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "24-peran-yang-jelas",
+      "final_sha256": "60aa25f3f1abad37934a7cd242cc41bf50160a998bb6f82c14641190a069a6d8",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and safe margins.",
+        "Three café colleagues hold simple role-symbol cards around one table; cards are scene props without generated words or logos.",
+        "Role discussion, headline, CTA and authentic original logo readable on phone."
+      ],
+      "alt_text": "Ilustrasi tiga rekan kafe berdiskusi di satu meja sambil memegang kartu bergambar cangkir, toko, dan pengeras suara.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "25-panduan-rekan-baru",
+      "final_sha256": "c7b1453309f0e4b748fd616e58d2ac23eec2ceb33430ed802320619e74456d84",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline with strong contrast and safe margins.",
+        "A bicycle mechanic shows a younger colleague an illustrated guide and organised tools; no invented text or logo.",
+        "One coherent onboarding scene clear on phone; no composition distortion or typography clipping."
+      ],
+      "alt_text": "Ilustrasi dua rekan bengkel sepeda meninjau panduan bergambar dan peralatan yang tertata.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "26-saran-dari-tim",
+      "final_sha256": "3092491410d1354246ca94a7a718c587c204d6a0bbef424152059af0952aff76",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and safe margins.",
+        "Basket maker shares an observation about tools while a colleague listens; one coherent work-floor conversation.",
+        "Craft and discussion remain clear on phone; headline, CTA and original logo unobstructed."
+      ],
+      "alt_text": "Ilustrasi perajin anyaman menunjukkan letak alat di meja kepada rekan yang mendengarkan.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "27-belajar-dari-kesalahan",
+      "final_sha256": "2317fbc5ac6981efa0ac49530c49eca5a770ed3cbf375196c128e46cee61ab59",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline, safe margins and strong contrast.",
+        "Two print-business colleagues calmly inspect one abstract printed sheet; no fictional report, numbers, blame gesture or generated wording.",
+        "Sheet, discussion, headline and CTA clear on phone; original logo intact."
+      ],
+      "alt_text": "Ilustrasi dua rekan percetakan membahas satu hasil cetak bergambar abstrak di meja kerja.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "28-spesifikasi-pembelian",
+      "final_sha256": "4206c0bf19ded4f4aff1352f60028fef918b6080ed32c48c1ec2c095e2bc4475",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and generous safe margins.",
+        "Two textile-business partners compare fabric with a symbolic checklist; marks are simple lines and boxes, without invented specifications or claims.",
+        "Fabric and checklist action clear on phone; native proportions retained."
+      ],
+      "alt_text": "Ilustrasi dua rekan usaha membandingkan kain dengan lembar spesifikasi bergambar kotak dan garis sederhana.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "29-masukan-ke-pemasok",
+      "final_sha256": "1800eff9ea2ec70605c95be2a413fb075fc5f67141ebde058bb6448a472470d2",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline, including unbroken spelling of ditindaklanjuti, within safe margins.",
+        "Two business partners inspect a sample of beans while one takes notes; notebook has no readable fabricated project data.",
+        "Main sample and conversation readable on phone; original logo and CTA unobstructed."
+      ],
+      "alt_text": "Ilustrasi dua rekan memeriksa contoh biji-bijian di meja sambil membuat catatan.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "30-rujukan-usaha",
+      "final_sha256": "70b1610cae7c120ead941e887754ffe92359afb3b615215a16a6f1adc4d739b2",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact three-line headline fits header with generous clearance.",
+        "Three business partners discuss one illustrated handshake card with simple service symbols on the table; no institution is impersonated or named.",
+        "Discussion, card, headline and CTA clear on phone; original PUM logo separately placed."
+      ],
+      "alt_text": "Ilustrasi tiga pelaku usaha mendiskusikan kartu bergambar jabat tangan dan simbol layanan di satu meja.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "31-tindak-lanjut-pameran",
+      "final_sha256": "6cf4e788f60112428ae123d3c5d2982abcc18a92fa0b7941d992c7471c06b99a",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and safe margins.",
+        "Entrepreneur takes notes at one craft exhibition booth; business cards and notebook are blank with no fabricated contacts.",
+        "Exhibition context, note-taking action, headline and authentic logo readable on phone."
+      ],
+      "alt_text": "Ilustrasi pengusaha kerajinan menulis catatan di stan pameran dengan kartu kosong dan produk anyaman.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "32-cerita-asal-produk",
+      "final_sha256": "ddb677d2d8dfae9c86ccdea028e08389bf8f09a696f97e2f48b1cb1ed67b8266",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and safe margins.",
+        "Weaver discusses yarn and woven fabric with a customer beside one loom; no invented provenance label or certification.",
+        "Fabric and yarn context clear on phone; all typography and original PUM logo intact."
+      ],
+      "alt_text": "Ilustrasi perajin menunjukkan benang dan kain tenun kepada pelanggan di dekat alat tenun.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "33-klaim-lingkungan",
+      "final_sha256": "0e473722a6a373fb50b6ea6d6cf2e0ccb86c0584909950c62a20ae13f966598b",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact single-line headline and safe margins.",
+        "Two craft-business partners review a blank ledger beside a woven container; no invented environmental figures, certifications or green labels.",
+        "Review action, headline and original logo readable on phone; full intended scene retained."
+      ],
+      "alt_text": "Ilustrasi dua rekan usaha kerajinan meninjau buku catatan kosong di samping wadah anyaman.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "34-kemasan-kembali",
+      "final_sha256": "b2eaab0350febb3eadd97f41463b66154b366ae9edb61d818592d557121f452a",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline with strong contrast and safe margins.",
+        "One reusable empty crate passes between two business partners; no fabricated recycling label or environmental result.",
+        "Crate and return action remain clear at phone size; typography and original logo intact."
+      ],
+      "alt_text": "Ilustrasi dua rekan menyerahkan peti kosong untuk dipakai kembali di depan tempat usaha.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "35-ritme-musiman",
+      "final_sha256": "e59501702d9d0a82d396406ca5c068e41035e929fc0a1848ec2ebb5b59eb092c",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "findings": [
+        "Exact two-line headline and safe margins.",
+        "Two hospitality-business colleagues review a blank calendar at a reception counter; no invented dates, sales or occupancy data.",
+        "Calendar-planning action and hospitality setting clear on phone; original PUM logo unobstructed."
+      ],
+      "alt_text": "Ilustrasi dua rekan usaha meninjau kalender kosong di meja resepsionis.",
+      "brand_status": "pending",
+      "checked_date": "2026-12-07"
+    },
+    {
+      "slug": "36-bahasa-layanan",
+      "final_sha256": "dcd226dbc1e0db6801afc99199148a9f1753efff963aa20f4bacaad52f2fd9eb",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "checked_date": "2026-12-08",
+      "reviewer": "root",
+      "findings": [
+        "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
+        "One coherent local-guide scene; symbolic map contains no fabricated place names or PUM documentation.",
+        "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
+      ],
+      "alt_text": "Ilustrasi pemandu menjelaskan peta bergambar kepada dua pengunjung.",
+      "brand_status": "pending"
+    },
+    {
+      "slug": "37-beda-pandangan",
+      "final_sha256": "cd67693cb6e2b1330f54cbb8eea1a84b1f4ac39e0213d6f352fd65fbb775072c",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "checked_date": "2026-12-08",
+      "reviewer": "root",
+      "findings": [
+        "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
+        "Two equal partners discuss pictorial planning sheets within one scene; no legible fabricated business figures.",
+        "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
+      ],
+      "alt_text": "Ilustrasi dua rekan usaha makanan membahas dua pilihan rencana di satu meja.",
+      "brand_status": "pending"
+    },
+    {
+      "slug": "38-pertanyaan-untuk-expert",
+      "final_sha256": "0e0073c7a12372557dcf089beaca2b6a494f6a2b4d8c52973bb20822cf0c660a",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "checked_date": "2026-12-08",
+      "reviewer": "root",
+      "findings": [
+        "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
+        "Respectful discussion and notebook are hypothetical; no actual expert identity or programme outcome is represented.",
+        "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
+      ],
+      "alt_text": "Ilustrasi pengusaha menulis pertanyaan di buku saat berdiskusi dengan penasihat berpengalaman.",
+      "brand_status": "pending"
+    },
+    {
+      "slug": "39-coba-hasil-belajar",
+      "final_sha256": "b6c69c3a999d0307dfd13a61578b5824fa067defac92af43c1c38351916fca87",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "checked_date": "2026-12-08",
+      "reviewer": "root",
+      "findings": [
+        "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
+        "Packing-station trial is a single coherent action; hands, tape dispenser and notebook are plausible and unbranded.",
+        "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
+      ],
+      "alt_text": "Ilustrasi dua rekan mencoba penataan alat perekat di meja pengemasan sambil mencatat pengamatan.",
+      "brand_status": "pending"
+    },
+    {
+      "slug": "40-tujuan-kolaborasi",
+      "final_sha256": "0fb35a13957dff7511c65270bc4db19560d708906c02030179af66f9f6e396bc",
+      "full_size": "passed",
+      "phone_size": "passed",
+      "checked_date": "2026-12-08",
+      "reviewer": "root",
+      "findings": [
+        "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
+        "Equal partners plan one symbolic goal; no named client, real expert, certification or fabricated project record.",
+        "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
+      ],
+      "alt_text": "Ilustrasi pengusaha dan penasihat berdiskusi setara sambil menyusun tujuan dengan kartu bergambar sasaran.",
+      "brand_status": "pending"
+    }
+  ]
+}
