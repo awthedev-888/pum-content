@@ -15,6 +15,10 @@ GitHub reconciles on Mondays at 10:15 WITA, after Buffer's 10:00 publication. Su
 
 `manifest.json`, `image-prompts.json`, `generation-records.json`, `composition-report.json`, `visual-qa.json`, `qa-report.md`, `research-sources.md` and `editorial-plan.md` document the production. Full native originals and phone previews remain in the local `work/` directory; curated GitHub/ZIP delivery excludes that directory and does not redistribute font files.
 
-**Brand status remains pending.** The original PUM logo and social-export palette are verified. Current Canva heading-font approval and full guidelines remain unavailable; see the QA report. The user's request authorises this publication workflow and does not certify full brand compliance.
+**Brand status is verified within the user-approved available Canva kit scope.** Palette, available Heading/Bold and CTA font families, and original logo identity match. No corrective image edit was identified. Unavailable written rules for logo placement, illustration and Instagram typography hierarchy remain documented limits; full external-policy compliance is not claimed.
 
 The user-approved replacement Buffer key expires **8 December 2027** and is stored as the encrypted GitHub Actions secret `BUFFER_API_KEY`, with the same five limited scopes. Fresh authenticated dry and live checks passed on 8 December 2026: ten original posts matched, no duplicate posts were created, and the thirty new posts wait for their eligible rounds. See [publishing verification](publishing-verification.md) and [campaign receipt](campaign-receipt.json).
+
+## Current Canva audit — 8 December 2026
+
+**Brand status: verified against the available official Canva kit**, explicitly accepted by the user as the final reference on 8 December 2026. All existing images match its verified palette, available Heading/Bold and CTA font families, and authentic logo. No image or schedule change was needed. Unavailable written logo-placement, illustration and social-typography rules remain documented limits; full external-policy compliance is not claimed. See [current brand audit](brand-audit.md) and [per-post evidence](brand-audit.json).

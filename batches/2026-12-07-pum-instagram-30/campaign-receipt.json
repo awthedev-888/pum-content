@@ -60,7 +60,7 @@
   },
   "currentKeyExpiresOn": "2027-12-08",
   "credentialApproval": "approved-2026-12-08",
-  "brandStatus": "pending",
+  "brandStatus": "verified",
   "futurePublicationConfirmed": false,
   "credentialStatus": "active-and-verified",
   "credentialName": "PUM four rounds - GitHub Actions",
@@ -75,5 +75,8 @@
   "createdKeyExpiresOn": "2027-12-08",
   "secretUpdateConfirmed": true,
   "secretUpdatedAt": "2026-12-08T09:03:00+08:00",
-  "latestJournalRecordedAt": "2026-12-08T01:06:21.071Z"
+  "latestJournalRecordedAt": "2026-12-08T01:06:21.071Z",
+  "brandVerificationScope": "user-approved-available-official-canva-kit",
+  "brandVerifiedOn": "2026-12-08",
+  "brandAudit": "brand-audit.json"
 }

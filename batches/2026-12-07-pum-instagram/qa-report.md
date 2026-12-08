@@ -64,3 +64,7 @@ Validator memeriksa struktur dan status yang dicatat; bukan bukti otomatis keben
 
 ## Sebelum publikasi
 Verifikasi font heading dan panduan terkini dari Canva, termasuk palet sosial, aturan ilustrasi dan clear space. Render ulang bila spesifikasi yang disetujui berbeda. Tidak ada post yang diterbitkan, dijadwalkan atau dikirim. Tidak ada desain Canva existing yang dimodifikasi.
+
+## Canva verification update — 8 December 2026
+
+The scoped brand review is complete against the available official Canva kit, explicitly accepted by the user as the final reference on 8 December. Current palette, available Heading/Bold and CTA font families, and authentic logo match. Earlier pending findings in this production report are superseded within that approved scope. Unavailable written logo-placement, illustration and Instagram typography rules remain documented limits. All image bytes and prior visual-review findings remain unchanged. See [current brand audit](brand-audit.md) and [per-post evidence](brand-audit.json).

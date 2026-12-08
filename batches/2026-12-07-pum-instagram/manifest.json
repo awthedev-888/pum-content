@@ -2,7 +2,7 @@
   "batch": "2026-12-07-pum-instagram",
   "created_date": "2026-12-07",
   "timezone": "Asia/Makassar",
-  "status": "brand-pending review drafts",
+  "status": "verified-against-user-approved-canva-kit",
   "posts": [
     {
       "id": "01",
@@ -45,12 +45,15 @@
         1350
       ],
       "final_sha256": "c2e671564088d10a4eebcef1b0636f3d813e1a4b64722ae8c097f1c7fba86439",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi pemilik usaha keramik mendengarkan pelanggan yang menunjukkan sebuah cangkir.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "02",
@@ -93,12 +96,15 @@
         1350
       ],
       "final_sha256": "a3f92176968b79393223bd2eaa7abf903409356c014dae3426400ede75a04294",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi penjual pakaian menyerahkan kemeja kepada pelanggan di toko kecil.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "03",
@@ -141,12 +147,15 @@
         1350
       ],
       "final_sha256": "5ad777645d46ce2f3e1020316e02b9919de8d621adafe06c6d468b577026639f",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi pengusaha memeriksa mangkuk keramik dan kemasan pelindungnya.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "04",
@@ -189,12 +198,15 @@
         1350
       ],
       "final_sha256": "1c26624bb5d7c6820eb8b6d8fc911c21dba2fb676cd269018948886880d6f110",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi dua pelaku usaha mendengarkan calon pelanggan yang mencoba contoh tas kain.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "05",
@@ -236,12 +248,15 @@
         1350
       ],
       "final_sha256": "1ada122cf4b8678698a3e7466965ac6c13515479a251e58555c8b44c6f16b89c",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi dua anggota tim menghitung stok dan memeriksa catatan di rak usaha.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "06",
@@ -283,12 +298,15 @@
         1350
       ],
       "final_sha256": "1f0599305181af53877a27dd68aead98daf17eb6e158115b5c84a43f2587373c",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi dua pelaku usaha roti berdiskusi dengan pemasok mengenai bahan produksi.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "07",
@@ -330,12 +348,15 @@
         1350
       ],
       "final_sha256": "9da1fa609a83481593323cf4069ffaf1f14c0b8c4b78b77e9db478490808a55f",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi dua pengusaha di ruang jahit mengamati meter energi dan peralatan kerja.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "08",
@@ -378,12 +399,15 @@
         1350
       ],
       "final_sha256": "3ca9c3666983053bc995829059e83f2cb0d9bb87f5d033f3cfc235b0378bdcee",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi dua pelaku usaha merapikan bukti transaksi dan buku catatan.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "09",
@@ -428,12 +452,15 @@
         1350
       ],
       "final_sha256": "5d10ef0eb944864a33c6f986efecad0c50b7abf4b3a21e649f7604193baea854",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi pemilik kafe menyambut pelanggan pengguna kursi roda di pintu masuk dengan jalur landai.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "10",
@@ -476,12 +503,18 @@
         1350
       ],
       "final_sha256": "1a2bcf7cd8aa8ded4cafb9ec4431e9e48e2ab9bf56a08292c8ddc77edbd55142",
-      "brand_status": "pending",
-      "brand_note": "Original local logo/social palette verified; current Canva heading font and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "alt_text": "Ilustrasi dua rekan usaha memeriksa mesin tertutup dan catatan perawatan di bengkel kayu.",
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     }
-  ]
+  ],
+  "brand_verification": "../../brand/brand-audit-2026-12-08.json",
+  "brand_verification_scope": "user-approved-available-official-canva-kit",
+  "brand_scope_approved_date": "2026-12-08"
 }

@@ -1,6 +1,6 @@
 # PUM Indonesia — 10 post baru
 
-**Draft untuk tinjauan internal, 7 Desember2026.** Sepuluh gambar1080 × 1350 dibuat dari sepuluh generasi artwork independen. Verifikasi brand lengkap masih tertunda; lihat [laporan QA](qa-report.md).
+**Brand terverifikasi terhadap Brand Kit Canva PUM yang disetujui pengguna sebagai acuan final, 8 Desember 2026.** Sepuluh gambar1080 × 1350 tetap berasal dari sepuluh generasi artwork independen. Batas panduan tertulis yang belum tersedia dicatat pada [audit brand](brand-audit.md); kepatuhan penuh terhadap aturan di luar kit tidak diklaim.
 
 | No | Gambar | Caption | Sumber |
 |---|---|---|---|
@@ -22,4 +22,8 @@
 - [Referensi brand dan batas verifikasi](sources/brand-reference.md)
 - [Laporan QA](qa-report.md)
 
-Artwork asli, bukti ukuran ponsel dan skrip komposisi tetap disimpan dalam work/ di workspace. ZIP pengiriman berisi final, caption dan dokumen pendukung; font dan folder kerja tidak disertakan. Semua visual adalah ilustrasi editorial, bukan dokumentasi proyek nyata. Tidak ada publikasi atau penjadwalan.
+Artwork asli, bukti ukuran ponsel dan skrip komposisi tetap disimpan dalam work/ di workspace. ZIP pengiriman berisi final, caption dan dokumen pendukung; font dan folder kerja tidak disertakan. Semua visual adalah ilustrasi editorial, bukan dokumentasi proyek nyata. Pada produksi awal belum ada publikasi atau penjadwalan. Sesudahnya, atas permintaan pengguna, sepuluh post dijadwalkan di Buffer untuk Senin 14 Desember 2026–15 Februari 2027 pukul 10.00 WITA; audit brand ini tidak mengubah jadwal tersebut.
+
+## Current Canva audit — 8 December 2026
+
+**Brand status: verified against the available official Canva kit**, explicitly accepted by the user as the final reference on 8 December 2026. All existing images match its verified palette, available Heading/Bold and CTA font families, and authentic logo. No image or schedule change was needed. Unavailable written logo-placement, illustration and social-typography rules remain documented limits; full external-policy compliance is not claimed. See [current brand audit](brand-audit.md) and [per-post evidence](brand-audit.json).

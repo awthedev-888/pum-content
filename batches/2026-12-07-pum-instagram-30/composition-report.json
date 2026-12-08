@@ -6,8 +6,8 @@
     "orange": "#FF8538",
     "white": "#FFFFFF"
   },
-  "brand_status": "pending",
-  "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+  "brand_status": "verified",
+  "brand_note": "Verified against the user-approved available Canva kit on 8 December 2026. Palette, font families/Bold style and authentic logo pixels match. Unavailable full-policy rules remain documented limits; no rendered bytes changed.",
   "visual_qa": "See manifest and work/visual-qa.json for hash-bound individual review",
   "posts": [
     {
@@ -120,7 +120,7 @@
       "final_sha256": "9fdcea665a968fa5fa67212175b6bae6bf1ebab3695f39dfbca335bb2e8cd786",
       "source_sha256": "6982a83b28364dbff9bbb9935d140132a7f2d932b10f54218f3938dd6240b044",
       "phone_preview": "work/phone-previews/11-harga-menghargai-proses.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Headline spelling matches reviewed copy; two lines fit generous margins.",
         "One coherent ceramics scene; generated notebook contains no readable text; authentic original PUM logo placed separately without distortion.",
@@ -237,7 +237,7 @@
       "final_sha256": "180fc05d66f3944e89b14a96a3309c2f0e060a36d4f6f71d53be9ebd4cd472c6",
       "source_sha256": "3e9a19b5d69658e3336a7678a5c360cfd3f2d038c0846b217f8e307d6cc473bb",
       "phone_preview": "work/phone-previews/12-janji-waktu.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Two-line headline, exact Indonesian spelling, clear safe margins.",
         "Furniture maker and customer review a blank calendar beside one chair; no fabricated readable calendar text.",
@@ -354,7 +354,7 @@
       "final_sha256": "d6bb0f9db837495b274469ef92b24b5787e79d6f8f0b733d5c4c943676fe84bc",
       "source_sha256": "ad79d204fd1310a2d2e18c951e8e58d0eb7b30d21d3fdb9dea888ab680d7d6dd",
       "phone_preview": "work/phone-previews/13-foto-produk-jujur.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Two-line headline, exact Indonesian spelling, clear white-on-teal contrast.",
         "One photographer and one basket; phone screen consistently depicts the same product, with no generated interface wording or logo.",
@@ -471,7 +471,7 @@
       "final_sha256": "8968f15e99be44deff2ddf9312e9857ba68671905e74c23eec8782a329d76da2",
       "source_sha256": "504590aedd57ba07eeaafe04fcc4ed7a70319397c137dec2df15edfa718523e6",
       "phone_preview": "work/phone-previews/14-ukuran-yang-jelas.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Two-line headline, exact Indonesian spelling and safe margins.",
         "One shirt is measured by two business partners; tape has ticks without invented numerals or readable text.",
@@ -588,7 +588,7 @@
       "final_sha256": "e17fad6b589028ce47b44060aae133a890d643efff3e0e0f30db4dd8b397f9e5",
       "source_sha256": "f28255100d6bf0c739c1a0d85c4f144720b151af14a41add64a86d77fd861b8d",
       "phone_preview": "work/phone-previews/15-katalog-ringkas.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and clear safe margins.",
         "One entrepreneur presents a tablet catalogue and spice jars; product tiles belong to the screen within one coherent scene, not a collage of posts; no readable invented text.",
@@ -698,7 +698,7 @@
       "final_sha256": "7bb3271c9aa762506fa03bd0048671d9bff79bfeaf32bb32533ae81d7f684083",
       "source_sha256": "9ff8f62f46d63f3b13767bf04e0b6effb0a2cc17852670fb967a742e14ca30e3",
       "phone_preview": "work/phone-previews/16-akun-usaha-aman.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact single-line headline; strong white-on-teal contrast and safe margins.",
         "Two colleagues at one laptop with a simple padlock symbol; no generated login text or imitation logo.",
@@ -815,7 +815,7 @@
       "final_sha256": "7d2440f202ad3de5943b4bc98018f1abf6505916455c71deee2d9f39ada855fc",
       "source_sha256": "731963c0c3cbfbe961a95fe5158a80ea3857ef2ad050b550106ba736384b5668",
       "phone_preview": "work/phone-previews/17-cadangan-data.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and safe margins.",
         "One print-business owner uses an external drive connected to a laptop; no readable generated text.",
@@ -932,7 +932,7 @@
       "final_sha256": "9455549a8e046264f74b2cd3fcee5a4a15f685e1d6ea78b1b6ae1cabb01d6b89",
       "source_sha256": "81b18813381eeb4b8ff44dc440df9c3de4ca2d11120d0db5f200a5bee09ca134",
       "phone_preview": "work/phone-previews/18-data-pelanggan.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline with safe margins.",
         "Florist closes a laptop while a colleague prepares flowers; no personal data or invented readable text is depicted.",
@@ -1056,7 +1056,7 @@
       "final_sha256": "ee2fd10b3d516980ddc1c9f219adcb993a948cce492910ff74b827225ec97748",
       "source_sha256": "44372edeb376bdf4b23f45a8e9d79798b6acb692c76922fc502757cce4bcb91c",
       "phone_preview": "work/phone-previews/19-periksa-pembayaran.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact three-line headline fits within the header with ample bottom clearance and strong contrast.",
         "Cashier checks a phone with customer present; no fake payment amount, success message or other generated wording.",
@@ -1173,7 +1173,7 @@
       "final_sha256": "4d2ac8c71eb1a70d62f5be9710f51e01dc96b68e533fb027a70a7446e9a29660",
       "source_sha256": "6445b34683201c8e5c4337a21057b732b3d038de51413de75cb8ce956dafd447",
       "phone_preview": "work/phone-previews/20-serah-terima-pesanan.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and safe margins.",
         "Shop owner and courier complete one parcel handover; clipboard has no readable fabricated receipt or signature.",
@@ -1290,7 +1290,7 @@
       "final_sha256": "734d0f0d80511fa64a3825896dfa3a2c949e2bab15d9dfffeeda3d9675409045",
       "source_sha256": "1db59c48b6f3d0ef7c342364096c7eb0478175c81dd41fcfd5535e5f8c97d78b",
       "phone_preview": "work/phone-previews/21-alur-ruang-kerja.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline, ample spacing and safe margins.",
         "Two capable partners inspect a ceramics workspace with a clear aisle and ordered shelves; single coherent scene.",
@@ -1407,7 +1407,7 @@
       "final_sha256": "fc57f1da7e8c7791c0b926ce1e2d413e576fc3f8ffbb519a9da4daf3634ca5f6",
       "source_sha256": "dd4bef3934586f0ab7d9268eee0f46645b6ce75c8e88965d899a6e9405ae56c6",
       "phone_preview": "work/phone-previews/22-kapasitas-realistis.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline with strong white-on-teal contrast.",
         "Two bakers review a blank planning calendar beside bread; calendar is one contextual prop, with no fabricated numbers or text.",
@@ -1524,7 +1524,7 @@
       "final_sha256": "3d492dc8aad7d9b9a5dd1a18e937890c7b9ab38007887f692dee01712828c84f",
       "source_sha256": "318b6eaae91ac8383871cb79e0d10d2c6a9edabf11112aadff2142863c0d8374",
       "phone_preview": "work/phone-previews/23-rapat-singkat.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and safe margins.",
         "Three workshop colleagues discuss a clipboard before one blank task board; board cards contain no invented words.",
@@ -1641,7 +1641,7 @@
       "final_sha256": "60aa25f3f1abad37934a7cd242cc41bf50160a998bb6f82c14641190a069a6d8",
       "source_sha256": "8090c9e52b582d008bd8a57cf7751c6885088cca5c93e5cab098f93baf6a7085",
       "phone_preview": "work/phone-previews/24-peran-yang-jelas.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and safe margins.",
         "Three café colleagues hold simple role-symbol cards around one table; cards are scene props without generated words or logos.",
@@ -1758,7 +1758,7 @@
       "final_sha256": "c7b1453309f0e4b748fd616e58d2ac23eec2ceb33430ed802320619e74456d84",
       "source_sha256": "ab0661b93d527e7b7ddecad190a240e5c6c2df64d35d7a7c7ed92983f6b1d39c",
       "phone_preview": "work/phone-previews/25-panduan-rekan-baru.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline with strong contrast and safe margins.",
         "A bicycle mechanic shows a younger colleague an illustrated guide and organised tools; no invented text or logo.",
@@ -1875,7 +1875,7 @@
       "final_sha256": "3092491410d1354246ca94a7a718c587c204d6a0bbef424152059af0952aff76",
       "source_sha256": "4b2c183a69f710c83c722ae6f3af9304ba28fbd54dd11568dd4a5eaf76351c81",
       "phone_preview": "work/phone-previews/26-saran-dari-tim.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and safe margins.",
         "Basket maker shares an observation about tools while a colleague listens; one coherent work-floor conversation.",
@@ -1992,7 +1992,7 @@
       "final_sha256": "2317fbc5ac6981efa0ac49530c49eca5a770ed3cbf375196c128e46cee61ab59",
       "source_sha256": "d3249a128af7163e56bd8ba5ce371f5662b04ddda6500a0e60fc3789e002d3c5",
       "phone_preview": "work/phone-previews/27-belajar-dari-kesalahan.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline, safe margins and strong contrast.",
         "Two print-business colleagues calmly inspect one abstract printed sheet; no fictional report, numbers, blame gesture or generated wording.",
@@ -2109,7 +2109,7 @@
       "final_sha256": "4206c0bf19ded4f4aff1352f60028fef918b6080ed32c48c1ec2c095e2bc4475",
       "source_sha256": "743e27b5db9879666cb9306e9b79c756464918f18e81ad5353d7eb18a6d808a3",
       "phone_preview": "work/phone-previews/28-spesifikasi-pembelian.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and generous safe margins.",
         "Two textile-business partners compare fabric with a symbolic checklist; marks are simple lines and boxes, without invented specifications or claims.",
@@ -2226,7 +2226,7 @@
       "final_sha256": "1800eff9ea2ec70605c95be2a413fb075fc5f67141ebde058bb6448a472470d2",
       "source_sha256": "969f2caa1ed51e0d04cda826fcf303f600f58362cdd2a2093d23a9e3c664d330",
       "phone_preview": "work/phone-previews/29-masukan-ke-pemasok.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline, including unbroken spelling of ditindaklanjuti, within safe margins.",
         "Two business partners inspect a sample of beans while one takes notes; notebook has no readable fabricated project data.",
@@ -2350,7 +2350,7 @@
       "final_sha256": "70b1610cae7c120ead941e887754ffe92359afb3b615215a16a6f1adc4d739b2",
       "source_sha256": "66a234193a2cd93b89d49cc0a547f86d917c035e4e0533c7fbb2070524fe357d",
       "phone_preview": "work/phone-previews/30-rujukan-usaha.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact three-line headline fits header with generous clearance.",
         "Three business partners discuss one illustrated handshake card with simple service symbols on the table; no institution is impersonated or named.",
@@ -2467,7 +2467,7 @@
       "final_sha256": "6cf4e788f60112428ae123d3c5d2982abcc18a92fa0b7941d992c7471c06b99a",
       "source_sha256": "e21113305630f8651ec53971b5d7bd908ed76a7c39e7fbee65d754bbe2891bb1",
       "phone_preview": "work/phone-previews/31-tindak-lanjut-pameran.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and safe margins.",
         "Entrepreneur takes notes at one craft exhibition booth; business cards and notebook are blank with no fabricated contacts.",
@@ -2584,7 +2584,7 @@
       "final_sha256": "ddb677d2d8dfae9c86ccdea028e08389bf8f09a696f97e2f48b1cb1ed67b8266",
       "source_sha256": "a55dc35d6226a0f821ec8480da45215c07b61b44381b0a6e73562299ecf9bc1f",
       "phone_preview": "work/phone-previews/32-cerita-asal-produk.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and safe margins.",
         "Weaver discusses yarn and woven fabric with a customer beside one loom; no invented provenance label or certification.",
@@ -2694,7 +2694,7 @@
       "final_sha256": "0e473722a6a373fb50b6ea6d6cf2e0ccb86c0584909950c62a20ae13f966598b",
       "source_sha256": "336d2463b9137b238661fa2c87f4801a2136c62f98ceb4fca06458747f08d01a",
       "phone_preview": "work/phone-previews/33-klaim-lingkungan.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact single-line headline and safe margins.",
         "Two craft-business partners review a blank ledger beside a woven container; no invented environmental figures, certifications or green labels.",
@@ -2811,7 +2811,7 @@
       "final_sha256": "b2eaab0350febb3eadd97f41463b66154b366ae9edb61d818592d557121f452a",
       "source_sha256": "6bba5110780f05c425d07a8e5dae43c05ac07e83c425035a458d7400e7bfb87a",
       "phone_preview": "work/phone-previews/34-kemasan-kembali.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline with strong contrast and safe margins.",
         "One reusable empty crate passes between two business partners; no fabricated recycling label or environmental result.",
@@ -2928,7 +2928,7 @@
       "final_sha256": "e59501702d9d0a82d396406ca5c068e41035e929fc0a1848ec2ebb5b59eb092c",
       "source_sha256": "b8ff69a71c03b9373b2ea7b01c211ceb12ef6b1dedcf2dedab5ba86c6fdfab80",
       "phone_preview": "work/phone-previews/35-ritme-musiman.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact two-line headline and safe margins.",
         "Two hospitality-business colleagues review a blank calendar at a reception counter; no invented dates, sales or occupancy data.",
@@ -3045,7 +3045,7 @@
       "final_sha256": "dcd226dbc1e0db6801afc99199148a9f1753efff963aa20f4bacaad52f2fd9eb",
       "source_sha256": "4100fd80dcd4f4fdc1d7f7e8053c1a0eea3d59d05d7572f80be49407a875e6e1",
       "phone_preview": "work/phone-previews/36-bahasa-layanan.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
         "One coherent local-guide scene; symbolic map contains no fabricated place names or PUM documentation.",
@@ -3162,7 +3162,7 @@
       "final_sha256": "cd67693cb6e2b1330f54cbb8eea1a84b1f4ac39e0213d6f352fd65fbb775072c",
       "source_sha256": "e044cd640dcea4d4adf984238c148647ac1a3411a4b04cd1c53de1627b81e234",
       "phone_preview": "work/phone-previews/37-beda-pandangan.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
         "Two equal partners discuss pictorial planning sheets within one scene; no legible fabricated business figures.",
@@ -3279,7 +3279,7 @@
       "final_sha256": "0e0073c7a12372557dcf089beaca2b6a494f6a2b4d8c52973bb20822cf0c660a",
       "source_sha256": "8c682eb124596d8c7c2beb0b890bd325bbec9296594fff8188db0601a7bd96f9",
       "phone_preview": "work/phone-previews/38-pertanyaan-untuk-expert.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
         "Respectful discussion and notebook are hypothetical; no actual expert identity or programme outcome is represented.",
@@ -3396,7 +3396,7 @@
       "final_sha256": "b6c69c3a999d0307dfd13a61578b5824fa067defac92af43c1c38351916fca87",
       "source_sha256": "700d6cec43516825f36bc8b7a830e260fce5c114631a90ccb213f889ec2fa553",
       "phone_preview": "work/phone-previews/39-coba-hasil-belajar.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
         "Packing-station trial is a single coherent action; hands, tape dispenser and notebook are plausible and unbranded.",
@@ -3513,7 +3513,7 @@
       "final_sha256": "0fb35a13957dff7511c65270bc4db19560d708906c02030179af66f9f6e396bc",
       "source_sha256": "cda5b1b0ae82d3311456f23788fd923428ae8950831d4b29a2c924af4665ae6d",
       "phone_preview": "work/phone-previews/40-tujuan-kolaborasi.png",
-      "brand_qa": "pending final verification against inspected official references",
+      "brand_qa": "Verified within user-approved available Canva kit scope; unavailable logo-placement, illustration and Instagram hierarchy rules are documented limits",
       "visual_qa_findings": [
         "Exact Indonesian headline and CTA checked at 1080x1350 and 360x450; strong contrast and generous safe margins.",
         "Equal partners plan one symbolic goal; no named client, real expert, certification or fabricated project record.",
@@ -3521,5 +3521,7 @@
       ]
     }
   ],
-  "source_note": "Independent native originals and individual phone previews remain in the local work directory; source references are relative."
+  "source_note": "Independent native originals and individual phone previews remain in the local work directory; source references are relative.",
+  "brand_verification": "../../brand/brand-audit-2026-12-08.json",
+  "brand_verification_scope": "user-approved-available-official-canva-kit"
 }
