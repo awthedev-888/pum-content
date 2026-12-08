@@ -39,7 +39,7 @@ Pull requests and pushes run the read-only validation job without Buffer secrets
 3. The original ten are already scheduled; a repeat run must verify them and create zero posts until all ten are sent. For a later round, the scheduled workflow or an authorised manual `dry_run=false` run can queue that round once its gate opens. Follow any live run with a dry run to verify all exact image/caption/date pairings and automatic feed publishing.
 4. The Monday workflow starts only the next eligible fixed round. After the last date there are no more posts to create; the workflow remains a no-op. The execution journal below provides meaningful repository activity during the finite campaign.
 
-The current key expires **7 March 2027** and must be renewed securely before that date for subsequent history checks and rounds 3–4. The key must remain valid for future refills; do not print it during renewal. Existing unrelated Buffer posts are preserved. A full queue causes no additions. Missing past dates are reported as overdue and are **never** posted late or moved to another date.
+The current user-approved key expires **8 December 2027**, after the campaign's final scheduled date. GitHub confirmed its encrypted `BUFFER_API_KEY` secret update on 8 December 2026, and authenticated dry/live checks passed. The key must remain valid for future refills; do not print it during renewal. Existing unrelated Buffer posts are preserved. A full queue causes no additions. Missing past dates are reported as overdue and are **never** posted late or moved to another date.
 
 The refiller checks the exact Instagram handle and pinned channel ID, `manageUpdates`, connected/unlocked/active state, Makassar timezone, and automatic-publishing account type. An Instagram personal profile is rejected because Buffer supports only reminder publishing for that account type. It explicitly sends `schedulingType: automatic` for the supported professional channel.
 
@@ -76,7 +76,7 @@ Verified against the current official documentation on 7 December 2026:
 
 ## Activation verified — 7 December 2026
 
-The campaign is active on `main`. The user-approved Buffer key is stored only as the encrypted repository secret `BUFFER_API_KEY`, with the five scopes listed above and expiry 7 March 2027.
+The original ten-post campaign was activated on `main` with an encrypted repository secret `BUFFER_API_KEY` expiring 7 March 2027. That credential was replaced on 8 December 2026 as recorded below; the original activation evidence remains:
 
 - [Initial dry run](https://github.com/awthedev-888/pum-content/actions/runs/47802977147): inspected 73 historical posts; planned all ten, with no conflicts.
 - [Live scheduling](https://github.com/awthedev-888/pum-content/actions/runs/47803128041): confirmed all ten automatic feed posts with exact captions and custom dates.
@@ -84,6 +84,11 @@ The campaign is active on `main`. The user-approved Buffer key is stored only as
 
 Buffer's refreshed publishing interface shows ten queued posts and Makassar timezone. See the [verification report](../../docs/superpowers/verification/2026-12-07-pum-buffer.md) and [activation receipt](../../batches/2026-12-07-pum-instagram/publishing-receipt.json). These confirm scheduling; future publication remains dependent on Buffer's connected Instagram account.
 
-## Extension rollout status
+## Four rounds and extended credential verified — 8 December 2026
 
-The four-round implementation and isolated forty-post test fixtures are ready for local review. The original ten-entry manifest remains unchanged while the thirty new illustrations are being produced. No placeholder image hashes are permitted. Before deployment, append the thirty real source entries, validate both complete batches, and run the offline campaign validator. The earlier activation runs above verify only round 1; they do not claim activation or publication of the extension.
+The four-round campaign and all thirty additional original PNG/caption pairs are deployed on `main`. All forty actual source hashes and fixed Monday dates validate; the original ten entries remain unchanged. The replacement key **PUM four rounds - GitHub Actions** expires **8 December 2027** with only `account:read`, `posts:read`, `posts:write`, `assets:read`, `assets:write`. GitHub confirmed the encrypted secret update at **09:03 WITA on 8 December 2026**.
+
+- [New-key dry run](https://github.com/awthedev-888/pum-content/actions/runs/47959332433) passed all 42 tests, both batch validators and the forty-source validator; it verified ten exact existing posts and planned zero additions.
+- [New-key live check](https://github.com/awthedev-888/pum-content/actions/runs/47959577367) passed all three jobs: 83 posts inspected, round 1 of 4, ten exact matches, zero free slots, zero additions and zero overdue entries. Its actual validation/refill receipt was committed to the weekly journal.
+
+The ten original posts remain queued in Buffer. The thirty additional posts wait in GitHub for each preceding round to be fully sent and ten queue slots to be available. These checks confirm the deployed automation and current scheduling, not future successful publication. See the [four-round verification report](../../docs/superpowers/verification/2026-12-08-pum-next-30.md) and [campaign receipt](../../batches/2026-12-07-pum-instagram-30/campaign-receipt.json). Brand status remains pending as disclosed above.

@@ -39,13 +39,17 @@ GitHub reconciles Mondays at 10:15 WITA; Buffer publishes queued custom dates at
 | --- | --- | --- |
 | Authenticated dry run | 83 Buffer posts inspected; round 1 of 4; 0 free slots; 10 exact originals matched; 0 additions; 0 overdue | [Run 47952300801](https://github.com/awthedev-888/pum-content/actions/runs/47952300801) |
 | Live gate/journal check | Same exact 10 matches; 0 uploads/posts created while round 1 waits; all jobs successful | [Run 47952645062](https://github.com/awthedev-888/pum-content/actions/runs/47952645062) |
-| Durable execution record | Actual successful validation/refill outcomes committed at 8 December 2026 08:20 WITA | [workflow-runs.json](https://github.com/awthedev-888/pum-content/blob/main/campaigns/pum-instagram-2026/workflow-runs.json) |
+| New-key authenticated dry run | 83 inspected; 10 exact originals matched; 0 additions; 0 overdue; all 42 tests and both batch validators passed | [Run 47959332433](https://github.com/awthedev-888/pum-content/actions/runs/47959332433) |
+| New-key live gate/journal check | Round 1 of 4; 0 free slots; 10 exact matches; 0 posts created; 0 overdue; all three jobs successful | [Run 47959577367](https://github.com/awthedev-888/pum-content/actions/runs/47959577367) |
+| Durable execution record | Both live executions recorded; latest successful validation/refill outcomes committed at 8 December 2026 09:06 WITA | [workflow-runs.json](https://github.com/awthedev-888/pum-content/blob/main/campaigns/pum-instagram-2026/workflow-runs.json) |
 
 The ten original posts remain queued in Buffer. The thirty new posts are stored in the GitHub campaign and deliberately wait for later rounds; they are not claimed already queued in Buffer or published.
 
-## Remaining credential step
+## Extended credential activated and verified
 
-The current encrypted `BUFFER_API_KEY` works, but its Buffer key expires **7 March 2027**. Rounds 3 and 4 require longer-lived access. A new key form is prepared for **8 December 2027**, with only `account:read`, `posts:read`, `posts:write`, `assets:read`, `assets:write`; it has **not** been generated and the GitHub secret has **not** been replaced. Browser security requires action-time approval because access duration increases. Long-term activation remains pending that approval and a final authenticated verification using the new key.
+The user explicitly approved longer-lived access on **8 December 2026**. Buffer confirmed creation of **PUM four rounds - GitHub Actions**, expiring **8 December 2027**, with only `account:read`, `posts:read`, `posts:write`, `assets:read`, `assets:write`. The key value was copied directly into GitHub’s encrypted `BUFFER_API_KEY` secret form without printing or saving it in project files. After the user completed GitHub's email verification, GitHub displayed **Secret updated**, with the update time **8 December 2026 09:03 WITA**.
+
+Fresh dry and live executions above successfully authenticated using the replacement secret. The live run validated all forty source pairs, passed all 42 tests and both batch validators, reconciled the ten existing Buffer posts without creating duplicates, and committed its actual execution receipt at `2026-12-08T01:06:21.071Z`. The current key expiry is **8 December 2027**, covering the full four-round campaign through **13 September 2027**. The Mac and Codex need not remain running. Future successful publication is not yet confirmed and depends on Buffer's connected Instagram account and successful scheduled executions.
 
 ## References
 
