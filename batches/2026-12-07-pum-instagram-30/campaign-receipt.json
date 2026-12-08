@@ -1,7 +1,7 @@
 {
   "campaignId": "pum-instagram-2026",
-  "status": "deployed-awaiting-long-lived-credential",
-  "verifiedAt": "2026-12-08T00:20:03.917Z",
+  "status": "active-four-round-campaign",
+  "verifiedAt": "2026-12-08T01:06:22.905Z",
   "newPosts": 30,
   "totalPosts": 40,
   "bufferQueuedOriginalPosts": 10,
@@ -54,11 +54,26 @@
     "pushCI": 47952113307,
     "prCI": 47952155965,
     "authenticatedDryRun": 47952300801,
-    "liveJournalCheck": 47952645062
+    "liveJournalCheck": 47952645062,
+    "newKeyDryRun": 47959332433,
+    "newKeyLiveCheck": 47959577367
   },
-  "currentKeyExpiresOn": "2027-03-07",
-  "proposedKeyExpiresOn": "2027-12-08",
-  "credentialApproval": "pending",
+  "currentKeyExpiresOn": "2027-12-08",
+  "credentialApproval": "approved-2026-12-08",
   "brandStatus": "pending",
-  "futurePublicationConfirmed": false
+  "futurePublicationConfirmed": false,
+  "credentialStatus": "active-and-verified",
+  "credentialName": "PUM four rounds - GitHub Actions",
+  "credentialScopes": [
+    "account:read",
+    "posts:read",
+    "posts:write",
+    "assets:read",
+    "assets:write"
+  ],
+  "credentialStorage": "GitHub Actions encrypted repository secret BUFFER_API_KEY",
+  "createdKeyExpiresOn": "2027-12-08",
+  "secretUpdateConfirmed": true,
+  "secretUpdatedAt": "2026-12-08T09:03:00+08:00",
+  "latestJournalRecordedAt": "2026-12-08T01:06:21.071Z"
 }

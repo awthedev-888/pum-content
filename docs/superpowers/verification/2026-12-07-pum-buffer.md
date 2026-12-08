@@ -36,3 +36,5 @@ Final reconciliation passed at **7 December 2026 18:45 WITA**. It checked exact 
 **Active and scheduled.** All ten image/caption pairs are held in Buffer for one post every Monday at 10:00 WITA, 14 December 2026–15 February 2027. GitHub Actions and Buffer run in the cloud; no Mac or Codex session must remain running. This is scheduling confirmation, not proof of future successful publication. Buffer handles its Instagram connection; the project uses no direct Meta API credentials.
 
 The missing official typography/guideline review remains recorded as brand-pending. The Buffer key expires after this campaign's last scheduled date; future refills beyond 7 March 2027 require authorised renewal. [Machine-readable activation receipt](../../../batches/2026-12-07-pum-instagram/publishing-receipt.json).
+
+Update — 8 December 2026: the user authorised a replacement key expiring **8 December 2027**. GitHub confirmed the secret update and fresh authenticated checks passed for the deployed forty-post campaign. The expiry above describes the original credential only. See the [current four-round verification](2026-12-08-pum-next-30.md).

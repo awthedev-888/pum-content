@@ -17,4 +17,4 @@ GitHub reconciles on Mondays at 10:15 WITA, after Buffer's 10:00 publication. Su
 
 **Brand status remains pending.** The original PUM logo and social-export palette are verified. Current Canva heading-font approval and full guidelines remain unavailable; see the QA report. The user's request authorises this publication workflow and does not certify full brand compliance.
 
-The original Buffer key expires 7 March 2027. A longer-lived key with the same five limited scopes must be approved and stored as encrypted `BUFFER_API_KEY` before all later rounds can operate. Current deployment/credential verification is recorded in the campaign report, not assumed by this content bundle.
+The user-approved replacement Buffer key expires **8 December 2027** and is stored as the encrypted GitHub Actions secret `BUFFER_API_KEY`, with the same five limited scopes. Fresh authenticated dry and live checks passed on 8 December 2026: ten original posts matched, no duplicate posts were created, and the thirty new posts wait for their eligible rounds. See [publishing verification](publishing-verification.md) and [campaign receipt](campaign-receipt.json).
