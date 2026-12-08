@@ -5,9 +5,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CAMPAIGN_PATH = 'campaigns/pum-instagram-2026/campaign.json';
-const BATCH = 'batches/2026-12-07-pum-instagram';
+const BATCHES = ['batches/2026-12-07-pum-instagram', 'batches/2026-12-07-pum-instagram-30'];
+const ROUND_SIZE = 10;
+const POST_COUNT = 40;
 const START = Date.parse('2026-12-14T02:00:00.000Z');
 const WEEK = 7 * 24 * 60 * 60 * 1000;
+export const CAMPAIGN_WINDOW = Object.freeze({ firstDueAt: '2026-12-14T02:00:00.000Z', lastDueAt: '2027-09-13T02:00:00.000Z', closesAt: '2027-09-14T02:00:00.000Z' });
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const VERIFIED_CHANNEL_ID = '6a977f85065799be466f19c3';
 const POST_FIELDS = 'id channelId text dueAt status schedulingType assets { id mimeType source status } metadata { ... on InstagramPostMetadata { type shouldShareToFeed } }';
@@ -16,14 +19,15 @@ const normalize = text => String(text ?? '').normalize('NFKC').trim().replace(/\
 
 export function validateCampaign(campaign) {
   if (campaign?.campaignId !== 'pum-instagram-2026' || campaign.target?.handle !== 'pum_indonesia' || campaign.target?.channelId !== VERIFIED_CHANNEL_ID || campaign.target?.service !== 'instagram' || campaign.target?.timezone !== 'Asia/Makassar' || campaign.queueLimit !== 10) throw new Error('Invalid campaign or target channel configuration');
-  if (!Array.isArray(campaign.posts) || campaign.posts.length !== 10) throw new Error('Campaign must contain exactly 10 posts');
+  if (!Array.isArray(campaign.posts) || campaign.posts.length !== POST_COUNT) throw new Error('Campaign must contain exactly 40 posts in four rounds of ten');
   const captions = new Set();
   const images = new Set();
   for (const [index, post] of campaign.posts.entries()) {
     const id = String(index + 1).padStart(2, '0');
     if (post.id !== id || !new RegExp(`^${id}-[a-z0-9-]+$`).test(post.slug)) throw new Error(`Invalid or duplicate campaign id/slug at entry ${id}`);
     if (post.dueAt !== new Date(START + index * WEEK).toISOString()) throw new Error(`Invalid Monday 10:00 WITA schedule for ${id}`);
-    if (post.imagePath !== `${BATCH}/images/${post.slug}.png` || post.captionPath !== `${BATCH}/captions/${post.slug}.md`) throw new Error(`Image/caption pairing mismatch for ${id}`);
+    const batch = BATCHES[index < ROUND_SIZE ? 0 : 1];
+    if (post.imagePath !== `${batch}/images/${post.slug}.png` || post.captionPath !== `${batch}/captions/${post.slug}.md`) throw new Error(`Image/caption pairing mismatch for ${id}`);
     if (![post.imageSha256, post.captionSha256].every(s => /^[a-f0-9]{64}$/.test(s))) throw new Error(`Invalid source hash for ${id}`);
     if (images.has(post.imageSha256)) throw new Error(`Duplicate image hash for ${id}`);
     images.add(post.imageSha256);
@@ -58,6 +62,7 @@ export async function loadCampaign({ root = ROOT, campaignPath = CAMPAIGN_PATH }
     validatePng(post.imageBytes, post.imageSha256, post.id);
     const caption = await sourceBytes(root, post.captionPath);
     if (sha256(caption) !== post.captionSha256) throw new Error(`Caption hash mismatch for ${post.id}`);
+    post.captionBytes = caption;
     post.text = caption.toString('utf8').trim();
   }
   return validateCampaign(campaign);
@@ -73,7 +78,7 @@ function timestamp(value) {
 export function selectPostsToCreate({ campaign, existingPosts, now = new Date() }) {
   validateCampaign(campaign);
   if (!Number.isFinite(now.getTime())) throw new Error('Invalid current time');
-  const planned = [], skipped = [], expired = [];
+  const planned = [], skipped = [], expired = [], matchesById = new Map();
   const capacity = Math.max(0, campaign.queueLimit - existingPosts.filter(p => ['scheduled', 'sending'].includes(p.status)).length);
   for (const post of campaign.posts) {
     const due = Date.parse(post.dueAt);
@@ -86,11 +91,24 @@ export function selectPostsToCreate({ campaign, existingPosts, now = new Date() 
       if (match.schedulingType !== 'automatic') throw new Error(`Campaign ${post.id} is not automatic publishing; review required`);
       if (match.metadata?.type !== 'post' || match.metadata?.shouldShareToFeed !== true) throw new Error(`Campaign ${post.id} is not the authorised feed post; review required`);
       if (match.assets?.length !== 1 || !match.assets[0].id || !match.assets[0].mimeType?.startsWith('image/')) throw new Error(`Campaign ${post.id} has no single image asset; review required`);
+      matchesById.set(post.id, match);
       skipped.push({ ...post, bufferPostId: match.id, status: match.status });
     } else if (due <= now.getTime()) expired.push(post);
-    else if (planned.length < capacity) planned.push(post);
   }
-  return { planned, skipped, expired, capacity };
+  // A vacancy is not a completed round. Every predecessor must still be
+  // provable as an exact, successfully sent post in the complete history.
+  const rounds = Array.from({ length: POST_COUNT / ROUND_SIZE }, (_, index) => campaign.posts.slice(index * ROUND_SIZE, (index + 1) * ROUND_SIZE));
+  const currentRound = rounds.findIndex(posts => !posts.every(post => matchesById.get(post.id)?.status === 'sent'));
+  if (currentRound < 0) return { planned, skipped, expired, capacity, round: null, waiting: 'Campaign complete' };
+  if (rounds.slice(currentRound + 1).flat().some(post => matchesById.has(post.id))) throw new Error('Future campaign round already exists before all predecessor posts were sent; review required');
+  const current = rounds[currentRound];
+  const missing = current.filter(post => !matchesById.has(post.id));
+  let waiting = null;
+  if (missing.some(post => Date.parse(post.dueAt) <= now.getTime())) waiting = 'Missing overdue entry in current round; review required';
+  else if (!missing.length) waiting = 'Waiting for all ten current-round posts to be sent';
+  else if (capacity < missing.length) waiting = 'Waiting for capacity for the entire remaining current round';
+  else planned.push(...missing);
+  return { planned, skipped, expired, capacity, round: currentRound + 1, waiting };
 }
 
 export class BufferClient {
@@ -238,7 +256,7 @@ export async function runRefill({ client, campaign, dryRun = true, now = new Dat
   // Check every source before the first API read or write, including entries already queued.
   for (const post of campaign.posts) {
     validatePng(post.imageBytes, post.imageSha256, post.id);
-    if (!post.text?.trim()) throw new Error(`Missing loaded caption for ${post.id}`);
+    if (!Buffer.isBuffer(post.captionBytes) || sha256(post.captionBytes) !== post.captionSha256 || post.text !== post.captionBytes.toString('utf8').trim()) throw new Error(`Loaded caption hash/text mismatch for ${post.id}`);
   }
   const target = await client.discoverInstagramChannel();
   const existingPosts = await client.listPosts(target);
@@ -258,9 +276,9 @@ export async function runRefill({ client, campaign, dryRun = true, now = new Dat
   };
   if (!dryRun) for (const post of [...plan.planned]) {
     try {
-      if (expiredDuringRun(post)) continue;
+      if (expiredDuringRun(post)) break;
       const asset = await client.uploadImage({ organizationId: target.organizationId, post });
-      if (expiredDuringRun(post)) continue;
+      if (expiredDuringRun(post)) break;
       const result = await client.createScheduledImagePost({ channelId: target.channelId, post, assetId: asset.id });
       created.push({ campaignId: post.id, bufferPostId: result.id, dueAt: result.dueAt });
     } catch (error) {
@@ -273,17 +291,24 @@ export async function runRefill({ client, campaign, dryRun = true, now = new Dat
 }
 
 function summary(result, dryRun) {
-  return [`## PUM Buffer — ${dryRun ? 'Read-only dry run' : 'Live refill'}`, '', `- Inspected: ${result.inspectedCount} Buffer posts`, `- ${dryRun ? 'Would schedule' : 'Scheduled'}: ${dryRun ? result.planned.length : result.created.length}`, `- Already queued/sent: ${result.skipped.length}`, `- Missing overdue (never caught up): ${result.expired.length}`, '- Original draft brand status: pending; scheduling was explicitly authorised.', '', ...result.planned.map(p => `- ${p.id}: ${p.dueAt} (Monday 10:00 WITA)`) ].join('\n') + '\n';
+  return [`## PUM Buffer — ${dryRun ? 'Read-only dry run' : 'Live refill'}`, '', `- Inspected: ${result.inspectedCount} Buffer posts`, `- Round: ${result.round ?? 'all four complete'} of 4`, `- Queue slots free: ${result.capacity} of 10`, ...(result.waiting ? [`- ${result.waiting}`] : []), `- ${dryRun ? 'Would schedule' : 'Scheduled'}: ${dryRun ? result.planned.length : result.created.length}`, `- Already queued/sent: ${result.skipped.length}`, `- Missing overdue (never caught up): ${result.expired.length}`, '- Original draft brand status: pending; scheduling was explicitly authorised.', '', ...result.planned.map(p => `- ${p.id}: ${p.dueAt} (Monday 10:00 WITA)`) ].join('\n') + '\n';
 }
 
-async function main() {
+export async function main({ now = new Date() } = {}) {
   if (process.argv.slice(2).some(arg => arg !== '--validate-only')) throw new Error('Only --validate-only is supported');
+  if (!(now instanceof Date) || !Number.isFinite(now.getTime())) throw new Error('Invalid current time');
+  if (!process.argv.includes('--validate-only') && now.getTime() >= Date.parse(CAMPAIGN_WINDOW.closesAt)) {
+    const report = '## PUM Buffer — Campaign window closed\n\nNo additional posts; offline exit after the final due date plus one day. This is not proof of publication.\n';
+    process.stdout.write(report);
+    if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report);
+    return;
+  }
   const campaign = await loadCampaign();
-  if (process.argv.includes('--validate-only')) { process.stdout.write('Validated 10 original PNG/caption pairs and Monday 10:00 Asia/Makassar dates.\n'); return; }
+  if (process.argv.includes('--validate-only')) { process.stdout.write('Validated 40 original PNG/caption pairs in four rounds of ten and Monday 10:00 Asia/Makassar dates.\n'); return; }
   const setting = process.env.DRY_RUN ?? 'true';
   if (!['true', 'false'].includes(setting)) throw new Error('DRY_RUN must be true or false');
   const dryRun = setting === 'true';
-  const result = await runRefill({ client: new BufferClient({ token: process.env.BUFFER_API_KEY }), campaign, dryRun });
+  const result = await runRefill({ client: new BufferClient({ token: process.env.BUFFER_API_KEY }), campaign, dryRun, now });
   const report = summary(result, dryRun);
   process.stdout.write(report);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report);

@@ -1,0 +1,20 @@
+# 30 additional PUM Indonesia Instagram posts
+
+Created 7–8 December 2026 for @pum_indonesia. `images/` contains exactly 30 independent final 1080 × 1350 PNGs, IDs 11–40. Each has its own complete Bahasa Indonesia caption in `captions/` and claim/source notes in `sources/`. The caption file content is the publishable text; internal research and QA notes are separate.
+
+The first ten posts, IDs 01–10 in the earlier batch, remain queued unchanged. The new thirty wait in GitHub for three later Buffer rounds. All publication dates are Mondays at **10:00 Asia/Makassar (WITA)**:
+
+| Round | IDs | Publication dates | Upload condition |
+| --- | --- | --- | --- |
+| 1 | 01–10 | 14 Dec 2026–15 Feb 2027 | Already queued in Buffer |
+| 2 | 11–20 | 22 Feb–26 Apr 2027 | Previous ten confirmed sent; ten free slots |
+| 3 | 21–30 | 3 May–5 Jul 2027 | All previous rounds confirmed sent; ten free slots |
+| 4 | 31–40 | 12 Jul–13 Sep 2027 | All previous rounds confirmed sent; ten free slots |
+
+GitHub reconciles on Mondays at 10:15 WITA, after Buffer's 10:00 publication. Successful completion of a round makes the next ten eligible for upload. An empty queue caused by deletion or failed publication does not count as completion. Dates are fixed; missed dates are never moved or caught up.
+
+`manifest.json`, `image-prompts.json`, `generation-records.json`, `composition-report.json`, `visual-qa.json`, `qa-report.md`, `research-sources.md` and `editorial-plan.md` document the production. Full native originals and phone previews remain in the local `work/` directory; curated GitHub/ZIP delivery excludes that directory and does not redistribute font files.
+
+**Brand status remains pending.** The original PUM logo and social-export palette are verified. Current Canva heading-font approval and full guidelines remain unavailable; see the QA report. The user's request authorises this publication workflow and does not certify full brand compliance.
+
+The original Buffer key expires 7 March 2027. A longer-lived key with the same five limited scopes must be approved and stored as encrypted `BUFFER_API_KEY` before all later rounds can operate. Current deployment/credential verification is recorded in the campaign report, not assumed by this content bundle.

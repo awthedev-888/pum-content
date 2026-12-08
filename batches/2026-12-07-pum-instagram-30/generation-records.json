@@ -1,0 +1,424 @@
+{
+  "posts": [
+    {
+      "id": "11",
+      "slug": "11-harga-menghargai-proses",
+      "generation_artifact_id": "exec-88d24b0c-41d0-492b-ad8e-0bfa09193354",
+      "source_path": "work/artwork/11-harga-menghargai-proses.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "6982a83b28364dbff9bbb9935d140132a7f2d932b10f54218f3938dd6240b044"
+    },
+    {
+      "id": "12",
+      "slug": "12-janji-waktu",
+      "generation_artifact_id": "exec-01a6adbc-3e39-40bc-b6ee-c04f89b30d91",
+      "source_path": "work/artwork/12-janji-waktu.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "3e9a19b5d69658e3336a7678a5c360cfd3f2d038c0846b217f8e307d6cc473bb"
+    },
+    {
+      "id": "13",
+      "slug": "13-foto-produk-jujur",
+      "generation_artifact_id": "exec-8487f577-a05e-436c-b7d2-e30dbb328980",
+      "source_path": "work/artwork/13-foto-produk-jujur.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "ad79d204fd1310a2d2e18c951e8e58d0eb7b30d21d3fdb9dea888ab680d7d6dd"
+    },
+    {
+      "id": "14",
+      "slug": "14-ukuran-yang-jelas",
+      "generation_artifact_id": "exec-3af46551-5734-437a-984d-d1e7935bfc84",
+      "source_path": "work/artwork/14-ukuran-yang-jelas.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "504590aedd57ba07eeaafe04fcc4ed7a70319397c137dec2df15edfa718523e6"
+    },
+    {
+      "id": "15",
+      "slug": "15-katalog-ringkas",
+      "generation_artifact_id": "exec-675dc19f-3bb8-486f-a6a7-2d9d9cf37e53",
+      "source_path": "work/artwork/15-katalog-ringkas.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "f28255100d6bf0c739c1a0d85c4f144720b151af14a41add64a86d77fd861b8d"
+    },
+    {
+      "id": "16",
+      "slug": "16-akun-usaha-aman",
+      "generation_artifact_id": "exec-d40c9eb0-2fcf-4521-9ec8-8add03dfe1b0",
+      "source_path": "work/artwork/16-akun-usaha-aman.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "9ff8f62f46d63f3b13767bf04e0b6effb0a2cc17852670fb967a742e14ca30e3"
+    },
+    {
+      "id": "17",
+      "slug": "17-cadangan-data",
+      "generation_artifact_id": "exec-2843bb42-ae63-491d-a2c2-66d8171bcad5",
+      "source_path": "work/artwork/17-cadangan-data.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "731963c0c3cbfbe961a95fe5158a80ea3857ef2ad050b550106ba736384b5668"
+    },
+    {
+      "id": "18",
+      "slug": "18-data-pelanggan",
+      "generation_artifact_id": "exec-3ecfe5e5-6723-4a63-a17d-6fe004898ddc",
+      "source_path": "work/artwork/18-data-pelanggan.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "81b18813381eeb4b8ff44dc440df9c3de4ca2d11120d0db5f200a5bee09ca134"
+    },
+    {
+      "id": "19",
+      "slug": "19-periksa-pembayaran",
+      "generation_artifact_id": "exec-15d3692c-3a75-4180-98e4-47028c79ec4e",
+      "source_path": "work/artwork/19-periksa-pembayaran.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "44372edeb376bdf4b23f45a8e9d79798b6acb692c76922fc502757cce4bcb91c"
+    },
+    {
+      "id": "20",
+      "slug": "20-serah-terima-pesanan",
+      "generation_artifact_id": "exec-8887ac1f-d97a-406e-95d2-da8193350af6",
+      "source_path": "work/artwork/20-serah-terima-pesanan.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "6445b34683201c8e5c4337a21057b732b3d038de51413de75cb8ce956dafd447"
+    },
+    {
+      "id": "21",
+      "slug": "21-alur-ruang-kerja",
+      "generation_artifact_id": "exec-074e4dfb-1284-4dec-9985-e5aa40aa7d3f",
+      "source_path": "work/artwork/21-alur-ruang-kerja.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "1db59c48b6f3d0ef7c342364096c7eb0478175c81dd41fcfd5535e5f8c97d78b"
+    },
+    {
+      "id": "22",
+      "slug": "22-kapasitas-realistis",
+      "generation_artifact_id": "exec-454c8bcf-6664-4269-90f8-c5940835bed9",
+      "source_path": "work/artwork/22-kapasitas-realistis.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "dd4bef3934586f0ab7d9268eee0f46645b6ce75c8e88965d899a6e9405ae56c6"
+    },
+    {
+      "id": "23",
+      "slug": "23-rapat-singkat",
+      "generation_artifact_id": "exec-3b66fd32-f7b2-48c6-b87f-4194afa7ce3c",
+      "source_path": "work/artwork/23-rapat-singkat.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "318b6eaae91ac8383871cb79e0d10d2c6a9edabf11112aadff2142863c0d8374"
+    },
+    {
+      "id": "24",
+      "slug": "24-peran-yang-jelas",
+      "generation_artifact_id": "exec-d24d4eef-e467-4da6-b758-650f50a207e1",
+      "source_path": "work/artwork/24-peran-yang-jelas.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "8090c9e52b582d008bd8a57cf7751c6885088cca5c93e5cab098f93baf6a7085"
+    },
+    {
+      "id": "25",
+      "slug": "25-panduan-rekan-baru",
+      "generation_artifact_id": "exec-8aa6854e-00a9-4357-8c81-af8efd829e99",
+      "source_path": "work/artwork/25-panduan-rekan-baru.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "ab0661b93d527e7b7ddecad190a240e5c6c2df64d35d7a7c7ed92983f6b1d39c"
+    },
+    {
+      "id": "26",
+      "slug": "26-saran-dari-tim",
+      "generation_artifact_id": "exec-6092f4ec-20e6-4034-b507-e026e060138a",
+      "source_path": "work/artwork/26-saran-dari-tim.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "4b2c183a69f710c83c722ae6f3af9304ba28fbd54dd11568dd4a5eaf76351c81"
+    },
+    {
+      "id": "27",
+      "slug": "27-belajar-dari-kesalahan",
+      "generation_artifact_id": "exec-9065ac05-1143-4b3b-8d77-d3a0dddb9384",
+      "source_path": "work/artwork/27-belajar-dari-kesalahan.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "d3249a128af7163e56bd8ba5ce371f5662b04ddda6500a0e60fc3789e002d3c5"
+    },
+    {
+      "id": "28",
+      "slug": "28-spesifikasi-pembelian",
+      "generation_artifact_id": "exec-23e8d154-7ebf-4c95-91da-1962604f246f",
+      "source_path": "work/artwork/28-spesifikasi-pembelian.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "743e27b5db9879666cb9306e9b79c756464918f18e81ad5353d7eb18a6d808a3"
+    },
+    {
+      "id": "29",
+      "slug": "29-masukan-ke-pemasok",
+      "generation_artifact_id": "exec-c0deb86a-201c-406a-9051-c9c7004bc03d",
+      "source_path": "work/artwork/29-masukan-ke-pemasok.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "969f2caa1ed51e0d04cda826fcf303f600f58362cdd2a2093d23a9e3c664d330"
+    },
+    {
+      "id": "30",
+      "slug": "30-rujukan-usaha",
+      "generation_artifact_id": "exec-1cb35759-9f93-4033-9308-642cb55822dd",
+      "source_path": "work/artwork/30-rujukan-usaha.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "66a234193a2cd93b89d49cc0a547f86d917c035e4e0533c7fbb2070524fe357d"
+    },
+    {
+      "id": "31",
+      "slug": "31-tindak-lanjut-pameran",
+      "generation_artifact_id": "exec-e566484b-5864-43b2-8da6-817c8735e98d",
+      "source_path": "work/artwork/31-tindak-lanjut-pameran.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "e21113305630f8651ec53971b5d7bd908ed76a7c39e7fbee65d754bbe2891bb1"
+    },
+    {
+      "id": "32",
+      "slug": "32-cerita-asal-produk",
+      "generation_artifact_id": "exec-918b00ba-76fe-407a-a0d6-83ea924ed70a",
+      "source_path": "work/artwork/32-cerita-asal-produk.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "a55dc35d6226a0f821ec8480da45215c07b61b44381b0a6e73562299ecf9bc1f"
+    },
+    {
+      "id": "33",
+      "slug": "33-klaim-lingkungan",
+      "generation_artifact_id": "exec-35e4b1cd-cdfe-4df3-9e59-edc3f3ba8d36",
+      "source_path": "work/artwork/33-klaim-lingkungan.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "336d2463b9137b238661fa2c87f4801a2136c62f98ceb4fca06458747f08d01a"
+    },
+    {
+      "id": "34",
+      "slug": "34-kemasan-kembali",
+      "generation_artifact_id": "exec-b4ecfa8d-2c07-4a1a-92f8-2fa2446a8d96",
+      "source_path": "work/artwork/34-kemasan-kembali.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "6bba5110780f05c425d07a8e5dae43c05ac07e83c425035a458d7400e7bfb87a"
+    },
+    {
+      "id": "35",
+      "slug": "35-ritme-musiman",
+      "generation_artifact_id": "exec-782c4453-02aa-4791-b8f9-6078dcc80a32",
+      "source_path": "work/artwork/35-ritme-musiman.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "b8ff69a71c03b9373b2ea7b01c211ceb12ef6b1dedcf2dedab5ba86c6fdfab80"
+    },
+    {
+      "id": "36",
+      "slug": "36-bahasa-layanan",
+      "generation_artifact_id": "exec-57dba0b9-632d-48a8-ae58-40d532b39e27",
+      "source_path": "work/artwork/36-bahasa-layanan.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "4100fd80dcd4f4fdc1d7f7e8053c1a0eea3d59d05d7572f80be49407a875e6e1"
+    },
+    {
+      "id": "37",
+      "slug": "37-beda-pandangan",
+      "generation_artifact_id": "exec-6f5c236c-b9aa-4666-b979-10bac3c98a33",
+      "source_path": "work/artwork/37-beda-pandangan.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "e044cd640dcea4d4adf984238c148647ac1a3411a4b04cd1c53de1627b81e234"
+    },
+    {
+      "id": "38",
+      "slug": "38-pertanyaan-untuk-expert",
+      "generation_artifact_id": "exec-79e3a063-ee13-46a2-bd6f-25ad0d4d3d3f",
+      "source_path": "work/artwork/38-pertanyaan-untuk-expert.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "8c682eb124596d8c7c2beb0b890bd325bbec9296594fff8188db0601a7bd96f9"
+    },
+    {
+      "id": "39",
+      "slug": "39-coba-hasil-belajar",
+      "generation_artifact_id": "exec-6562a5ec-0097-460e-abdd-9c1a78924224",
+      "source_path": "work/artwork/39-coba-hasil-belajar.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "700d6cec43516825f36bc8b7a830e260fce5c114631a90ccb213f889ec2fa553"
+    },
+    {
+      "id": "40",
+      "slug": "40-tujuan-kolaborasi",
+      "generation_artifact_id": "exec-8d726654-e020-404e-b64a-4e2bb3c0df1d",
+      "source_path": "work/artwork/40-tujuan-kolaborasi.png",
+      "generation_tool": "native image_gen.imagegen",
+      "generation_request_id": null,
+      "generation_id_note": "Distinct native output artifact; API request ID not exposed",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "source_sha256": "cda5b1b0ae82d3311456f23788fd923428ae8950831d4b29a2c924af4665ae6d"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "checked_date": "2026-12-07",
+  "batch": "2026-12-07-pum-instagram-30",
+  "method": "Read-only Canva MCP and original local export checksum verification",
+  "canva_kit": {
+    "id": "kAF0RW_Znl0",
+    "name": "PUM's nieuwe Brand Kit",
+    "identity_verified": true,
+    "machine_readable_palette_fonts_guidelines_exposed": false,
+    "brand_templates_search": []
+  },
+  "canva_reference_design": {
+    "id": "DAHb4F6_-6Y",
+    "title": "PUM Indonesia — Hari Guru Nasional 2026",
+    "read_only": true,
+    "fields_exposed": [
+      "design_metadata",
+      "design_content",
+      "thumbnails"
+    ],
+    "exact_font_color_fields_exposed": false
+  },
+  "local_assets": {
+    "provenance": "brand/asset-provenance.json",
+    "all_seven_checksums_match": true,
+    "logo": "brand/logos/PUM_logo-donkergroen-rgb.png",
+    "logo_sha256": "56ee6fcbee088dcbbda8b4f6becc5bba72b6b9002c61393191a7696c7e485651"
+  },
+  "palette": {
+    "source": "Original authorised social SVG exports, not sampled from screenshots",
+    "teal": "#0E5555",
+    "mint": "#D2E8D7",
+    "orange": "#FF8538"
+  },
+  "typography": {
+    "headline_substitute": "Noto Sans Bold, licensed local variable font explicitly Weight700 Width100",
+    "cta": "Permanent Marker, licensed local font",
+    "current_heading_approval": "pending"
+  },
+  "pending": [
+    "Current Canva social palette precedence",
+    "Current approved heading typography",
+    "Illustration guidelines",
+    "Official minimum logo clear space"
+  ],
+  "status": "brand-pending review drafts",
+  "canva_mutations": false,
+  "paid_api_usage": false
+}
