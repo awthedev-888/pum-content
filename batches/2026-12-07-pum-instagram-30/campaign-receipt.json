@@ -1,0 +1,64 @@
+{
+  "campaignId": "pum-instagram-2026",
+  "status": "deployed-awaiting-long-lived-credential",
+  "verifiedAt": "2026-12-08T00:20:03.917Z",
+  "newPosts": 30,
+  "totalPosts": 40,
+  "bufferQueuedOriginalPosts": 10,
+  "newPostsWaitingForPriorRounds": 30,
+  "weekday": "Monday",
+  "localTime": "10:00",
+  "timezone": "Asia/Makassar",
+  "rounds": [
+    {
+      "round": 1,
+      "ids": "01-10",
+      "firstDate": "2026-12-14",
+      "lastDate": "2027-02-15"
+    },
+    {
+      "round": 2,
+      "ids": "11-20",
+      "firstDate": "2027-02-22",
+      "lastDate": "2027-04-26"
+    },
+    {
+      "round": 3,
+      "ids": "21-30",
+      "firstDate": "2027-05-03",
+      "lastDate": "2027-07-05"
+    },
+    {
+      "round": 4,
+      "ids": "31-40",
+      "firstDate": "2027-07-12",
+      "lastDate": "2027-09-13"
+    }
+  ],
+  "tests": {
+    "nodePassed": 42,
+    "independentRoundCombinations": 484,
+    "independentJournalCombinations": 24,
+    "realSourcePairs": 40,
+    "newPostVisualPasses": 30
+  },
+  "liveCheck": {
+    "inspected": 83,
+    "matched": 10,
+    "created": 0,
+    "overdue": 0,
+    "currentRound": 1,
+    "freeSlots": 0
+  },
+  "runs": {
+    "pushCI": 47952113307,
+    "prCI": 47952155965,
+    "authenticatedDryRun": 47952300801,
+    "liveJournalCheck": 47952645062
+  },
+  "currentKeyExpiresOn": "2027-03-07",
+  "proposedKeyExpiresOn": "2027-12-08",
+  "credentialApproval": "pending",
+  "brandStatus": "pending",
+  "futurePublicationConfirmed": false
+}
