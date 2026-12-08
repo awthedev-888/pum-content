@@ -2,8 +2,8 @@
   "batch": "2026-12-07-pum-instagram-30",
   "created_date": "2026-12-07",
   "timezone": "Asia/Makassar",
-  "status": "brand-pending review drafts",
-  "brand_verification": "../../brand/brand-verification-2026-12-07-additional-30.json",
+  "status": "verified-against-user-approved-canva-kit",
+  "brand_verification": "../../brand/brand-audit-2026-12-08.json",
   "posts": [
     {
       "id": "11",
@@ -65,8 +65,8 @@
       ],
       "source_sha256": "6982a83b28364dbff9bbb9935d140132a7f2d932b10f54218f3938dd6240b044",
       "final_sha256": "9fdcea665a968fa5fa67212175b6bae6bf1ebab3695f39dfbca335bb2e8cd786",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -74,7 +74,10 @@
         "One coherent ceramics scene; generated notebook contains no readable text; authentic original PUM logo placed separately without distortion.",
         "Portrait artwork remains intentionally narrower than the full canvas to retain the complete scene and original proportions; main action and headline readable at 360px."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "12",
@@ -138,8 +141,8 @@
       ],
       "source_sha256": "3e9a19b5d69658e3336a7678a5c360cfd3f2d038c0846b217f8e307d6cc473bb",
       "final_sha256": "180fc05d66f3944e89b14a96a3309c2f0e060a36d4f6f71d53be9ebd4cd472c6",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -147,7 +150,10 @@
         "Furniture maker and customer review a blank calendar beside one chair; no fabricated readable calendar text.",
         "Complete scene retained at native proportions; headline, central chair and discussion remain clear on phone."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "13",
@@ -209,8 +215,8 @@
       ],
       "source_sha256": "ad79d204fd1310a2d2e18c951e8e58d0eb7b30d21d3fdb9dea888ab680d7d6dd",
       "final_sha256": "d6bb0f9db837495b274469ef92b24b5787e79d6f8f0b733d5c4c943676fe84bc",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -218,7 +224,10 @@
         "One photographer and one basket; phone screen consistently depicts the same product, with no generated interface wording or logo.",
         "Intended over-shoulder framing preserved; basket, action and CTA clear at phone size."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "14",
@@ -280,8 +289,8 @@
       ],
       "source_sha256": "504590aedd57ba07eeaafe04fcc4ed7a70319397c137dec2df15edfa718523e6",
       "final_sha256": "8968f15e99be44deff2ddf9312e9857ba68671905e74c23eec8782a329d76da2",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -289,7 +298,10 @@
         "One shirt is measured by two business partners; tape has ticks without invented numerals or readable text.",
         "Natural overhead scene, clear product and main action at phone size; original PUM logo unobstructed."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "15",
@@ -351,8 +363,8 @@
       ],
       "source_sha256": "f28255100d6bf0c739c1a0d85c4f144720b151af14a41add64a86d77fd861b8d",
       "final_sha256": "e17fad6b589028ce47b44060aae133a890d643efff3e0e0f30db4dd8b397f9e5",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -360,7 +372,10 @@
         "One entrepreneur presents a tablet catalogue and spice jars; product tiles belong to the screen within one coherent scene, not a collage of posts; no readable invented text.",
         "Central catalogue action, headline, CTA and original logo remain legible on phone."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "16",
@@ -422,8 +437,8 @@
       ],
       "source_sha256": "9ff8f62f46d63f3b13767bf04e0b6effb0a2cc17852670fb967a742e14ca30e3",
       "final_sha256": "7bb3271c9aa762506fa03bd0048671d9bff79bfeaf32bb32533ae81d7f684083",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -431,7 +446,10 @@
         "Two colleagues at one laptop with a simple padlock symbol; no generated login text or imitation logo.",
         "Main action and security symbol clear at phone size; native artwork proportions and full intended frame retained."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "17",
@@ -493,8 +511,8 @@
       ],
       "source_sha256": "731963c0c3cbfbe961a95fe5158a80ea3857ef2ad050b550106ba736384b5668",
       "final_sha256": "7d2440f202ad3de5943b4bc98018f1abf6505916455c71deee2d9f39ada855fc",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -502,7 +520,10 @@
         "One print-business owner uses an external drive connected to a laptop; no readable generated text.",
         "Drive, laptop and business context visible on phone; original logo and CTA unobstructed."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "18",
@@ -564,8 +585,8 @@
       ],
       "source_sha256": "81b18813381eeb4b8ff44dc440df9c3de4ca2d11120d0db5f200a5bee09ca134",
       "final_sha256": "9455549a8e046264f74b2cd3fcee5a4a15f685e1d6ea78b1b6ae1cabb01d6b89",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -573,7 +594,10 @@
         "Florist closes a laptop while a colleague prepares flowers; no personal data or invented readable text is depicted.",
         "Main laptop action and privacy message readable at phone size; original logo and CTA intact."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "19",
@@ -637,8 +661,8 @@
       ],
       "source_sha256": "44372edeb376bdf4b23f45a8e9d79798b6acb692c76922fc502757cce4bcb91c",
       "final_sha256": "ee2fd10b3d516980ddc1c9f219adcb993a948cce492910ff74b827225ec97748",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -646,7 +670,10 @@
         "Cashier checks a phone with customer present; no fake payment amount, success message or other generated wording.",
         "Phone-view headline, action, CTA and original logo clear; one coherent café scene."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "20",
@@ -710,8 +737,8 @@
       ],
       "source_sha256": "6445b34683201c8e5c4337a21057b732b3d038de51413de75cb8ce956dafd447",
       "final_sha256": "4d2ac8c71eb1a70d62f5be9710f51e01dc96b68e533fb027a70a7446e9a29660",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -719,7 +746,10 @@
         "Shop owner and courier complete one parcel handover; clipboard has no readable fabricated receipt or signature.",
         "Parcel and checking action clear on phone; all intended composition retained without distortion."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "21",
@@ -781,8 +811,8 @@
       ],
       "source_sha256": "1db59c48b6f3d0ef7c342364096c7eb0478175c81dd41fcfd5535e5f8c97d78b",
       "final_sha256": "734d0f0d80511fa64a3825896dfa3a2c949e2bab15d9dfffeeda3d9675409045",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -790,7 +820,10 @@
         "Two capable partners inspect a ceramics workspace with a clear aisle and ordered shelves; single coherent scene.",
         "Workspace and central pottery action readable on phone; no headline, CTA or logo clipping."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "22",
@@ -852,8 +885,8 @@
       ],
       "source_sha256": "dd4bef3934586f0ab7d9268eee0f46645b6ce75c8e88965d899a6e9405ae56c6",
       "final_sha256": "fc57f1da7e8c7791c0b926ce1e2d413e576fc3f8ffbb519a9da4daf3634ca5f6",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -861,7 +894,10 @@
         "Two bakers review a blank planning calendar beside bread; calendar is one contextual prop, with no fabricated numbers or text.",
         "Main planning action clear at phone size; image proportions and intended framing retained."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "23",
@@ -923,8 +959,8 @@
       ],
       "source_sha256": "318b6eaae91ac8383871cb79e0d10d2c6a9edabf11112aadff2142863c0d8374",
       "final_sha256": "3d492dc8aad7d9b9a5dd1a18e937890c7b9ab38007887f692dee01712828c84f",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -932,7 +968,10 @@
         "Three workshop colleagues discuss a clipboard before one blank task board; board cards contain no invented words.",
         "Meeting focus, headline, CTA and original PUM logo remain clear on phone."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "24",
@@ -994,8 +1033,8 @@
       ],
       "source_sha256": "8090c9e52b582d008bd8a57cf7751c6885088cca5c93e5cab098f93baf6a7085",
       "final_sha256": "60aa25f3f1abad37934a7cd242cc41bf50160a998bb6f82c14641190a069a6d8",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1003,7 +1042,10 @@
         "Three café colleagues hold simple role-symbol cards around one table; cards are scene props without generated words or logos.",
         "Role discussion, headline, CTA and authentic original logo readable on phone."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "25",
@@ -1065,8 +1107,8 @@
       ],
       "source_sha256": "ab0661b93d527e7b7ddecad190a240e5c6c2df64d35d7a7c7ed92983f6b1d39c",
       "final_sha256": "c7b1453309f0e4b748fd616e58d2ac23eec2ceb33430ed802320619e74456d84",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1074,7 +1116,10 @@
         "A bicycle mechanic shows a younger colleague an illustrated guide and organised tools; no invented text or logo.",
         "One coherent onboarding scene clear on phone; no composition distortion or typography clipping."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "26",
@@ -1136,8 +1181,8 @@
       ],
       "source_sha256": "4b2c183a69f710c83c722ae6f3af9304ba28fbd54dd11568dd4a5eaf76351c81",
       "final_sha256": "3092491410d1354246ca94a7a718c587c204d6a0bbef424152059af0952aff76",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1145,7 +1190,10 @@
         "Basket maker shares an observation about tools while a colleague listens; one coherent work-floor conversation.",
         "Craft and discussion remain clear on phone; headline, CTA and original logo unobstructed."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "27",
@@ -1209,8 +1257,8 @@
       ],
       "source_sha256": "d3249a128af7163e56bd8ba5ce371f5662b04ddda6500a0e60fc3789e002d3c5",
       "final_sha256": "2317fbc5ac6981efa0ac49530c49eca5a770ed3cbf375196c128e46cee61ab59",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1218,7 +1266,10 @@
         "Two print-business colleagues calmly inspect one abstract printed sheet; no fictional report, numbers, blame gesture or generated wording.",
         "Sheet, discussion, headline and CTA clear on phone; original logo intact."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "28",
@@ -1280,8 +1331,8 @@
       ],
       "source_sha256": "743e27b5db9879666cb9306e9b79c756464918f18e81ad5353d7eb18a6d808a3",
       "final_sha256": "4206c0bf19ded4f4aff1352f60028fef918b6080ed32c48c1ec2c095e2bc4475",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1289,7 +1340,10 @@
         "Two textile-business partners compare fabric with a symbolic checklist; marks are simple lines and boxes, without invented specifications or claims.",
         "Fabric and checklist action clear on phone; native proportions retained."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "29",
@@ -1351,8 +1405,8 @@
       ],
       "source_sha256": "969f2caa1ed51e0d04cda826fcf303f600f58362cdd2a2093d23a9e3c664d330",
       "final_sha256": "1800eff9ea2ec70605c95be2a413fb075fc5f67141ebde058bb6448a472470d2",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1360,7 +1414,10 @@
         "Two business partners inspect a sample of beans while one takes notes; notebook has no readable fabricated project data.",
         "Main sample and conversation readable on phone; original logo and CTA unobstructed."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "30",
@@ -1422,8 +1479,8 @@
       ],
       "source_sha256": "66a234193a2cd93b89d49cc0a547f86d917c035e4e0533c7fbb2070524fe357d",
       "final_sha256": "70b1610cae7c120ead941e887754ffe92359afb3b615215a16a6f1adc4d739b2",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1431,7 +1488,10 @@
         "Three business partners discuss one illustrated handshake card with simple service symbols on the table; no institution is impersonated or named.",
         "Discussion, card, headline and CTA clear on phone; original PUM logo separately placed."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "31",
@@ -1493,8 +1553,8 @@
       ],
       "source_sha256": "e21113305630f8651ec53971b5d7bd908ed76a7c39e7fbee65d754bbe2891bb1",
       "final_sha256": "6cf4e788f60112428ae123d3c5d2982abcc18a92fa0b7941d992c7471c06b99a",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1502,7 +1562,10 @@
         "Entrepreneur takes notes at one craft exhibition booth; business cards and notebook are blank with no fabricated contacts.",
         "Exhibition context, note-taking action, headline and authentic logo readable on phone."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "32",
@@ -1564,8 +1627,8 @@
       ],
       "source_sha256": "a55dc35d6226a0f821ec8480da45215c07b61b44381b0a6e73562299ecf9bc1f",
       "final_sha256": "ddb677d2d8dfae9c86ccdea028e08389bf8f09a696f97e2f48b1cb1ed67b8266",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1573,7 +1636,10 @@
         "Weaver discusses yarn and woven fabric with a customer beside one loom; no invented provenance label or certification.",
         "Fabric and yarn context clear on phone; all typography and original PUM logo intact."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "33",
@@ -1635,8 +1701,8 @@
       ],
       "source_sha256": "336d2463b9137b238661fa2c87f4801a2136c62f98ceb4fca06458747f08d01a",
       "final_sha256": "0e473722a6a373fb50b6ea6d6cf2e0ccb86c0584909950c62a20ae13f966598b",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1644,7 +1710,10 @@
         "Two craft-business partners review a blank ledger beside a woven container; no invented environmental figures, certifications or green labels.",
         "Review action, headline and original logo readable on phone; full intended scene retained."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "34",
@@ -1706,8 +1775,8 @@
       ],
       "source_sha256": "6bba5110780f05c425d07a8e5dae43c05ac07e83c425035a458d7400e7bfb87a",
       "final_sha256": "b2eaab0350febb3eadd97f41463b66154b366ae9edb61d818592d557121f452a",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1715,7 +1784,10 @@
         "One reusable empty crate passes between two business partners; no fabricated recycling label or environmental result.",
         "Crate and return action remain clear at phone size; typography and original logo intact."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "35",
@@ -1777,8 +1849,8 @@
       ],
       "source_sha256": "b8ff69a71c03b9373b2ea7b01c211ceb12ef6b1dedcf2dedab5ba86c6fdfab80",
       "final_sha256": "e59501702d9d0a82d396406ca5c068e41035e929fc0a1848ec2ebb5b59eb092c",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-07",
       "visual_qa_findings": [
@@ -1786,7 +1858,10 @@
         "Two hospitality-business colleagues review a blank calendar at a reception counter; no invented dates, sales or occupancy data.",
         "Calendar-planning action and hospitality setting clear on phone; original PUM logo unobstructed."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "36",
@@ -1848,8 +1923,8 @@
       ],
       "source_sha256": "4100fd80dcd4f4fdc1d7f7e8053c1a0eea3d59d05d7572f80be49407a875e6e1",
       "final_sha256": "dcd226dbc1e0db6801afc99199148a9f1753efff963aa20f4bacaad52f2fd9eb",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-08",
       "visual_qa_findings": [
@@ -1857,7 +1932,10 @@
         "One coherent local-guide scene; symbolic map contains no fabricated place names or PUM documentation.",
         "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "37",
@@ -1921,8 +1999,8 @@
       ],
       "source_sha256": "e044cd640dcea4d4adf984238c148647ac1a3411a4b04cd1c53de1627b81e234",
       "final_sha256": "cd67693cb6e2b1330f54cbb8eea1a84b1f4ac39e0213d6f352fd65fbb775072c",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-08",
       "visual_qa_findings": [
@@ -1930,7 +2008,10 @@
         "Two equal partners discuss pictorial planning sheets within one scene; no legible fabricated business figures.",
         "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "38",
@@ -1994,8 +2075,8 @@
       ],
       "source_sha256": "8c682eb124596d8c7c2beb0b890bd325bbec9296594fff8188db0601a7bd96f9",
       "final_sha256": "0e0073c7a12372557dcf089beaca2b6a494f6a2b4d8c52973bb20822cf0c660a",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-08",
       "visual_qa_findings": [
@@ -2003,7 +2084,10 @@
         "Respectful discussion and notebook are hypothetical; no actual expert identity or programme outcome is represented.",
         "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "39",
@@ -2065,8 +2149,8 @@
       ],
       "source_sha256": "700d6cec43516825f36bc8b7a830e260fce5c114631a90ccb213f889ec2fa553",
       "final_sha256": "b6c69c3a999d0307dfd13a61578b5824fa067defac92af43c1c38351916fca87",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-08",
       "visual_qa_findings": [
@@ -2074,7 +2158,10 @@
         "Packing-station trial is a single coherent action; hands, tape dispenser and notebook are plausible and unbranded.",
         "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     },
     {
       "id": "40",
@@ -2140,8 +2227,8 @@
       ],
       "source_sha256": "cda5b1b0ae82d3311456f23788fd923428ae8950831d4b29a2c924af4665ae6d",
       "final_sha256": "0fb35a13957dff7511c65270bc4db19560d708906c02030179af66f9f6e396bc",
-      "brand_status": "pending",
-      "brand_note": "Original authorised logo and social SVG palette verified; current Canva heading font, palette precedence and complete guidelines pending",
+      "brand_status": "verified",
+      "brand_note": "Verified against the available official Canva kit as the user-approved final reference on 8 December 2026. Palette, available Heading/Bold and CTA font families, and authentic logo match. Unavailable written placement, illustration and Instagram hierarchy rules remain documented limits; full external-policy compliance is not claimed.",
       "visual_qa": "passed",
       "visual_qa_date": "2026-12-08",
       "visual_qa_findings": [
@@ -2149,7 +2236,12 @@
         "Equal partners plan one symbolic goal; no named client, real expert, certification or fabricated project record.",
         "Authentic original PUM logo and tagline unobstructed; scene proportions preserved; no grid, collage or text clipping."
       ],
-      "image_prompt": "image-prompts.json"
+      "image_prompt": "image-prompts.json",
+      "brand_reference_check": "matched-available-canva-kit",
+      "brand_reference_check_date": "2026-12-08",
+      "brand_verification_scope": "user-approved-available-official-canva-kit"
     }
-  ]
+  ],
+  "brand_verification_scope": "user-approved-available-official-canva-kit",
+  "brand_scope_approved_date": "2026-12-08"
 }

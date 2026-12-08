@@ -75,3 +75,7 @@ Batch: `batches/2026-12-07-pum-instagram-30/`. Thirty independent native generat
 - Pertanyaan tajam, diskusi lebih berguna.
 - Belajar perlu ruang untuk dicoba.
 - Mulai kolaborasi dari tujuan bersama.
+
+## Canva Brand Kit audit — 8 December 2026
+
+The current Canva kit palette, available Noto Sans Heading/Bold and Permanent Marker CTA families, and original logo identity are verified for all forty existing posts. These supersede the earlier font/palette pending findings. No image, caption or publication date changed. The user explicitly accepted the available official Canva kit as the final reference on 8 December; scoped brand review is complete and all forty current post records are verified. Unavailable additional logo-placement, illustration and social-typography rules remain documented limits; full external-policy compliance is not claimed. See `brand/brand-audit-2026-12-08.json` and `docs/superpowers/verification/2026-12-08-pum-brand-kit-audit.md`.

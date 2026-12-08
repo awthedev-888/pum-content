@@ -23,3 +23,7 @@ Twenty-one institutional source URLs were recorded. Post 36's ASEAN reference wa
 The batch validator with `--expected 30 --allow-drafts` passes structural requirements, uniqueness, PNG dimensions, caption/source files and declared individual generation. The default strict brand gate remains pending because the official current typography/guidelines could not be accessed. Hash-bound visual review, caption review and factual-source review are separate from structural validation.
 
 The publishing campaign will separately validate all forty immutable image/caption pairs and its four Monday rounds before Buffer access. Deployment and credential status are recorded in the campaign verification report; this QA document does not claim that future posts are already published.
+
+## Canva verification update — 8 December 2026
+
+The scoped brand review is complete against the available official Canva kit, explicitly accepted by the user as the final reference on 8 December. Current palette, available Heading/Bold and CTA font families, and authentic logo match. Earlier pending findings in this production report are superseded within that approved scope. Unavailable written logo-placement, illustration and Instagram typography rules remain documented limits. All image bytes and prior visual-review findings remain unchanged. See [current brand audit](brand-audit.md) and [per-post evidence](brand-audit.json).

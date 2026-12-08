@@ -133,5 +133,12 @@
       "captionPath": "batches/2026-12-07-pum-instagram/captions/10-perawatan-alat.md",
       "captionSha256": "a53dd47378ec4f6141e7c11360c57af8b64fc2df58bb58218479197fff6b3364"
     }
-  ]
+  ],
+  "currentBrandVerification": {
+    "status": "verified",
+    "date": "2026-12-08",
+    "scope": "user-approved-available-official-canva-kit",
+    "reference": "brand-audit.json"
+  },
+  "brandStatusNote": "The original brandStatus records the historical scheduling-time status; currentBrandVerification supersedes it for the present user-approved kit scope."
 }
