@@ -63,6 +63,6 @@ Owner: root. Create `.github/workflows/pum-health-monitor.yml`, `.github/workflo
 - [x] Test trust/permission/cadence invariants first; wire the agreed CLI environment interfaces.
 - [x] Run the complete Node suite, both strict batch validators and40-source validation. Independently verify unchanged publisher, workflow, campaign and source hashes against baseline0af3461.
 - [x] Obtain independent spec/quality review and fix findings.
-- [ ] Push a draft PR; run CI and manual health dry checks; merge when clean.
-- [ ] Execute one clearly labelled live notification delivery test on main, verify Issue/assignee/closed test state, and verify real channel health with no false incidents.
-- [ ] Confirm both workflows active, document actual alert limits and final evidence, preserve unresolved alerts at expiry.
+- [x] Push a draft PR; run CI and manual health dry checks; merge when clean. PR #7 merged; preview run 48237753814 passed.
+- [x] Execute one clearly labelled live notification delivery test on main, verify Issue/assignee/closed test state, and verify real channel health with no false incidents. Issue #8 matched the recipient's actual Inbox; ordinary live run 48237973494 reconciled with zero mutations.
+- [x] Confirm both workflows active, document actual alert limits and final evidence, preserve unresolved alerts at expiry. See `docs/superpowers/verification/2026-12-09-pum-alerts.md`.

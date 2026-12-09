@@ -1,0 +1,95 @@
+{
+  "verifiedDate": "2026-12-09",
+  "timezone": "Asia/Makassar",
+  "repository": "awthedev-888/pum-content",
+  "recipient": "awthedev-888",
+  "delivery": "GitHub Inbox via assigned and mentioned bot Issues",
+  "implementationCommit": "52e39dc584dbaa65896098cfc5c627fa991840b3",
+  "implementationPullRequest": 7,
+  "nodeTests": {"total": 126, "passed": 126, "failed": 0},
+  "activeWorkflowIds": {"publisher": 443992421, "health": 446490262, "failureAlerts": 446490265},
+  "runs": {
+    "pushCi": 48237335616,
+    "pullRequestCi": 48237656435,
+    "healthPreview": 48237753814,
+    "deliveryTest": 48237856057,
+    "ordinaryLiveHealth": 48237973494,
+    "healthCompletionListener": 48238030278,
+    "publisherReadOnly": 48237893178,
+    "publisherCompletionListener": 48237968090
+  },
+  "inboxTest": {
+    "issueNumber": 8,
+    "issueUrl": "https://github.com/awthedev-888/pum-content/issues/8",
+    "author": "github-actions[bot]",
+    "assignee": "awthedev-888",
+    "ownerMentionVerified": true,
+    "issueState": "closed",
+    "actualRecipientInboxMatch": true,
+    "notificationReason": "mention",
+    "unreadWhenVerified": true,
+    "notificationUpdatedAt": "2026-12-09T05:41:54Z",
+    "markedReadByVerification": false
+  },
+  "ordinaryHealth": {
+    "reportArtifact": "pum-health-48237973494-1",
+    "producingAttempt": 1,
+    "consumerAttempt": 1,
+    "dryRun": false,
+    "testNotification": false,
+    "status": "reconciled",
+    "created": 0,
+    "reopened": 0,
+    "closed": 0,
+    "report": {
+      "schemaVersion": 1,
+      "campaignId": "pum-instagram-2026",
+      "checkedAt": "2026-12-09T05:41:59.861Z",
+      "windowClosed": false,
+      "complete": true,
+      "incidents": [],
+      "metrics": {"inspectedPosts": 84, "matchedPosts": 10, "duePosts": 0, "sentPosts": 0}
+    }
+  },
+  "listenerStatuses": {"health": "reconciled", "publisher": "reconciled"},
+  "publisherReadOnly": {
+    "inspectedPosts": 84,
+    "round": 1,
+    "rounds": 4,
+    "matchedPosts": 10,
+    "freeSlots": 0,
+    "wouldSchedule": 0,
+    "overdue": 0,
+    "journalSkipped": true
+  },
+  "preservation": {
+    "baseline": "0af3461b68f7085bdb6bf111a3f8981a2bef6ade",
+    "identicalProtectedGitBlobsAndModes": 84,
+    "images": 40,
+    "captions": 40,
+    "allAssetSha256MatchCampaign": true,
+    "publisherWorkflowUnchanged": true,
+    "publisherAndJournalScriptsUnchanged": true,
+    "campaignManifestUnchanged": true,
+    "publicationWeekday": "Monday",
+    "publicationTimeWita": "10:00",
+    "firstDueAt": "2026-12-14T02:00:00.000Z",
+    "lastDueAt": "2027-09-13T02:00:00.000Z"
+  },
+  "monitoring": {
+    "healthCronUtc": ["35 0,6,12,18 * * *", "45 2 * * 1"],
+    "publicationGraceMinutes": 30,
+    "maxBufferQueriesPerCheck": 6,
+    "closeAt": "2027-09-14T02:00:00.000Z",
+    "requiresLocalMachine": false,
+    "bufferPostMutationsDuringVerification": 0,
+    "productionFailuresDeliberatelyInduced": false
+  },
+  "limits": [
+    "GitHub scheduled execution may be delayed; a total GitHub outage cannot self-notify.",
+    "Device push and email depend on account preferences and were not verified.",
+    "Buffer sent is provider-reported delivery; actual publication time is not invented.",
+    "Campaign closure does not prove all posts published and does not clear unresolved incidents.",
+    "Failure scenarios were verified with fixtures; live acceptance verified healthy operation and Inbox transport."
+  ]
+}
