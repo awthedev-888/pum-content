@@ -1,0 +1,136 @@
+name: PUM Health Monitor
+
+on:
+  schedule:
+    # Every six hours; these checks never publish or reschedule a post.
+    - cron: '35 0,6,12,18 * * *'
+    # Monday 10:45 WITA, after the 10:00 publication and 30-minute grace.
+    - cron: '45 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview health incidents; execution failures still use the workflow failure listener'
+        type: boolean
+        required: true
+        default: true
+      test_notification:
+        description: 'Explicit live delivery test; creates and closes a labelled test Issue'
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+env:
+  PUM_ALERT_CLOSE_AT: '2027-09-14T02:00:00.000Z'
+
+concurrency:
+  group: pum-health-observation
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  health:
+    name: Read PUM channel and delivery health
+    if: >-
+      github.repository == 'awthedev-888/pum-content' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+    outputs:
+      report_artifact: ${{ steps.report_identity.outputs.name }}
+      report_attempt: ${{ steps.report_identity.outputs.attempt }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check campaign window without network
+        id: window
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          const open = Date.now() < Date.parse(process.env.PUM_ALERT_CLOSE_AT);
+          appendFileSync(process.env.GITHUB_OUTPUT, `open=${open}\n`);
+          NODE
+      - name: Identify the report's producing attempt
+        id: report_identity
+        if: steps.window.outputs.open == 'true'
+        env:
+          PUM_ARTIFACT_NAME: pum-health-${{ github.run_id }}-${{ github.run_attempt }}
+          PUM_ARTIFACT_ATTEMPT: ${{ github.run_attempt }}
+        run: printf 'name=%s\nattempt=%s\n' "$PUM_ARTIFACT_NAME" "$PUM_ARTIFACT_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          node-version: '22'
+      - name: Read metadata without publishing or downloading media
+        if: steps.window.outputs.open == 'true'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PUM_HEALTH_REPORT: ${{ runner.temp }}/report.json
+        run: node scripts/check-pum-health.mjs
+      - name: Preserve this run's bounded health report
+        if: always() && steps.window.outputs.open == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.report_identity.outputs.name }}
+          path: ${{ runner.temp }}/report.json
+          if-no-files-found: warn
+          retention-days: 2
+
+  notify:
+    name: Reconcile owner-addressed PUM alerts
+    if: >-
+      always() && github.repository == 'awthedev-888/pum-content' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: health
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    concurrency:
+      group: pum-alert-writer
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check campaign window without network
+        id: window
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          const open = Date.now() < Date.parse(process.env.PUM_ALERT_CLOSE_AT);
+          appendFileSync(process.env.GITHUB_OUTPUT, `open=${open}\n`);
+          NODE
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          node-version: '22'
+      - name: Read only the artifact produced by this run
+        if: steps.window.outputs.open == 'true' && needs.health.outputs.report_artifact != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.health.outputs.report_artifact }}
+          path: ${{ runner.temp }}/pum-health
+      - name: Deliver or preview incident notifications
+        if: steps.window.outputs.open == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUM_ALERT_MODE: health
+          PUM_HEALTH_REPORT: ${{ runner.temp }}/pum-health/report.json
+          PUM_HEALTH_JOB_RESULT: ${{ needs.health.result }}
+          PUM_HEALTH_PRODUCING_ATTEMPT: ${{ needs.health.outputs.report_attempt }}
+          PUM_ALERT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          PUM_ALERT_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test_notification && 'true' || 'false' }}
+        run: node scripts/notify-pum-alerts.mjs

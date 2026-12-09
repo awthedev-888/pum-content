@@ -1,0 +1,55 @@
+name: PUM Failure Alerts
+
+on:
+  workflow_run:
+    workflows: ['PUM Buffer Mondays', 'PUM Health Monitor']
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+env:
+  PUM_ALERT_CLOSE_AT: '2027-09-14T02:00:00.000Z'
+
+jobs:
+  notify:
+    name: Notify or resolve a production workflow incident
+    if: >-
+      github.repository == 'awthedev-888/pum-content' &&
+      github.event.workflow_run.head_repository.full_name == 'awthedev-888/pum-content' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      (github.event.workflow_run.event == 'schedule' ||
+       github.event.workflow_run.event == 'workflow_dispatch')
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: pum-alert-writer
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check campaign window without network
+        id: window
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          const open = Date.now() < Date.parse(process.env.PUM_ALERT_CLOSE_AT);
+          appendFileSync(process.env.GITHUB_OUTPUT, `open=${open}\n`);
+          NODE
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          node-version: '22'
+      - name: Reconcile the trusted production execution outcome
+        if: steps.window.outputs.open == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUM_ALERT_MODE: workflow
+          PUM_ALERT_DRY_RUN: 'false'
+        run: node scripts/notify-pum-alerts.mjs

@@ -2,6 +2,8 @@
 
 This finite campaign schedules forty images with their corresponding Bahasa Indonesia captions to **@pum_indonesia**, via Buffer, in four fixed rounds of ten. The user authorised the original ten review drafts and thirty additional posts on 7 December 2026. Current brand status is **verified against the available official Canva kit**, explicitly accepted by the user as the final reference on 8 December. Palette, available Heading/Bold and CTA font families, and original logo identity match. Unavailable written logo-placement, illustration and social-typography rules remain documented limits; full external-policy compliance is not claimed. See the [current brand audit](../../docs/superpowers/verification/2026-12-08-pum-brand-kit-audit.md).
 
+Cloud failure alerts target **GitHub Inbox @awthedev-888** using owner-assigned Issues. Channel/delivery health is checked every six hours and Mondays at 10:45 WITA, independently of the unchanged 10:00 WITA publication times. Completed production workflow failures also trigger a listener. See [notification operation and limits](ALERTS.md).
+
 The original ten use `batches/2026-12-07-pum-instagram/`; entries 11–40 use `batches/2026-12-07-pum-instagram-30/`. The original ten slugs, dates, captions and image hashes remain unchanged.
 
 Each Monday, **14 December 2026–13 September 2027 at 10:00 Asia/Makassar (02:00 UTC)**, Buffer automatically publishes one image with its matching caption. The forty dates and source SHA-256 hashes are fixed in [campaign.json](campaign.json). The verified Buffer channel ID is `6a977f85065799be466f19c3`.
