@@ -2,6 +2,8 @@
 
 Tujuan notifikasi: **GitHub Inbox akun @awthedev-888**, melalui Issue di repositori ini yang ditugaskan dan menyebut akun tersebut. Tidak memerlukan Mac/Codex menyala, layanan berbayar tambahan, atau API key baru.
 
+Aktif dan diuji pada **9 Desember 2026**: [Issue uji #8](https://github.com/awthedev-888/pum-content/issues/8) benar-benar cocok dengan notifikasi Inbox penerima, kemudian sudah ditutup otomatis. Pemeriksaan kesehatan live lengkap tidak menemukan insiden dan tidak mengubah antrean. [Bukti pengujian dan batas operasional](../../docs/superpowers/verification/2026-12-09-pum-alerts.md).
+
 ## Yang dipantau
 
 | Kondisi | Pemeriksaan | Notifikasi |
