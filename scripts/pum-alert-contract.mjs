@@ -1,5 +1,5 @@
 import { isProxy } from 'node:util/types';
-import { CAMPAIGN_WINDOW } from './refill-pum-buffer.mjs';
+import { CAMPAIGN_WINDOW, campaignDueAt } from './refill-pum-buffer.mjs';
 
 export const ALERT_REPOSITORY = 'awthedev-888/pum-content';
 export const ALERT_OWNER = 'awthedev-888';
@@ -11,16 +11,17 @@ export const INCIDENT_CODES = Object.freeze([
 
 const CAMPAIGN_ID = 'pum-instagram-2026';
 const CAMPAIGN_POST_COUNT = 40;
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
-const FIRST_DUE = Date.parse(CAMPAIGN_WINDOW.firstDueAt);
+const ROUND_SIZE = 10;
 const CLOSES_AT = Date.parse(CAMPAIGN_WINDOW.closesAt);
 const DUE_BY_ID = new Map(Array.from({ length: CAMPAIGN_POST_COUNT }, (_, index) => [
   String(index + 1).padStart(2, '0'),
-  new Date(FIRST_DUE + index * WEEK_MS).toISOString(),
+  campaignDueAt(index),
 ]));
+const POST_IDS = [...DUE_BY_ID.keys()];
 const MAX_INCIDENTS = 100;
+const MAX_SUCCESSES = 43;
 const MAX_METRIC = 1_000_000;
-const REPORT_OPTIONS = ['checkedAt', 'windowClosed', 'complete', 'incidents', 'metrics'];
+const REPORT_OPTIONS = ['checkedAt', 'windowClosed', 'complete', 'incidents', 'metrics', 'successes'];
 const REPORT_FIELDS = ['schemaVersion', 'campaignId', ...REPORT_OPTIONS];
 const ZERO_METRICS = { inspectedPosts: 0, matchedPosts: 0, duePosts: 0, sentPosts: 0 };
 const METRIC_FIELDS = Object.keys(ZERO_METRICS);
@@ -80,16 +81,32 @@ function checkCampaign(campaign) {
   }
 }
 
+function checkPostEvent(event) {
+  checkFields(event, ['key', 'code', 'postId', 'dueAt']);
+  checkPostIdentity(event.postId, event.dueAt);
+  requireValid(event.key === `${event.code}:${event.postId}`);
+}
+
 function checkIncident(incident) {
   requireValid(isPlainRecord(incident) && hasDataField(incident, 'code') && INCIDENT_CODES.includes(incident.code));
   if (incident.code.startsWith('post_')) {
-    checkFields(incident, ['key', 'code', 'postId', 'dueAt']);
-    checkPostIdentity(incident.postId, incident.dueAt);
-    requireValid(incident.key === `${incident.code}:${incident.postId}`);
+    checkPostEvent(incident);
     return;
   }
   checkFields(incident, ['key', 'code']);
   requireValid(incident.key === incident.code);
+}
+
+function checkSuccess(success, checkedTime, postIncidentIds) {
+  requireValid(isPlainRecord(success) && hasDataField(success, 'code'));
+  if (success.code === 'post_sent') {
+    checkPostEvent(success);
+    requireValid(Date.parse(success.dueAt) <= checkedTime && !postIncidentIds.has(success.postId));
+    return;
+  }
+  checkFields(success, ['key', 'code', 'round']);
+  requireValid(success.code === 'round_queued' && [2, 3, 4].includes(success.round) &&
+    success.key === `round_queued:${success.round}`);
 }
 
 function checkMetrics(metrics) {
@@ -100,47 +117,79 @@ function checkMetrics(metrics) {
     duePosts <= CAMPAIGN_POST_COUNT && sentPosts <= Math.min(matchedPosts, duePosts));
 }
 
+function checkRoundEvidence(round, checkedTime, matchedPosts, sentPostIds, postIncidentIds) {
+  const predecessors = POST_IDS.slice(0, (round - 1) * ROUND_SIZE);
+  const roundEnd = round * ROUND_SIZE;
+  requireValid(matchedPosts >= roundEnd && Date.parse(DUE_BY_ID.get(predecessors.at(-1))) <= checkedTime);
+  requireValid(predecessors.every(id => sentPostIds.has(id)));
+  requireValid(POST_IDS.slice(0, roundEnd).every(id => !postIncidentIds.has(id)));
+}
+
 export function validateHealthReport(report, campaign) {
   checkFields(report, REPORT_FIELDS);
-  const { schemaVersion, campaignId, checkedAt, windowClosed, complete, incidents, metrics } = report;
-  requireValid(schemaVersion === 1 && campaignId === CAMPAIGN_ID && isCanonicalTimestamp(checkedAt) &&
+  const { schemaVersion, campaignId, checkedAt, windowClosed, complete, incidents, metrics, successes } = report;
+  requireValid(schemaVersion === 2 && campaignId === CAMPAIGN_ID && isCanonicalTimestamp(checkedAt) &&
     typeof windowClosed === 'boolean' && typeof complete === 'boolean');
+  const checkedTime = Date.parse(checkedAt);
   checkList(incidents, MAX_INCIDENTS);
+  checkList(successes, MAX_SUCCESSES);
+  requireValid(successes.length === 0 || (complete && checkedTime < CLOSES_AT));
   if (windowClosed) {
-    requireValid(!complete && incidents.length === 0 && Date.parse(checkedAt) >= CLOSES_AT);
+    requireValid(!complete && incidents.length === 0 && checkedTime >= CLOSES_AT);
   } else {
     requireValid(complete || incidents.length > 0);
   }
   const keys = new Set();
+  const postIncidentIds = new Set();
   for (const incident of incidents) {
     checkIncident(incident);
     requireValid(!keys.has(incident.key));
     keys.add(incident.key);
+    if (incident.code.startsWith('post_')) postIncidentIds.add(incident.postId);
   }
   requireValid(!complete || !keys.has('monitor_unavailable'));
+  const sentPostIds = new Set();
+  const rounds = [];
+  for (const success of successes) {
+    checkSuccess(success, checkedTime, postIncidentIds);
+    requireValid(!keys.has(success.key));
+    keys.add(success.key);
+    if (success.code === 'post_sent') sentPostIds.add(success.postId);
+    else rounds.push(success.round);
+  }
   checkMetrics(metrics);
+  requireValid(!complete || sentPostIds.size === metrics.sentPosts);
+  for (const round of rounds) {
+    checkRoundEvidence(round, checkedTime, metrics.matchedPosts, sentPostIds, postIncidentIds);
+  }
   checkCampaign(campaign);
   return report;
 }
 
 export function makeHealthReport(options, campaign) {
   checkFields(options, REPORT_OPTIONS, false);
-  const { checkedAt, windowClosed = false, complete = true, incidents = [], metrics = { ...ZERO_METRICS } } = options;
-  const report = { schemaVersion: 1, campaignId: CAMPAIGN_ID, checkedAt, windowClosed, complete, incidents, metrics };
+  const {
+    checkedAt, windowClosed = false, complete = true, incidents = [], metrics = { ...ZERO_METRICS }, successes = [],
+  } = options;
+  const report = { schemaVersion: 2, campaignId: CAMPAIGN_ID, checkedAt, windowClosed, complete, incidents, metrics, successes };
   return validateHealthReport(report, campaign);
+}
+
+function makePostEvent(code, post) {
+  requireValid(isPlainRecord(post) && hasDataField(post, 'id') && hasDataField(post, 'dueAt'));
+  checkPostIdentity(post.id, post.dueAt);
+  return { key: `${code}:${post.id}`, code, postId: post.id, dueAt: post.dueAt };
 }
 
 export function healthIncident(code, post) {
   requireValid(INCIDENT_CODES.includes(code));
-  const incident = { key: code, code };
-  if (code.startsWith('post_')) {
-    requireValid(isPlainRecord(post) && hasDataField(post, 'id') && hasDataField(post, 'dueAt'));
-    checkPostIdentity(post.id, post.dueAt);
-    incident.key = `${code}:${post.id}`;
-    incident.postId = post.id;
-    incident.dueAt = post.dueAt;
-  } else {
-    requireValid(post === undefined);
-  }
-  return incident;
+  if (code.startsWith('post_')) return makePostEvent(code, post);
+  requireValid(post === undefined);
+  return { key: code, code };
+}
+
+export function healthSuccess(code, postOrRound) {
+  if (code === 'post_sent') return makePostEvent(code, postOrRound);
+  requireValid(code === 'round_queued' && [2, 3, 4].includes(postOrRound));
+  return { key: `round_queued:${postOrRound}`, code, round: postOrRound };
 }

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "campaignId": "pum-instagram-2026",
+  "runs": [
+    {
+      "runId": "47952645062",
+      "runAttempt": 1,
+      "runUrl": "https://github.com/awthedev-888/pum-content/actions/runs/47952645062",
+      "executedAt": "2026-12-08T00:20:02.375Z",
+      "sourceSha": "93c99e3bdc8d1e70872a95fc982f02c413dfdbd9",
+      "event": "workflow_dispatch",
+      "validateResult": "success",
+      "refillResult": "success",
+      "campaignWindow": {
+        "firstDueAt": "2026-12-14T02:00:00.000Z",
+        "lastDueAt": "2027-09-13T02:00:00.000Z",
+        "closesAt": "2027-09-14T02:00:00.000Z"
+      }
+    },
+    {
+      "runId": "47959577367",
+      "runAttempt": 1,
+      "runUrl": "https://github.com/awthedev-888/pum-content/actions/runs/47959577367",
+      "executedAt": "2026-12-08T01:06:21.071Z",
+      "sourceSha": "b500e6943010fb2c79e4a0dcaa646dbc2c4f563d",
+      "event": "workflow_dispatch",
+      "validateResult": "success",
+      "refillResult": "success",
+      "campaignWindow": {
+        "firstDueAt": "2026-12-14T02:00:00.000Z",
+        "lastDueAt": "2027-09-13T02:00:00.000Z",
+        "closesAt": "2027-09-14T02:00:00.000Z"
+      }
+    }
+  ]
+}

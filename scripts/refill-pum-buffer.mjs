@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { appendFile, readFile, realpath } from 'node:fs/promises';
+import { appendFile, readFile, realpath, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -9,13 +9,20 @@ const BATCHES = ['batches/2026-12-07-pum-instagram', 'batches/2026-12-07-pum-ins
 const ROUND_SIZE = 10;
 const POST_COUNT = 40;
 const START = Date.parse('2026-12-14T02:00:00.000Z');
-const WEEK = 7 * 24 * 60 * 60 * 1000;
-export const CAMPAIGN_WINDOW = Object.freeze({ firstDueAt: '2026-12-14T02:00:00.000Z', lastDueAt: '2027-09-13T02:00:00.000Z', closesAt: '2027-09-14T02:00:00.000Z' });
+const DAY = 24 * 60 * 60 * 1000;
+export const CAMPAIGN_WINDOW = Object.freeze({ firstDueAt: '2026-12-14T02:00:00.000Z', lastDueAt: '2027-04-29T02:00:00.000Z', closesAt: '2027-04-30T02:00:00.000Z' });
+const CLOSES_AT = Date.parse(CAMPAIGN_WINDOW.closesAt);
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const VERIFIED_CHANNEL_ID = '6a977f85065799be466f19c3';
 const POST_FIELDS = 'id channelId text dueAt status schedulingType assets { id mimeType source status } metadata { ... on InstagramPostMetadata { type shouldShareToFeed } }';
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const normalize = text => String(text ?? '').normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+
+export function campaignDueAt(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= POST_COUNT) throw new RangeError('PUM campaign index must be between 0 and 39');
+  const days = 7 * Math.floor(index / 2) + 3 * (index % 2);
+  return new Date(START + days * DAY).toISOString();
+}
 
 export function validateCampaign(campaign) {
   if (campaign?.campaignId !== 'pum-instagram-2026' || campaign.target?.handle !== 'pum_indonesia' || campaign.target?.channelId !== VERIFIED_CHANNEL_ID || campaign.target?.service !== 'instagram' || campaign.target?.timezone !== 'Asia/Makassar' || campaign.queueLimit !== 10) throw new Error('Invalid campaign or target channel configuration');
@@ -25,7 +32,7 @@ export function validateCampaign(campaign) {
   for (const [index, post] of campaign.posts.entries()) {
     const id = String(index + 1).padStart(2, '0');
     if (post.id !== id || !new RegExp(`^${id}-[a-z0-9-]+$`).test(post.slug)) throw new Error(`Invalid or duplicate campaign id/slug at entry ${id}`);
-    if (post.dueAt !== new Date(START + index * WEEK).toISOString()) throw new Error(`Invalid Monday 10:00 WITA schedule for ${id}`);
+    if (post.dueAt !== campaignDueAt(index)) throw new Error(`Invalid Monday/Thursday 10:00 WITA schedule for ${id}`);
     const batch = BATCHES[index < ROUND_SIZE ? 0 : 1];
     if (post.imagePath !== `${batch}/images/${post.slug}.png` || post.captionPath !== `${batch}/captions/${post.slug}.md`) throw new Error(`Image/caption pairing mismatch for ${id}`);
     if (![post.imageSha256, post.captionSha256].every(s => /^[a-f0-9]{64}$/.test(s))) throw new Error(`Invalid source hash for ${id}`);
@@ -75,22 +82,27 @@ function timestamp(value) {
   return result;
 }
 
-export function selectPostsToCreate({ campaign, existingPosts, now = new Date() }) {
+export function selectPostsToCreate({ campaign, existingPosts, bindingsById = new Map(), now = new Date() }) {
   validateCampaign(campaign);
   if (!Number.isFinite(now.getTime())) throw new Error('Invalid current time');
   const planned = [], skipped = [], expired = [], matchesById = new Map();
   const capacity = Math.max(0, campaign.queueLimit - existingPosts.filter(p => ['scheduled', 'sending'].includes(p.status)).length);
   for (const post of campaign.posts) {
     const due = Date.parse(post.dueAt);
-    const matches = existingPosts.filter(p => timestamp(p.dueAt) === due || normalize(p.text) === normalize(post.text));
+    const bound = bindingsById.get(post.id);
+    const matches = existingPosts.filter(p => (bound && p.id === bound.bufferPostId) || timestamp(p.dueAt) === due || normalize(p.text) === normalize(post.text));
     if (matches.length > 1) throw new Error(`Duplicate or conflicting Buffer posts for ${post.id}; review required`);
+    if (bound && !matches.length) throw new Error(`Bound Buffer post is missing for ${post.id}; review required`);
     if (matches.length) {
       const match = matches[0];
+      if (bound && match.id !== bound.bufferPostId) throw new Error(`Bound Buffer post identity changed for ${post.id}; review required`);
       if (timestamp(match.dueAt) !== due || match.text !== post.text) throw new Error(`Caption/date conflict for ${post.id}; review required`);
-      if (!['scheduled', 'sending', 'sent'].includes(match.status)) throw new Error(`Campaign ${post.id} has status ${match.status}; review required`);
+      if (!['scheduled', 'sending', 'sent'].includes(match.status)) throw new Error(`Campaign ${post.id} has an unexpected Buffer status; review required`);
+      if (match.status === 'sent' && due > now.getTime()) throw new Error(`Campaign ${post.id} is marked sent before its due time; review required`);
       if (match.schedulingType !== 'automatic') throw new Error(`Campaign ${post.id} is not automatic publishing; review required`);
       if (match.metadata?.type !== 'post' || match.metadata?.shouldShareToFeed !== true) throw new Error(`Campaign ${post.id} is not the authorised feed post; review required`);
       if (match.assets?.length !== 1 || !match.assets[0].id || !match.assets[0].mimeType?.startsWith('image/')) throw new Error(`Campaign ${post.id} has no single image asset; review required`);
+      if (bound && match.assets[0].id !== bound.assetId) throw new Error(`Bound Buffer asset identity changed for ${post.id}; review required`);
       matchesById.set(post.id, match);
       skipped.push({ ...post, bufferPostId: match.id, status: match.status });
     } else if (due <= now.getTime()) expired.push(post);
@@ -112,20 +124,25 @@ export function selectPostsToCreate({ campaign, existingPosts, now = new Date() 
 }
 
 export class BufferClient {
-  constructor({ token, fetchImpl = fetch, timeoutMs = 30_000, maxRequests = 120 } = {}) {
+  constructor({ token, fetchImpl = fetch, timeoutMs = 30_000, maxRequests = 120, clock = () => new Date() } = {}) {
     if (!token) throw new Error('BUFFER_API_KEY is required');
     this.token = token;
     this.fetchImpl = fetchImpl;
     this.timeoutMs = timeoutMs;
     this.maxRequests = maxRequests;
+    this.clock = clock;
     this.requests = 0;
   }
 
   async fetchOnce(url, options, { mutation = false, upload = false } = {}) {
+    const now = this.clock();
+    if (!(now instanceof Date) || !Number.isFinite(now.getTime())) throw new Error('Invalid current time for Buffer request');
+    const remaining = CLOSES_AT - now.getTime();
+    if (remaining <= 0) throw new Error('PUM campaign window closed; Buffer request skipped');
     if (++this.requests > this.maxRequests) throw new Error('Buffer request budget exceeded; refusing incomplete reconciliation');
     let response;
     try {
-      response = await this.fetchImpl(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(this.timeoutMs) });
+      response = await this.fetchImpl(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(Math.min(this.timeoutMs, remaining)) });
     } catch {
       throw new Error(mutation || upload ? 'Buffer write outcome uncertain; review Buffer before another run. No automatic retry.' : 'Buffer read request failed or timed out; no writes attempted by this request');
     }
@@ -251,19 +268,28 @@ export class BufferClient {
   }
 }
 
-export async function runRefill({ client, campaign, dryRun = true, now = new Date(), clock = () => new Date() }) {
+export async function runRefill({ client, campaign, bindings: verifiedBindings, dryRun = true, now = new Date(), clock = () => new Date() }) {
   validateCampaign(campaign);
   // Check every source before the first API read or write, including entries already queued.
   for (const post of campaign.posts) {
     validatePng(post.imageBytes, post.imageSha256, post.id);
     if (!Buffer.isBuffer(post.captionBytes) || sha256(post.captionBytes) !== post.captionSha256 || post.text !== post.captionBytes.toString('utf8').trim()) throw new Error(`Loaded caption hash/text mismatch for ${post.id}`);
   }
+  const { emptyBindings, loadBindings, mergeBindings, validateBindings } = await import('./pum-buffer-bindings.mjs');
+  let bindings = verifiedBindings === undefined ? await loadBindings({ campaign }) : validateBindings(verifiedBindings, campaign);
+  const bindingsById = new Map(bindings.posts.map(binding => [binding.postId, binding]));
+  const bind = (post, bufferPostId, assetId) => {
+    const verified = { postId: post.id, bufferPostId, assetId, imageSha256: post.imageSha256 };
+    bindings = mergeBindings(bindings, { ...emptyBindings(), posts: [verified] }, campaign);
+  };
   const target = await client.discoverInstagramChannel();
   const existingPosts = await client.listPosts(target);
-  const plan = selectPostsToCreate({ campaign, existingPosts, now });
+  const plan = selectPostsToCreate({ campaign, existingPosts, bindingsById, now });
   for (const post of plan.skipped) {
     const match = existingPosts.find(p => p.id === post.bufferPostId);
-    await client.verifyImageAsset({ post, asset: match.assets[0] });
+    const asset = match.assets[0];
+    await client.verifyImageAsset({ post, asset });
+    bind(post, match.id, asset.id);
   }
   const created = [];
   const expiredDuringRun = post => {
@@ -281,37 +307,56 @@ export async function runRefill({ client, campaign, dryRun = true, now = new Dat
       if (expiredDuringRun(post)) break;
       const result = await client.createScheduledImagePost({ channelId: target.channelId, post, assetId: asset.id });
       created.push({ campaignId: post.id, bufferPostId: result.id, dueAt: result.dueAt });
+      bind(post, result.id, asset.id);
     } catch (error) {
       error.createdPosts = created;
       error.failedCampaignId = post.id;
       throw error;
     }
   }
-  return { ...plan, created, inspectedCount: existingPosts.length };
+  return { ...plan, created, bindings, inspectedCount: existingPosts.length };
 }
 
 function summary(result, dryRun) {
-  return [`## PUM Buffer — ${dryRun ? 'Read-only dry run' : 'Live refill'}`, '', `- Inspected: ${result.inspectedCount} Buffer posts`, `- Round: ${result.round ?? 'all four complete'} of 4`, `- Queue slots free: ${result.capacity} of 10`, ...(result.waiting ? [`- ${result.waiting}`] : []), `- ${dryRun ? 'Would schedule' : 'Scheduled'}: ${dryRun ? result.planned.length : result.created.length}`, `- Already queued/sent: ${result.skipped.length}`, `- Missing overdue (never caught up): ${result.expired.length}`, '- Original draft brand status: pending; scheduling was explicitly authorised.', '', ...result.planned.map(p => `- ${p.id}: ${p.dueAt} (Monday 10:00 WITA)`) ].join('\n') + '\n';
+  return [`## PUM Buffer — ${dryRun ? 'Read-only dry run' : 'Live refill'}`, '', `- Inspected: ${result.inspectedCount} Buffer posts`, `- Round: ${result.round ?? 'all four complete'} of 4`, `- Queue slots free: ${result.capacity} of 10`, ...(result.waiting ? [`- ${result.waiting}`] : []), `- ${dryRun ? 'Would schedule' : 'Scheduled'}: ${dryRun ? result.planned.length : result.created.length}`, `- Already queued/sent: ${result.skipped.length}`, `- Missing overdue (never caught up): ${result.expired.length}`, '- Original draft brand status: pending; scheduling was explicitly authorised.', '', ...result.planned.map(p => `- ${p.id}: ${p.dueAt} (Monday/Thursday 10:00 WITA)`) ].join('\n') + '\n';
 }
 
-export async function main({ now = new Date() } = {}) {
+export async function main({ clock = () => new Date(), now = clock() } = {}) {
   if (process.argv.slice(2).some(arg => arg !== '--validate-only')) throw new Error('Only --validate-only is supported');
   if (!(now instanceof Date) || !Number.isFinite(now.getTime())) throw new Error('Invalid current time');
-  if (!process.argv.includes('--validate-only') && now.getTime() >= Date.parse(CAMPAIGN_WINDOW.closesAt)) {
+  if (!process.argv.includes('--validate-only') && now.getTime() >= CLOSES_AT) {
     const report = '## PUM Buffer — Campaign window closed\n\nNo additional posts; offline exit after the final due date plus one day. This is not proof of publication.\n';
     process.stdout.write(report);
     if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report);
     return;
   }
   const campaign = await loadCampaign();
-  if (process.argv.includes('--validate-only')) { process.stdout.write('Validated 40 original PNG/caption pairs in four rounds of ten and Monday 10:00 Asia/Makassar dates.\n'); return; }
+  if (process.argv.includes('--validate-only')) { process.stdout.write('Validated 40 original PNG/caption pairs in four rounds of ten and Monday/Thursday 10:00 Asia/Makassar dates.\n'); return; }
   const setting = process.env.DRY_RUN ?? 'true';
   if (!['true', 'false'].includes(setting)) throw new Error('DRY_RUN must be true or false');
   const dryRun = setting === 'true';
-  const result = await runRefill({ client: new BufferClient({ token: process.env.BUFFER_API_KEY }), campaign, dryRun, now });
+  const reportPath = dryRun ? undefined : process.env.PUM_BINDINGS_REPORT;
+  let receiptFor;
+  if (reportPath) {
+    const { emptyBindings, makeBindingsReceipt } = await import('./pum-buffer-bindings.mjs');
+    receiptFor = bindings => makeBindingsReceipt({
+      campaign, runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+      checkedAt: new Date(), bindings,
+    });
+    receiptFor(emptyBindings());
+  }
+  const result = await runRefill({ client: new BufferClient({ token: process.env.BUFFER_API_KEY, clock }), campaign, dryRun, now, clock });
   const report = summary(result, dryRun);
   process.stdout.write(report);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, report);
+  if (receiptFor) {
+    const receipt = receiptFor(result.bindings);
+    try {
+      await writeFile(reportPath, `${JSON.stringify(receipt, null, 2)}\n`, { flag: 'wx', mode: 0o600 });
+    } catch {
+      throw new Error('PUM bindings receipt could not be saved; review required');
+    }
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch(async error => {

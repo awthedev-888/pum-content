@@ -266,6 +266,21 @@ function healthIssueMap(issues) {
   return byKey;
 }
 
+const successMarker = key => `<!-- pum-cloud-alert:v1 success ${key} -->`;
+
+function successIssueMap(issues) {
+  const byKey = new Map();
+  for (const issue of issues) {
+    if (!isBot(issue.user)) continue;
+    const match = /^<!-- pum-cloud-alert:v1 success (post_sent:(?:0[1-9]|[1-3][0-9]|40)|round_queued:[2-4]) -->$/.exec(firstLine(issue.body));
+    if (!match) continue;
+    const [, key] = match;
+    if (byKey.has(key)) throw new AlertError('Multiple bot issues have the same PUM success marker');
+    byKey.set(key, issue);
+  }
+  return byKey;
+}
+
 function invalidHealthReport(now) {
   return makeHealthReport({
     checkedAt: now.toISOString(), complete: false, incidents: [healthIncident('monitor_unavailable')],
@@ -288,6 +303,48 @@ function healthDescription(incident) {
   const postLabel = incident.postId ? ` (postingan ${incident.postId})` : '';
   const schedule = incident.postId ? `\n\nPostingan ${incident.postId} dijadwalkan pada ${incident.dueAt} (UTC).` : '';
   return { title: `PUM Indonesia — ${label}${postLabel}`, body: `${description}${schedule}` };
+}
+
+function successDescription(success, checkedAt) {
+  const observation = `Waktu pemeriksaan ${checkedAt} (UTC).`;
+  if (success.code === 'post_sent') {
+    const { postId, dueAt } = success;
+    return {
+      title: `PUM Indonesia — Postingan ${postId} terkonfirmasi terkirim`,
+      body: `Buffer mengonfirmasi bahwa postingan ${postId} sudah terkirim ke Instagram. Postingan ini dijadwalkan pada ${dueAt} (UTC). ${observation}`,
+    };
+  }
+  return {
+    title: `PUM Indonesia — Putaran ${success.round} masuk antrean Buffer`,
+    body: `Buffer mengonfirmasi bahwa 10 postingan Instagram pada putaran ${success.round} sudah masuk antrean. ${observation}`,
+  };
+}
+
+async function closeSuccessIssue(client, issue) {
+  if (!hasOwner(issue)) await client.updateIssue(issue.number, 'open');
+  await client.updateIssue(issue.number, 'closed');
+}
+
+async function reconcileHealthSuccesses(client, report, issues) {
+  const tracked = successIssueMap(issues);
+  let successCreated = 0;
+  let successClosed = 0;
+  // Finish durable deliveries before creating any new Issue.
+  for (const success of report.successes) {
+    const issue = tracked.get(success.key);
+    if (issue?.state !== 'open') continue;
+    await closeSuccessIssue(client, issue);
+    successClosed += 1;
+  }
+  for (const success of report.successes) {
+    if (tracked.has(success.key)) continue;
+    const { title, body } = successDescription(success, report.checkedAt);
+    const issue = await client.createIssue({ title, body: `${successMarker(success.key)}\n\n@${ALERT_OWNER}, ${body}` });
+    successCreated += 1;
+    await closeSuccessIssue(client, issue);
+    successClosed += 1;
+  }
+  return { successCreated, successClosed };
 }
 
 function isClosureTime(value) {
@@ -317,7 +374,8 @@ export async function reconcileHealthAlerts({ client, report, campaign, now = ne
   if (windowClosed(now)) return { status: 'expired' };
   const verified = verifiedReport(report, campaign, now);
   if (verified.windowClosed) return { status: 'expired' };
-  const tracked = healthIssueMap(await client.listIssues());
+  const issues = await client.listIssues();
+  const tracked = healthIssueMap(issues);
   const active = new Set(verified.incidents.map(incident => incident.key));
   const result = { status: 'reconciled', created: 0, reopened: 0, closed: 0 };
   for (const incident of verified.incidents) {
@@ -341,6 +399,7 @@ export async function reconcileHealthAlerts({ client, report, campaign, now = ne
       await client.updateIssue(issue.number, 'closed');
       result.closed += 1;
     }
+    return { ...result, ...await reconcileHealthSuccesses(client, verified, issues) };
   }
   return result;
 }
@@ -496,16 +555,31 @@ function flag(setting, defaultValue) {
   throw new AlertError('Invalid PUM alert boolean setting');
 }
 
-async function deliveryTest(client, runId) {
-  const marker = `<!-- pum-cloud-alert:v1 test ${runId} -->`;
+async function deliveryTest(client, runId, kind) {
+  const success = ['success', 'post-success', 'round-success'].includes(kind);
+  const label = kind === 'post-success' ? 'test-post-success' : kind === 'round-success' ? 'test-round-success' : success ? 'test-success' : 'test';
+  const marker = `<!-- pum-cloud-alert:v1 ${label} ${runId} -->`;
   const matches = (await client.listIssues()).filter(issue => isBot(issue.user) && firstLine(issue.body) === marker);
   if (matches.length > 1) throw new AlertError('Multiple bot issues have the same PUM delivery-test marker');
+  const title = kind === 'post-success' ? 'PUM Indonesia — Uji notifikasi post terbit'
+    : kind === 'round-success' ? 'PUM Indonesia — Uji notifikasi putaran Buffer'
+    : success ? 'PUM Indonesia — Uji notifikasi keberhasilan Buffer' : 'PUM Indonesia — Uji notifikasi GitHub';
+  const copy = kind === 'post-success'
+    ? 'ini simulasi untuk menguji notifikasi saat post PUM dikonfirmasi terkirim oleh Buffer. Simulasi ini memeriksa pengiriman ke GitHub Inbox.'
+    : kind === 'round-success'
+    ? 'ini simulasi untuk menguji notifikasi saat sepuluh post putaran berikutnya terkonfirmasi masuk Buffer. Simulasi ini memeriksa pengiriman ke GitHub Inbox.'
+    : success
+    ? 'ini uji format notifikasi keberhasilan Buffer untuk PUM Indonesia. Pesan simulasi ini memeriksa pengiriman ke GitHub Inbox.'
+    : 'ini uji pengiriman notifikasi GitHub untuk PUM Indonesia. Tidak ada tindakan yang diperlukan.';
   const issue = matches[0] ?? await client.createIssue({
-    title: 'PUM Indonesia — Uji notifikasi GitHub',
-    body: `${marker}\n\n@${ALERT_OWNER}, ini uji pengiriman notifikasi GitHub untuk PUM Indonesia. Tidak ada tindakan yang diperlukan.`,
+    title, body: `${marker}\n\n@${ALERT_OWNER}, ${copy}`,
   });
-  verifyAssignment(issue);
-  if (issue.state === 'open') await client.updateIssue(issue.number, 'closed');
+  if (success && issue.state === 'open') {
+    await closeSuccessIssue(client, issue);
+  } else {
+    verifyAssignment(issue);
+    if (issue.state === 'open') await client.updateIssue(issue.number, 'closed');
+  }
   return { status: 'delivery-test', issueUrl: issueUrl(issue.number) };
 }
 
@@ -535,7 +609,11 @@ export async function runAlertNotifier({
   if (testDelivery) {
     if (env.GITHUB_EVENT_NAME !== 'workflow_dispatch' || dryRun) return { status: 'ignored' };
     if (!validRunId(env.GITHUB_RUN_ID)) throw new AlertError('Invalid GitHub delivery-test run ID');
-    return deliveryTest(makeClient(), env.GITHUB_RUN_ID);
+    const kind = env.PUM_ALERT_TEST_KIND;
+    if (kind !== undefined && kind !== '' && !['generic', 'success', 'post-success', 'round-success'].includes(kind)) {
+      throw new AlertError('Invalid PUM alert test kind');
+    }
+    return deliveryTest(makeClient(), env.GITHUB_RUN_ID, kind);
   }
   if (!dryRun) {
     const currentAttempt = env.GITHUB_RUN_ATTEMPT;
@@ -556,7 +634,12 @@ export async function runAlertNotifier({
   }
   const report = verifiedReport(candidate, campaign, startedAt);
   if (report.windowClosed) return { status: 'expired' };
-  if (dryRun) return { status: 'dry-run', complete: report.complete, incidentKeys: report.incidents.map(incident => incident.key) };
+  if (dryRun) {
+    return {
+      status: 'dry-run', complete: report.complete,
+      incidentKeys: report.incidents.map(incident => incident.key), successKeys: report.successes.map(success => success.key),
+    };
+  }
   return reconcileHealthAlerts({ client: makeClient(), report, now: startedAt });
 }
 

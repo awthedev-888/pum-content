@@ -4,8 +4,8 @@ on:
   schedule:
     # Every six hours; these checks never publish or reschedule a post.
     - cron: '35 0,6,12,18 * * *'
-    # Monday 10:45 WITA, after the 10:00 publication and 30-minute grace.
-    - cron: '45 2 * * 1'
+    # Monday and Thursday 10:45 WITA, after the 10:00 publication and 30-minute grace.
+    - cron: '45 2 * * 1,4'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,11 +18,17 @@ on:
         type: boolean
         required: true
         default: false
+      test_kind:
+        description: Clear generic or success-format test; requires explicit live test_notification
+        type: choice
+        required: true
+        default: generic
+        options: [generic, success, post-success, round-success]
 
 permissions: {}
 
 env:
-  PUM_ALERT_CLOSE_AT: '2027-09-14T02:00:00.000Z'
+  PUM_ALERT_CLOSE_AT: '2027-04-30T02:00:00.000Z'
 
 concurrency:
   group: pum-health-observation
@@ -132,5 +138,6 @@ jobs:
           PUM_HEALTH_JOB_RESULT: ${{ needs.health.result }}
           PUM_HEALTH_PRODUCING_ATTEMPT: ${{ needs.health.outputs.report_attempt }}
           PUM_ALERT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          PUM_ALERT_TEST_KIND: ${{ inputs.test_kind || 'generic' }}
           PUM_ALERT_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test_notification && 'true' || 'false' }}
         run: node scripts/notify-pum-alerts.mjs

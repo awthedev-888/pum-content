@@ -1,0 +1,119 @@
+name: PUM Schedule Migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview verified date changes only; false applies the approved Monday/Thursday calendar
+        type: boolean
+        required: true
+        default: true
+
+permissions: {}
+
+env:
+  PUM_ALERT_CLOSE_AT: '2027-04-30T02:00:00.000Z'
+
+concurrency:
+  group: pum-buffer-mondays
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  migrate:
+    name: Verify or migrate ten existing PUM dates in place
+    if: github.repository == 'awthedev-888/pum-content' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      bindings_artifact: ${{ steps.binding_identity.outputs.name }}
+      bindings_attempt: ${{ steps.binding_identity.outputs.attempt }}
+    steps:
+      - name: Check campaign window without network
+        id: window
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          appendFileSync(process.env.GITHUB_OUTPUT, `open=${Date.now() < Date.parse(process.env.PUM_ALERT_CLOSE_AT)}\n`);
+          NODE
+      - name: Identify this attempt's verified binding receipt
+        id: binding_identity
+        if: steps.window.outputs.open == 'true'
+        env:
+          PUM_ARTIFACT_NAME: pum-migration-${{ github.run_id }}-${{ github.run_attempt }}
+          PUM_ARTIFACT_ATTEMPT: ${{ github.run_attempt }}
+        run: printf 'name=%s\nattempt=%s\n' "$PUM_ARTIFACT_NAME" "$PUM_ARTIFACT_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          node-version: '22'
+      - name: Check every source and migrate only verified post dates
+        if: steps.window.outputs.open == 'true'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          PUM_MIGRATION_REPORT: ${{ runner.temp }}/migration.json
+          PUM_BINDINGS_REPORT: ${{ runner.temp }}/bindings.json
+        run: node scripts/migrate-pum-buffer-schedule.mjs
+      - name: Preserve bounded before and after schedule evidence
+        if: always() && steps.window.outputs.open == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pum-migration-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/migration.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve verified bindings from this live attempt only
+        if: success() && steps.window.outputs.open == 'true' && inputs.dry_run == false
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.binding_identity.outputs.name }}
+          path: ${{ runner.temp }}/bindings.json
+          if-no-files-found: error
+          retention-days: 2
+
+  bindings:
+    name: Record verified migration identities
+    if: github.repository == 'awthedev-888/pum-content' && github.ref == 'refs/heads/main' && inputs.dry_run == false
+    needs: migrate
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check campaign window without network
+        id: window
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          appendFileSync(process.env.GITHUB_OUTPUT, `open=${Date.now() < Date.parse(process.env.PUM_ALERT_CLOSE_AT)}\n`);
+          NODE
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.open == 'true'
+        with:
+          node-version: '22'
+      - name: Read this migration attempt's binding receipt
+        if: steps.window.outputs.open == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.migrate.outputs.bindings_artifact }}
+          path: ${{ runner.temp }}/pum-bindings
+      - name: Preserve verified Buffer post and asset identities
+        if: steps.window.outputs.open == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: 'false'
+          PUM_BINDINGS_REPORT: ${{ runner.temp }}/pum-bindings/bindings.json
+          PUM_BINDINGS_PRODUCING_ATTEMPT: ${{ needs.migrate.outputs.bindings_attempt }}
+        run: node scripts/record-pum-bindings.mjs

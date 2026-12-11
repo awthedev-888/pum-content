@@ -1,80 +1,79 @@
-# PUM Indonesia Monday campaign
+# PUM Indonesia Monday and Thursday campaign
 
-This finite campaign schedules forty images with their corresponding Bahasa Indonesia captions to **@pum_indonesia**, via Buffer, in four fixed rounds of ten. The user authorised the original ten review drafts and thirty additional posts on 7 December 2026. Current brand status is **verified against the available official Canva kit**, explicitly accepted by the user as the final reference on 8 December. Palette, available Heading/Bold and CTA font families, and original logo identity match. Unavailable written logo-placement, illustration and social-typography rules remain documented limits; full external-policy compliance is not claimed. See the [current brand audit](../../docs/superpowers/verification/2026-12-08-pum-brand-kit-audit.md).
+This finite campaign schedules forty images with their corresponding Bahasa Indonesia captions to **@pum_indonesia**, via Buffer, in four fixed rounds of ten. The user authorised the original ten review drafts and thirty additional posts on 7 December 2026 and approved the Monday/Thursday schedule and success notifications on 9 December 2026. The brand was verified against the available official Canva kit, which the user accepted as the final reference on 8 December. The palette, available Heading/Bold and CTA font families, and original logo identity match. The audit documents the limits of the available logo-placement, illustration and social-typography guidance. [Current brand audit](../../docs/superpowers/verification/2026-12-08-pum-brand-kit-audit.md)
 
-Cloud failure alerts target **GitHub Inbox @awthedev-888** using owner-assigned Issues. Channel/delivery health is checked every six hours and Mondays at 10:45 WITA, independently of the unchanged 10:00 WITA publication times. Completed production workflow failures also trigger a listener. See [notification operation and limits](ALERTS.md).
+The **Monday/Thursday cutover** covers ten posts already queued in Buffer. Post 01 keeps its date and posts 02–10 move earlier in place. The cutover runbook covers the queue readback, durable evidence and recovery. [Schedule cutover and recovery](SCHEDULE-CUTOVER.md)
 
-The original ten use `batches/2026-12-07-pum-instagram/`; entries 11–40 use `batches/2026-12-07-pum-instagram-30/`. The original ten slugs, dates, captions and image hashes remain unchanged.
+Buffer is scheduled to publish one automatic feed image with its matching caption every **Monday and Thursday at 10:00 WITA (02:00 UTC)**, from **14 December 2026 to 29 April 2027**. The source batches are `batches/2026-12-07-pum-instagram/` (01–10) and `batches/2026-12-07-pum-instagram-30/` (11–40). Their approved image and caption bytes, hashes and order carry over to the new calendar. The pinned Buffer channel ID is `6a977f85065799be466f19c3` in timezone Asia/Makassar. [Editorial calendar](EDITORIAL-CALENDAR.csv) · [Campaign source manifest](campaign.json)
 
-Each Monday, **14 December 2026–13 September 2027 at 10:00 Asia/Makassar (02:00 UTC)**, Buffer automatically publishes one image with its matching caption. The forty dates and source SHA-256 hashes are fixed in [campaign.json](campaign.json). The verified Buffer channel ID is `6a977f85065799be466f19c3`.
+| Round | Posts | First slot | Last slot |
+| --- | --- | --- | --- |
+| 1 | 01–10 | 14 December 2026 | 14 January 2027 |
+| 2 | 11–20 | 18 January 2027 | 18 February 2027 |
+| 3 | 21–30 | 22 February 2027 | 25 March 2027 |
+| 4 | 31–40 | 29 March 2027 | 29 April 2027 |
 
-GitHub Actions runs the refiller Monday at **10:15 WITA (02:15 UTC)**, after that day's publication. It reconciles Buffer's complete channel history. A new round can start only when every post in all preceding rounds is verified as successfully `sent` and all ten queue slots are free, including capacity occupied by unrelated scheduled or sending posts. It never fills individual vacancies with posts from the next round. Buffer holds the posts and publishes them independently; a Mac or open Codex session is unnecessary.
+GitHub Actions reconciles the queue **daily at 10:15 WITA (02:15 UTC)**. The daily check lets refill try again after a delayed predecessor confirmation. Only the fixed Monday/Thursday slots can be created. Each later round opens once complete Buffer history verifies every post in all preceding rounds as `sent` and ten slots are free, counting unrelated scheduled or sending posts against capacity. A partially created round can resume after full reconciliation if all missing entries are still future and fit. Any missing overdue entry blocks further creation in that round. An entry in a later round before all predecessors have finished requires review. GitHub Actions runs the refiller and Buffer handles publication independently of a running Mac or Codex session.
 
-| Round | Entries | Mondays, 10:00 WITA |
-| --- | --- | --- |
-| 1 | 01–10 | 14 December 2026–15 February 2027 |
-| 2 | 11–20 | 22 February–26 April 2027 |
-| 3 | 21–30 | 3 May–5 July 2027 |
-| 4 | 31–40 | 12 July–13 September 2027 |
-
-A partially created current round can recover its own missing future posts after a fresh complete reconciliation, only when all missing entries fit. Existing exact posts are verified and skipped; uploads and creation calls are never retried blindly. An empty queue is not proof of publication: a deleted or missing overdue predecessor blocks advancement. A missing overdue entry blocks further creation in its current round. Any post already present in a later round before its predecessor finishes, including drafts, failures or approvals, fails closed for review. After all forty posts are sent, no further entries exist to schedule.
+The health monitor checks every six hours and additionally **Mondays and Thursdays at 10:45 WITA (02:45 UTC)**. The isolated Issue writer sends success and failure notifications to the GitHub Inbox of **@awthedev-888**. Success covers each due post confirmed as `sent` by Buffer and complete verified queues for rounds 2–4. Run completion also feeds the existing publisher and health workflow failure listener. [Notification operation and limits](ALERTS.md)
 
 ## Validation
 
-Run from the repository root; no npm packages or Buffer token are required:
+Run from the repository root with Node 22 and Python 3. The commands use the committed sources and require no Buffer key.
 
 ```sh
 node --check scripts/refill-pum-buffer.mjs
 node --check scripts/record-pum-workflow-run.mjs
 node --test tests/*.test.mjs
 node scripts/refill-pum-buffer.mjs --validate-only
-python3 scripts/validate_batch.py batches/2026-12-07-pum-instagram --expected 10 --allow-drafts
-python3 scripts/validate_batch.py batches/2026-12-07-pum-instagram-30 --expected 30 --allow-drafts
+python3 scripts/validate_batch.py batches/2026-12-07-pum-instagram --expected 10
+python3 scripts/validate_batch.py batches/2026-12-07-pum-instagram-30 --expected 30
 ```
 
-Pull requests and pushes run the read-only validation job without Buffer secrets. The separate refiller job runs only for the Monday schedule or an explicit manual workflow dispatch. Node 22 is selected in CI. Only the execution-journal job has `contents: write`; validation and refill each explicitly have `contents: read`. No Buffer key is passed to the journal.
+Pull requests and pushes run read-only validation without Buffer secrets. CI retains `--allow-drafts` in its source-batch commands for the authorised review-draft workflow. The refill job uses the daily schedule or an explicit manual dispatch on `main`. The workflow display name **PUM Buffer Mondays** preserves its existing failure-listener identity.
 
 ## Deployment and operation
 
-1. Store the authorised Buffer API key as the encrypted repository Actions secret `BUFFER_API_KEY`. Required access: `account:read`, `posts:read`, `posts:write`, and `assets:write`; including `assets:read` allows later asset inspection. Never commit the key or print it in a command.
-2. Run **PUM Buffer Mondays** manually with `dry_run=true` (the default). Verify the channel, current round, free queue capacity and planned dates in the Actions summary. Dry runs upload no assets and mutate no posts.
-3. The original ten are already scheduled; a repeat run must verify them and create zero posts until all ten are sent. For a later round, the scheduled workflow or an authorised manual `dry_run=false` run can queue that round once its gate opens. Follow any live run with a dry run to verify all exact image/caption/date pairings and automatic feed publishing.
-4. The Monday workflow starts only the next eligible fixed round. After the last date there are no more posts to create; the workflow remains a no-op. The execution journal below provides meaningful repository activity during the finite campaign.
+1. The cloud workflows use the authorised key in the encrypted repository Actions secret `BUFFER_API_KEY`, with `account:read`, `posts:read`, `posts:write`, `assets:read` and `assets:write`. The key expires **8 December 2027**, after the campaign closes. Keep the key out of commits, summaries and command output.
+2. For the initial migration, follow the [schedule cutover runbook](SCHEDULE-CUTOVER.md). Resume publisher and health only after all ten queued posts and their verified bindings match the new calendar.
+3. To inspect normal refill operation, dispatch **PUM Buffer Mondays** on `main` with `dry_run=true` (the default). Check the pinned channel, current round, exact existing matches, queue capacity and any planned dates. A preview is read-only. Before the first post is published, a successful preview should verify ten exact matches and plan zero additions.
+4. To refill a later round, use the daily run or an authorised manual live dispatch after the predecessor and capacity gates open. Inspect the live result and use a fresh preview to confirm the exact automatic feed posts and identify any remaining gaps.
 
-The current user-approved key expires **8 December 2027**, after the campaign's final scheduled date. GitHub confirmed its encrypted `BUFFER_API_KEY` secret update on 8 December 2026, and authenticated dry/live checks passed. The key must remain valid for future refills; do not print it during renewal. Existing unrelated Buffer posts are preserved. A full queue causes no additions. Missing past dates are reported as overdue and are **never** posted late or moved to another date.
+The refiller checks the exact Instagram handle and pinned channel ID, `manageUpdates`, connected/unlocked/active state, Makassar timezone, and automatic-publishing account type. Instagram personal profiles use reminder publishing and therefore fail this check. The refiller explicitly sets `schedulingType: automatic` for the supported professional channel.
 
-The refiller checks the exact Instagram handle and pinned channel ID, `manageUpdates`, connected/unlocked/active state, Makassar timezone, and automatic-publishing account type. An Instagram personal profile is rejected because Buffer supports only reminder publishing for that account type. It explicitly sends `schedulingType: automatic` for the supported professional channel.
+Before any Buffer call, the scripts verify the forty source PNG files, dimensions, caption bytes, SHA-256 hashes and canonical dates. The refiller examines all six Buffer post statuses across all pages without a date filter, within a bounded request budget. For matching scheduled, sending and sent posts it verifies the exact caption, date, automatic feed settings and single image. It retrieves the existing asset from Buffer's HTTPS storage without credentials and checks its PNG dimensions and SHA-256. A changed or inaccessible image, moved or duplicate caption, unexpected status or incomplete scan stops the run for review.
 
-Exact approved caption/date matches are reconciled across scheduled, sending and sent statuses only when they are automatic feed posts. Each matching asset is fetched from its original HTTPS Buffer storage source without credentials, with bounded size/time, and its PNG dimensions and SHA-256 must match the original approved file. A replaced or unavailable image fails for review before writes. Caption/date conflicts, duplicate matches, failed posts, drafts, approvals, reminders or missing image attachments require review and fail the run. All six documented post statuses and every pagination page are read without a date filter, so a moved caption is detected outside the campaign dates. A bounded request budget stops safely before trusting an incomplete scan.
+In live refill, the refiller uploads approved PNG bytes through Buffer's tus endpoint, requires a ready image, and verifies the creation response for the exact scheduled automatic feed post and asset ID. The publisher checks the current time immediately before each upload and creation to avoid creating missed slots. A full queue causes zero additions and unrelated posts are preserved. A timeout, partial creation, approval or API error calls for a fresh reconciliation. Inspect the run and Buffer before a new dispatch. The workflow skips confirmed posts and avoids automatic write retries.
 
-All forty original PNG files and captions, dimensions, image/caption hashes and fixed dates are validated before any API calls. CI validates both source batches from the checked-out commit; local or untracked artwork is not available to Actions. Live runs upload those bytes directly to Buffer's tus upload endpoint, require a ready image, and attach its returned asset ID. No public image hosting, direct Meta API, additional paid service, image regeneration, local scheduler, post deletion or post editing is used.
+## Verified Buffer bindings
 
-The current time is checked again immediately before upload and immediately before post creation, so an upload that crosses a deadline stops further writes in that run and cannot cause late posting. Requests have 30-second timeouts. Rate limits fail with a safe `Retry-After` value; raw remote response bodies and credentials are never logged. There are no automatic retries of uploads or post creation. After an uncertain timeout, partial creation, approval or API error, inspect Buffer before dispatching another run. A rerun always performs a complete read-only reconciliation before attempting any new write; confirmed entries are skipped.
+The [binding store](buffer-bindings.json) pins each campaign post ID to the exact Buffer post ID, asset ID and approved image SHA-256. The migration verifies original image bytes and all ten post identities with a full readback. Live refill verifies existing images and newly created posts before producing its own binding receipt. Both hand off a fresh, bounded receipt tied to the producer's run and attempt. The GitHub contents writer validates the receipt and makes a SHA-conditional, append-only update. A conflicting binding requires review. The Buffer jobs have read-only repository permissions and the contents writer receives only a scoped GitHub token.
 
-## Weekly execution journal and finite shutdown
+Health reads the committed bindings and Buffer metadata to confirm that the post still references the verified image. Health emits a post success only when the due date has passed and Buffer reports the exact automatic feed post as `sent`. Later-round success also requires all predecessors to be due and verified as sent and all ten posts of that round to match their verified bindings. Health evaluates completed evidence, and the Issue writer uses an isolated, trusted run-and-attempt handoff.
 
-GitHub [automatically disables scheduled workflows in public repositories after 60 days without repository activity](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows). This public repository's campaign spans forty weeks, so relying on scheduled execution alone would leave a gap before later rounds.
+## Execution journal and finite shutdown
 
-After each scheduled execution, or an explicitly live manual execution on `main`, a separate job commits an actual run receipt to `campaigns/pum-instagram-2026/workflow-runs.json`. Receipts include the real run ID and URL, attempt number, UTC recording time, source commit SHA, validation/refill job outcomes and the fixed campaign window. Failed validation and skipped or failed refill results are recorded too. This creates useful audit history and ongoing repository activity; the receipt makes no claim that an Instagram post was published. PRs, pushes, other branches and read-only manual runs never write the journal.
+GitHub disables scheduled workflows in public repositories after 60 days without repository activity. Scheduled refill and live manual runs on `main` record actual run receipts, including failed or skipped refill outcomes. Receipt commits provide repository activity and an audit trail with the run ID, attempt, URL, recording time, source commit SHA, job outcomes and campaign window. Read-only previews, pull requests and push validation are excluded. The [active execution journal](workflow-runs.json) retains the latest **80 executions** within **128 KiB**, and its [preserved pre-cutover journal](workflow-runs-before-mon-thu.json) retains the original receipts after rotation. [GitHub scheduled workflow documentation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)
 
-The journal keeps the latest **80 executions**, bounded to **128 KiB**. Forty weekly runs fit with room for manual checks; sufficiently many extra manual live runs will evict the oldest receipts. A rerun with an existing run ID preserves its first receipt and creates no extra commit, so use the linked Actions run for its latest attempt status. The job receives only GitHub's short-lived `GITHUB_TOKEN`, with repository contents-write permission, and never receives `BUFFER_API_KEY`. Repository/branch protections must permit this specific Contents API commit; the first post-merge live dispatch should verify an actual receipt commit and surface any permission denial.
+A rerun with an existing run ID preserves its first receipt. Follow the run link for the latest attempt. The journal writer reads the current blob SHA, rejects malformed history and stops on uncertain writes or concurrent changes. Branch protection needs to allow the writer's scoped Contents API updates to `main`. Verify the committed run receipt and binding store after a live run. [GitHub Contents API](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents)
 
-The implementation uses [GitHub's official Contents API](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents), with a fixed repository, file path and `main` branch. It reads the current blob SHA before updating, rejects malformed histories, and never retries an uncertain PUT or overwrites a SHA conflict. If a write fails, inspect the journal and its Actions run before a fresh dispatch. The API token, remote bodies and credentials are absent from the journal and error output. No empty keepalive commits or synthetic Buffer receipts are created. GitHub's [built-in token does not recursively trigger the push workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) for its own commit.
-
-Both the journal and the publisher CLI stop making external requests at **14 September 2027, 10:00 WITA (02:00 UTC)**, one day after the final scheduled post. The CLI reports **campaign window closed; no additional posts** and requires no Buffer key after that instant. This expiry is independent of successful publication and must never be treated as proof that all forty posts were sent. Offline `--validate-only` remains available after closure, and direct reconciliation functions remain usable for deliberate review.
+The campaign window closes **30 April 2027 at 10:00 WITA (02:00 UTC)**. Publisher, health, alerting, migration and journal steps stop campaign network calls at the cutoff. Offline source validation remains available. Closure describes the calendar window only. Confirm individual delivery through Buffer evidence.
 
 ## Buffer API references
-
-Verified against the current official documentation on 7 December 2026:
 
 - [Introduction and API endpoint](https://developers.buffer.com/guides/introduction.html)
 - [Exact scheduled posts](https://developers.buffer.com/examples/create-scheduled-post.html)
 - [Image posts using asset IDs](https://developers.buffer.com/examples/create-image-post.html)
 - [Hosting Media: single-request tus file upload](https://developers.buffer.com/guides/hosting-media.html)
-- [Automatic versus notification publishing and post lifecycle](https://developers.buffer.com/guides/posts-and-scheduling.html)
+- [Automatic publishing and post lifecycle](https://developers.buffer.com/guides/posts-and-scheduling.html)
+- [Editing scheduled posts](https://developers.buffer.com/types/EditPostInput.html)
 - [Cursor pagination](https://developers.buffer.com/examples/get-paginated-posts.html)
 - [Rate limits](https://developers.buffer.com/guides/api-limits.html)
 - [GraphQL reference](https://developers.buffer.com/reference.md)
+
+## Historical activation evidence
+
+The following records describe the original weekly schedule as it stood on 7–8 December 2026. The Monday/Thursday configuration and calendar are documented above.
 
 ## Activation verified — 7 December 2026
 

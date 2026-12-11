@@ -4,8 +4,9 @@ on:
   pull_request:
   push:
   schedule:
-    # Monday 10:15 WITA. Buffer publishes the queued posts at 10:00 WITA.
-    - cron: '15 2 * * 1'
+    # Daily 10:15 WITA for safe refill retries. Only Monday/Thursday
+    # 10:00 WITA dates in the fixed campaign can be published by Buffer.
+    - cron: '15 2 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,6 +18,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PUM_ALERT_CLOSE_AT: '2027-04-30T02:00:00.000Z'
+
 concurrency:
   group: pum-buffer-mondays
   cancel-in-progress: false
@@ -26,12 +30,21 @@ jobs:
     name: Validate PUM campaign
     permissions:
       contents: read
+    outputs:
+      source_sha: ${{ steps.source_identity.outputs.sha }}
+      source_attempt: ${{ steps.source_identity.outputs.attempt }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.repository == 'awthedev-888/pum-content' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'refs/heads/main' || github.sha }}
+      - name: Pin the source revision selected after acquiring the workflow lock
+        id: source_identity
+        env:
+          PUM_VALIDATION_ATTEMPT: ${{ github.run_attempt }}
+        run: printf 'sha=%s\nattempt=%s\n' "$(git rev-parse HEAD)" "$PUM_VALIDATION_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -55,22 +68,73 @@ jobs:
     name: Reconcile PUM Buffer queue
     permissions:
       contents: read
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: >-
+      github.repository == 'awthedev-888/pum-content' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     needs: validate
+    outputs:
+      bindings_artifact: ${{ steps.binding_identity.outputs.name }}
+      bindings_attempt: ${{ steps.binding_identity.outputs.attempt }}
+      source_sha: ${{ steps.source_identity.outputs.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Check campaign window without network
+        id: window
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          appendFileSync(process.env.GITHUB_OUTPUT, `open=${Date.now() < Date.parse(process.env.PUM_ALERT_CLOSE_AT)}\n`);
+          NODE
+      - name: Verify this attempt's source validation
+        if: steps.window.outputs.open == 'true'
+        env:
+          PUM_VALIDATED_SHA: ${{ needs.validate.outputs.source_sha }}
+          PUM_VALIDATED_ATTEMPT: ${{ needs.validate.outputs.source_attempt }}
+        run: |
+          node --input-type=module <<'NODE'
+          const env = process.env;
+          if (!/^[a-f0-9]{40}$/.test(env.PUM_VALIDATED_SHA ?? '') ||
+              !/^[1-9][0-9]{0,3}$/.test(env.PUM_VALIDATED_ATTEMPT ?? '') ||
+              env.PUM_VALIDATED_ATTEMPT !== env.GITHUB_RUN_ATTEMPT) {
+            throw new Error('PUM source validation belongs to another attempt. Re-run all jobs before Buffer access.');
+          }
+          NODE
+      - name: Identify this attempt's verified binding receipt
+        id: binding_identity
+        if: steps.window.outputs.open == 'true'
+        env:
+          PUM_ARTIFACT_NAME: pum-refill-${{ github.run_id }}-${{ github.run_attempt }}
+          PUM_ARTIFACT_ATTEMPT: ${{ github.run_attempt }}
+        run: printf 'name=%s\nattempt=%s\n' "$PUM_ARTIFACT_NAME" "$PUM_ARTIFACT_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.window.outputs.open == 'true'
         with:
           persist-credentials: false
+          ref: ${{ needs.validate.outputs.source_sha }}
+      - name: Identify the source checked out after acquiring the refill lock
+        id: source_identity
+        if: steps.window.outputs.open == 'true'
+        run: printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.window.outputs.open == 'true'
         with:
           node-version: '22'
       - name: Reconcile four finite rounds of ten posts
+        if: steps.window.outputs.open == 'true'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           DRY_RUN: ${{ github.event_name != 'schedule' && inputs.dry_run && 'true' || 'false' }}
+          PUM_BINDINGS_REPORT: ${{ runner.temp }}/bindings.json
         run: node scripts/refill-pum-buffer.mjs
+      - name: Preserve verified bindings from this live attempt only
+        if: success() && steps.window.outputs.open == 'true' && (github.event_name == 'schedule' || inputs.dry_run == false)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.binding_identity.outputs.name }}
+          path: ${{ runner.temp }}/bindings.json
+          if-no-files-found: error
+          retention-days: 2
 
   journal:
     name: Record actual weekly execution
@@ -82,19 +146,46 @@ jobs:
     needs: [validate, refill]
     permissions:
       contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Check campaign window without network
+        id: window
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          appendFileSync(process.env.GITHUB_OUTPUT, `open=${Date.now() < Date.parse(process.env.PUM_ALERT_CLOSE_AT)}\n`);
+          NODE
       - uses: actions/checkout@v4
+        if: steps.window.outputs.open == 'true'
         with:
           persist-credentials: false
+          ref: ${{ needs.validate.outputs.source_sha || github.sha }}
       - uses: actions/setup-node@v4
+        if: steps.window.outputs.open == 'true'
         with:
           node-version: '22'
+      - name: Read the successful refill's binding receipt
+        if: steps.window.outputs.open == 'true' && needs.refill.result == 'success' && needs.refill.outputs.bindings_artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.refill.outputs.bindings_artifact }}
+          path: ${{ runner.temp }}/pum-bindings
+      - name: Preserve verified Buffer post and asset identities
+        if: steps.window.outputs.open == 'true' && needs.refill.result == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: 'false'
+          PUM_BINDINGS_REPORT: ${{ runner.temp }}/pum-bindings/bindings.json
+          PUM_BINDINGS_PRODUCING_ATTEMPT: ${{ needs.refill.outputs.bindings_attempt }}
+        run: node scripts/record-pum-bindings.mjs
       - name: Record validation and reconciliation outcomes
+        if: always() && steps.window.outputs.open == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || (inputs.dry_run && 'true' || 'false') }}
           VALIDATE_RESULT: ${{ needs.validate.result }}
           REFILL_RESULT: ${{ needs.refill.result }}
+          PUM_REFILL_SOURCE_SHA: ${{ needs.refill.outputs.source_sha }}
         run: node scripts/record-pum-workflow-run.mjs

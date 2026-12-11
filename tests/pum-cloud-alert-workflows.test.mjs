@@ -18,15 +18,15 @@ function job(source, name) {
   return next < 0 ? rest : rest.slice(0, next + 1);
 }
 
-test('health checks are hosted in GitHub and preserve the existing publication/refill cron', async () => {
+test('health checks are hosted in GitHub and use daily safe refill and both Monday/Thursday publication checks', async () => {
   const health = await workflow('pum-health-monitor.yml');
   assert.ok(health, 'Cloud health workflow must exist');
   assert.match(health, /cron: '35 0,6,12,18 \* \* \*'/);
-  assert.match(health, /cron: '45 2 \* \* 1'/);
+  assert.match(health, /cron: '45 2 \* \* 1,4'/);
   assert.doesNotMatch(health, /self-hosted|macos-/);
   assert.equal((health.match(/runs-on: ubuntu-latest/g) || []).length, 2);
   const publisher = await workflow('pum-buffer-mondays.yml');
-  assert.match(publisher, /cron: '15 2 \* \* 1'/);
+  assert.match(publisher, /cron: '15 2 \* \* \*'/);
 });
 
 test('health read and notification writes have separate permissions and secrets', async () => {
@@ -53,6 +53,64 @@ test('manual health dispatch is read-only by default and delivery tests are expl
   assert.match(source, /test_notification:[\s\S]*?type: boolean[\s\S]*?default: false/);
   assert.match(job(source, 'notify'), /PUM_ALERT_DRY_RUN:/);
   assert.match(job(source, 'notify'), /PUM_ALERT_TEST:/);
+  assert.match(source, /test_kind:[\s\S]*?type: choice[\s\S]*?default: generic/);
+  assert.match(job(source, 'notify'), /PUM_ALERT_TEST_KIND: \$\{\{ inputs.test_kind \|\| 'generic' \}\}/);
+});
+
+test('publisher binding receipts are tied to the producing attempt and use an isolated contents writer', async () => {
+  const source = await workflow('pum-buffer-mondays.yml');
+  const validation=job(source,'validate'), reader=job(source,'refill'), writer=job(source,'journal');
+  assert.match(reader,/bindings_artifact: \$\{\{ steps\.binding_identity\.outputs\.name \}\}/);
+  assert.match(reader,/bindings_attempt: \$\{\{ steps\.binding_identity\.outputs\.attempt \}\}/);
+  assert.match(reader,/PUM_BINDINGS_REPORT: \$\{\{ runner\.temp \}\}\/bindings\.json/);
+  assert.match(validation,/source_sha: \$\{\{ steps\.source_identity\.outputs\.sha \}\}/);
+  assert.match(validation,/ref: \$\{\{ .*'refs\/heads\/main' \|\| github\.sha \}\}/);
+  assert.match(reader,/ref: \$\{\{ needs\.validate\.outputs\.source_sha \}\}/);
+  assert.match(writer,/ref: \$\{\{ needs\.validate\.outputs\.source_sha \|\| github\.sha \}\}/);
+  assert.match(reader,/source_sha: \$\{\{ steps\.source_identity\.outputs\.sha \}\}/);
+  assert.match(reader,/actions\/upload-artifact@v4/);
+  assert.match(writer,/actions\/download-artifact@v4/);
+  assert.match(writer,/name: \$\{\{ needs\.refill\.outputs\.bindings_artifact \}\}/);
+  assert.match(writer,/PUM_BINDINGS_PRODUCING_ATTEMPT: \$\{\{ needs\.refill\.outputs\.bindings_attempt \}\}/);
+  assert.match(writer,/PUM_REFILL_SOURCE_SHA: \$\{\{ needs\.refill\.outputs\.source_sha \}\}/);
+  assert.match(writer,/run: node scripts\/record-pum-bindings\.mjs/);
+  assert.match(writer,/actions: read/);
+  assert.doesNotMatch(reader,/GITHUB_TOKEN:|contents: write/);
+  assert.doesNotMatch(writer,/BUFFER_API_KEY|secrets\./);
+});
+
+test('one-time rescheduling is explicit manual main-only with read and write credentials isolated', async () => {
+  const source=await workflow('pum-reschedule.yml');
+  assert.ok(source);
+  const migration=job(source,'migrate'), writer=job(source,'bindings');
+  assert.match(source,/workflow_dispatch:/); assert.doesNotMatch(source,/schedule:|pull_request:/);
+  assert.match(source,/dry_run:[\s\S]*?default: true/);
+  assert.match(migration,/github\.ref == 'refs\/heads\/main'/);
+  assert.match(migration,/secrets\.BUFFER_API_KEY/);
+  assert.doesNotMatch(migration,/GITHUB_TOKEN:|contents: write/);
+  assert.match(migration,/run: node scripts\/migrate-pum-buffer-schedule\.mjs/);
+  assert.match(writer,/contents: write/); assert.match(writer,/actions: read/);
+  assert.doesNotMatch(writer,/BUFFER_API_KEY|secrets\./);
+  assert.match(writer,/inputs\.dry_run == false/);
+  assert.match(writer,/PUM_BINDINGS_PRODUCING_ATTEMPT: \$\{\{ needs\.migrate\.outputs\.bindings_attempt \}\}/);
+  assert.match(writer,/run: node scripts\/record-pum-bindings\.mjs/);
+  assert.doesNotMatch(source,/self-hosted|macos-/);
+});
+
+test('refill refuses stale or missing validation identities before the Buffer credential step', async () => {
+  const source=await workflow('pum-buffer-mondays.yml');
+  const validation=job(source,'validate'), reader=job(source,'refill');
+  assert.match(validation,/source_attempt: \$\{\{ steps\.source_identity\.outputs\.attempt \}\}/);
+  const step=reader.match(/- name: Verify this attempt's source validation\n([\s\S]*?)(?=\n      - )/);
+  assert.ok(step,'A failed-only rerun must not reuse a successful older validation job');
+  assert.ok(reader.indexOf(step[0])<reader.indexOf('BUFFER_API_KEY:'));
+  const script=step[1].match(/node --input-type=module <<'NODE'\n([\s\S]*?)\n\s*NODE/);
+  assert.ok(script);
+  for(const [sha,producer,current,status] of [['a'.repeat(40),'2','2',0],['a'.repeat(40),'1','2',1],['','2','2',1],['a'.repeat(40),'','2',1],['not-a-sha','2','2',1]]) {
+    const child=spawnSync(process.execPath,['--input-type=module'],{input:script[1],encoding:'utf8',env:{PUM_VALIDATED_SHA:sha,PUM_VALIDATED_ATTEMPT:producer,GITHUB_RUN_ATTEMPT:current}});
+    assert.equal(child.status,status,child.stderr);
+    if(status) assert.match(child.stderr,/Re-run all jobs/);
+  }
 });
 
 test('health artifacts come only from this trusted run and missing health results reach the notifier', async () => {
@@ -130,7 +188,7 @@ test('health observations are serialized and live writers receive their producin
 test('a local guard skips networked steps after closure before checkout or artifact transfer', async () => {
   for (const filename of ['pum-health-monitor.yml', 'pum-workflow-alerts.yml']) {
     const source = await workflow(filename);
-    assert.match(source, /PUM_ALERT_CLOSE_AT: '2027-09-14T02:00:00\.000Z'/);
+    assert.match(source, /PUM_ALERT_CLOSE_AT: '2027-04-30T02:00:00\.000Z'/);
     for (const name of filename === 'pum-health-monitor.yml' ? ['health', 'notify'] : ['notify']) {
       const block = job(source, name);
       const script = block.match(/node --input-type=module <<'NODE'\n([\s\S]*?)\n\s*NODE/);
@@ -139,11 +197,11 @@ test('a local guard skips networked steps after closure before checkout or artif
       assert.match(block, /if: .*steps\.window\.outputs\.open == 'true'/);
       const dir = await mkdtemp(path.join(tmpdir(), 'pum-window-'));
       try {
-        for (const [index, now, expected] of [[0, '2027-09-14T01:59:59.999Z', 'true'], [1, '2027-09-14T02:00:00.000Z', 'false']]) {
+        for (const [index, now, expected] of [[0, '2027-04-30T01:59:59.999Z', 'true'], [1, '2027-04-30T02:00:00.000Z', 'false']]) {
           const output = path.join(dir, String(index));
           const freeze = `data:text/javascript,${encodeURIComponent(`Date.now = () => Date.parse('${now}');`)}`;
           const child = spawnSync(process.execPath, ['--import', freeze, '--input-type=module'], {
-            input: script[1], encoding: 'utf8', env: { GITHUB_OUTPUT: output, PUM_ALERT_CLOSE_AT: '2027-09-14T02:00:00.000Z' },
+            input: script[1], encoding: 'utf8', env: { GITHUB_OUTPUT: output, PUM_ALERT_CLOSE_AT: '2027-04-30T02:00:00.000Z' },
           });
           assert.equal(child.status, 0, child.stderr);
           assert.equal(await readFile(output, 'utf8'), `open=${expected}\n`);
