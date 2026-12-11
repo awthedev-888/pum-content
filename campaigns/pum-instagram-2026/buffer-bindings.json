@@ -1,5 +1,66 @@
 {
   "schemaVersion": 1,
   "campaignId": "pum-instagram-2026",
-  "posts": []
+  "posts": [
+    {
+      "postId": "01",
+      "bufferPostId": "6b168e1ff8553fb1e8fb9102",
+      "assetId": "6b168e1ee98bd0724b05ca7e",
+      "imageSha256": "c2e671564088d10a4eebcef1b0636f3d813e1a4b64722ae8c097f1c7fba86439"
+    },
+    {
+      "postId": "02",
+      "bufferPostId": "6b168e1f7112d89e682712e9",
+      "assetId": "6b168e1f36cae73d73177ffb",
+      "imageSha256": "a3f92176968b79393223bd2eaa7abf903409356c014dae3426400ede75a04294"
+    },
+    {
+      "postId": "03",
+      "bufferPostId": "6b168e204d9287d7b74c6778",
+      "assetId": "6b168e20a829354e5e4cb1d9",
+      "imageSha256": "5ad777645d46ce2f3e1020316e02b9919de8d621adafe06c6d468b577026639f"
+    },
+    {
+      "postId": "04",
+      "bufferPostId": "6b168e214d9287d7b74c67b1",
+      "assetId": "6b168e20a350d70bd91019c9",
+      "imageSha256": "1c26624bb5d7c6820eb8b6d8fc911c21dba2fb676cd269018948886880d6f110"
+    },
+    {
+      "postId": "05",
+      "bufferPostId": "6b168e215d1f66e3f979e242",
+      "assetId": "6b168e21ca3c02616000d3d4",
+      "imageSha256": "1ada122cf4b8678698a3e7466965ac6c13515479a251e58555c8b44c6f16b89c"
+    },
+    {
+      "postId": "06",
+      "bufferPostId": "6b168e225d1f66e3f979e28b",
+      "assetId": "6b168e22abe04bf1f3b7bcb9",
+      "imageSha256": "1f0599305181af53877a27dd68aead98daf17eb6e158115b5c84a43f2587373c"
+    },
+    {
+      "postId": "07",
+      "bufferPostId": "6b168e23f8553fb1e8fb9275",
+      "assetId": "6b168e22633f746ac1210d4e",
+      "imageSha256": "9da1fa609a83481593323cf4069ffaf1f14c0b8c4b78b77e9db478490808a55f"
+    },
+    {
+      "postId": "08",
+      "bufferPostId": "6b168e235d1f66e3f979e2e1",
+      "assetId": "6b168e23e98bd0724b05ca98",
+      "imageSha256": "3ca9c3666983053bc995829059e83f2cb0d9bb87f5d033f3cfc235b0378bdcee"
+    },
+    {
+      "postId": "09",
+      "bufferPostId": "6b168e247112d89e68271419",
+      "assetId": "6b168e23fe14051e5512a287",
+      "imageSha256": "5d10ef0eb944864a33c6f986efecad0c50b7abf4b3a21e649f7604193baea854"
+    },
+    {
+      "postId": "10",
+      "bufferPostId": "6b168e26f8553fb1e8fb9330",
+      "assetId": "6b168e2436cae73d73178042",
+      "imageSha256": "1a2bcf7cd8aa8ded4cafb9ec4431e9e48e2ab9bf56a08292c8ddc77edbd55142"
+    }
+  ]
 }
