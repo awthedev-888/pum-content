@@ -1,5 +1,7 @@
 # Notifikasi otomatis PUM
 
+Pembaruan **11 Desember 2026** sudah aktif untuk kalender **Senin dan Kamis pukul 10.00 WITA**. Dua Issue simulasi—[post terbit #11](https://github.com/awthedev-888/pum-content/issues/11) dan [putaran Buffer #12](https://github.com/awthedev-888/pum-content/issues/12)—terbukti masuk ke Inbox penerima. [Bukti aktivasi, antrean dan batas pengujian](../../docs/superpowers/verification/2026-12-11-pum-mon-thu.md).
+
 Notifikasi dikirim ke **GitHub Inbox @awthedev-888**. GitHub Actions membuat Issue yang ditugaskan kepada akun tersebut dan menyebutnya di isi Issue. Buffer dan GitHub Actions berjalan di cloud, sehingga Mac dan Codex dapat ditutup.
 
 **Bukti riwayat pengiriman.** Pada 9 Desember 2026, penerima melihat notifikasi Inbox untuk Issue uji #8, lalu sistem menutup Issue itu secara otomatis. Pemeriksaan kesehatan live saat itu selesai tanpa insiden dan antrean Buffer tetap utuh. Bukti tersebut mencakup konfigurasi notifikasi kegagalan sebelum perubahan jadwal. Verifikasi perubahan jadwal dan format sukses mengikuti panduan cutover. [Issue uji #8](https://github.com/awthedev-888/pum-content/issues/8) · [Bukti pengujian sebelumnya](../../docs/superpowers/verification/2026-12-09-pum-alerts.md) · [Panduan cutover](SCHEDULE-CUTOVER.md)

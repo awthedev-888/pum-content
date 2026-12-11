@@ -1,5 +1,5 @@
 {
-  "phase": "prepared",
+  "phase": "completed",
   "date": "2026-12-11",
   "timezone": "Asia/Makassar",
   "repository": "awthedev-888/pum-content",
@@ -18,7 +18,191 @@
     "postCount": 40,
     "roundSize": 10
   },
-  "liveMigrationVerified": false,
-  "inboxTestsVerified": false,
-  "recoveryGuide": "SCHEDULE-CUTOVER.md"
+  "liveMigrationVerified": true,
+  "inboxTestsVerified": true,
+  "recoveryGuide": "SCHEDULE-CUTOVER.md",
+  "implementationCommit": "eaba571c697a9d14fed9b51df9e58996fd3372ec",
+  "implementationPullRequest": 10,
+  "bindingsCommit": "1b4353d3c82d25694b64d2a8b3b2360b29b62e9a",
+  "bindingsBlobSha": "5d6e1b14dc01d3a9eef85801482b945975cb23ff",
+  "journalCommit": "fd6298e135a89f3dfc7272979f310cd3b788214d",
+  "pausedAndDrainedBeforeMigration": true,
+  "restoredWorkflowStates": {
+    "pum-buffer-mondays.yml": "active",
+    "pum-health-monitor.yml": "active",
+    "pum-workflow-alerts.yml": "active",
+    "pum-reschedule.yml": "active"
+  },
+  "workflowIds": {
+    "publisher": 443992421,
+    "health": 446490262,
+    "failureAlerts": 446490265,
+    "migration": 449642846
+  },
+  "runs": {
+    "pushCi": 48761299697,
+    "pullRequestCi": 48761354225,
+    "migrationPreview": 48761601576,
+    "migrationLive": 48761721394,
+    "ordinaryLiveHealth": 48761938415,
+    "liveRefillAndJournal": 48762032733,
+    "postNotificationTest": 48762038303,
+    "roundNotificationTest": 48762116819,
+    "finalPublisherPreview": 48762290786,
+    "healthCompletionListener": 48762033735,
+    "finalPublisherCompletionListener": 48762367607
+  },
+  "migration": {
+    "confirmedEdits": 9,
+    "confirmedOriginalPostIds": 10,
+    "verifiedOriginalImages": 10,
+    "verifiedCommittedBindings": 10,
+    "observedAt": "2026-12-11T10:14:34.906Z",
+    "posts": [
+      {
+        "postId": "01",
+        "bufferPostId": "6b168e1ff8553fb1e8fb9102",
+        "beforeDueAt": "2026-12-14T02:00:00.000Z",
+        "dueAt": "2026-12-14T02:00:00.000Z",
+        "observedDueAt": "2026-12-14T02:00:00.000Z"
+      },
+      {
+        "postId": "02",
+        "bufferPostId": "6b168e1f7112d89e682712e9",
+        "beforeDueAt": "2026-12-21T02:00:00.000Z",
+        "dueAt": "2026-12-17T02:00:00.000Z",
+        "observedDueAt": "2026-12-17T02:00:00.000Z"
+      },
+      {
+        "postId": "03",
+        "bufferPostId": "6b168e204d9287d7b74c6778",
+        "beforeDueAt": "2026-12-28T02:00:00.000Z",
+        "dueAt": "2026-12-21T02:00:00.000Z",
+        "observedDueAt": "2026-12-21T02:00:00.000Z"
+      },
+      {
+        "postId": "04",
+        "bufferPostId": "6b168e214d9287d7b74c67b1",
+        "beforeDueAt": "2027-01-04T02:00:00.000Z",
+        "dueAt": "2026-12-24T02:00:00.000Z",
+        "observedDueAt": "2026-12-24T02:00:00.000Z"
+      },
+      {
+        "postId": "05",
+        "bufferPostId": "6b168e215d1f66e3f979e242",
+        "beforeDueAt": "2027-01-11T02:00:00.000Z",
+        "dueAt": "2026-12-28T02:00:00.000Z",
+        "observedDueAt": "2026-12-28T02:00:00.000Z"
+      },
+      {
+        "postId": "06",
+        "bufferPostId": "6b168e225d1f66e3f979e28b",
+        "beforeDueAt": "2027-01-18T02:00:00.000Z",
+        "dueAt": "2026-12-31T02:00:00.000Z",
+        "observedDueAt": "2026-12-31T02:00:00.000Z"
+      },
+      {
+        "postId": "07",
+        "bufferPostId": "6b168e23f8553fb1e8fb9275",
+        "beforeDueAt": "2027-01-25T02:00:00.000Z",
+        "dueAt": "2027-01-04T02:00:00.000Z",
+        "observedDueAt": "2027-01-04T02:00:00.000Z"
+      },
+      {
+        "postId": "08",
+        "bufferPostId": "6b168e235d1f66e3f979e2e1",
+        "beforeDueAt": "2027-02-01T02:00:00.000Z",
+        "dueAt": "2027-01-07T02:00:00.000Z",
+        "observedDueAt": "2027-01-07T02:00:00.000Z"
+      },
+      {
+        "postId": "09",
+        "bufferPostId": "6b168e247112d89e68271419",
+        "beforeDueAt": "2027-02-08T02:00:00.000Z",
+        "dueAt": "2027-01-11T02:00:00.000Z",
+        "observedDueAt": "2027-01-11T02:00:00.000Z"
+      },
+      {
+        "postId": "10",
+        "bufferPostId": "6b168e26f8553fb1e8fb9330",
+        "beforeDueAt": "2027-02-15T02:00:00.000Z",
+        "dueAt": "2027-01-14T02:00:00.000Z",
+        "observedDueAt": "2027-01-14T02:00:00.000Z"
+      }
+    ]
+  },
+  "healthReport": {
+    "schemaVersion": 2,
+    "campaignId": "pum-instagram-2026",
+    "checkedAt": "2026-12-11T10:16:03.126Z",
+    "windowClosed": false,
+    "complete": true,
+    "incidents": [],
+    "metrics": {
+      "inspectedPosts": 86,
+      "matchedPosts": 10,
+      "duePosts": 0,
+      "sentPosts": 0
+    },
+    "successes": []
+  },
+  "liveRefill": {
+    "inspectedPosts": 86,
+    "round": 1,
+    "matchedPosts": 10,
+    "freeSlots": 0,
+    "createdPosts": 0,
+    "overdue": 0,
+    "bindingsAlreadyRecorded": true,
+    "journalRecorded": true
+  },
+  "inboxTests": [
+    {
+      "kind": "post-success",
+      "issueNumber": 11,
+      "issueUrl": "https://github.com/awthedev-888/pum-content/issues/11",
+      "author": "github-actions[bot]",
+      "assignee": "awthedev-888",
+      "ownerMention": true,
+      "state": "closed",
+      "actualRecipientInboxMatch": true,
+      "reason": "mention",
+      "unreadWhenVerified": true,
+      "notificationUpdatedAt": "2026-12-11T10:17:09Z"
+    },
+    {
+      "kind": "round-success",
+      "issueNumber": 12,
+      "issueUrl": "https://github.com/awthedev-888/pum-content/issues/12",
+      "author": "github-actions[bot]",
+      "assignee": "awthedev-888",
+      "ownerMention": true,
+      "state": "closed",
+      "actualRecipientInboxMatch": true,
+      "reason": "mention",
+      "unreadWhenVerified": true,
+      "notificationUpdatedAt": "2026-12-11T10:17:34Z"
+    }
+  ],
+  "verification": {
+    "nodeTestsPassed": 205,
+    "nodeTestsFailed": 0,
+    "strictBatchCounts": [
+      10,
+      30
+    ],
+    "sourcePairs": 40,
+    "unchangedImageFiles": 40,
+    "unchangedCaptionFiles": 40,
+    "onlyCampaignFieldChanged": "posts[].dueAt (39 changed dates)",
+    "legacyJournalArchivedByteExact": true,
+    "independentReview": "approved after fixes"
+  },
+  "limits": [
+    "Live notification checks were clearly labelled simulations; no real post or round success was fabricated.",
+    "No campaign post was yet due at verification. Actual future success is notified after Buffer confirms delivery.",
+    "GitHub scheduled execution can be delayed; an outage cannot be reported by its own non-running monitor.",
+    "Device push and email depend on account preferences; actual GitHub Inbox receipt was verified.",
+    "Campaign API activity ends 30 April 2027 at 10:00 WITA, independently of successful publication."
+  ]
 }
