@@ -2,12 +2,14 @@ import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BufferClient, CAMPAIGN_WINDOW, loadCampaign, validateCampaign } from './refill-pum-buffer.mjs';
-import { healthIncident, makeHealthReport } from './pum-alert-contract.mjs';
+import { loadBindings, validateBindings } from './pum-buffer-bindings.mjs';
+import { healthIncident, healthSuccess, makeHealthReport } from './pum-alert-contract.mjs';
 
 const CLOSES_AT = Date.parse(CAMPAIGN_WINDOW.closesAt);
 const GRACE_MS = 30 * 60 * 1000;
 const MAX_REQUESTS = 6;
 const PAGE_SIZE = 100;
+const ROUND_SIZE = 10;
 const POST_STATUSES = ['draft', 'error', 'needs_approval', 'scheduled', 'sending', 'sent'];
 const OPEN_POST_STATUSES = ['scheduled', 'sending', 'sent'];
 const BUFFER_TIMESTAMP = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/;
@@ -93,7 +95,12 @@ function validateHistory(posts, channelId) {
   });
 }
 
-function evaluateHistory({ campaign, state, posts, now, graceMs }) {
+function indexBindings(bindings, campaign) {
+  const entries = bindings === undefined ? [] : validateBindings(bindings, campaign).posts;
+  return new Map(entries.map(binding => [binding.postId, binding]));
+}
+
+function evaluateHistory({ campaign, state, posts, now, graceMs, bindingsById }) {
   const checkedAt = now.toISOString();
   const incidents = [...state.incidents];
   if (!state.usable) return makeHealthReport({ checkedAt, complete: false, incidents }, campaign);
@@ -101,11 +108,15 @@ function evaluateHistory({ campaign, state, posts, now, graceMs }) {
   requireMetadata(Number.isFinite(graceMs) && graceMs >= 0);
   const history = validateHistory(posts, campaign.target.channelId);
   const metrics = { inspectedPosts: history.length, matchedPosts: 0, duePosts: 0, sentPosts: 0 };
+  const verifiedStatuses = new Map();
+  const successes = [];
 
   for (const entry of campaign.posts) {
     const due = Date.parse(entry.dueAt);
     const caption = normalizeCaption(entry.text);
-    const matches = history.filter(record => record.due === due || record.caption === caption);
+    const binding = bindingsById.get(entry.id);
+    const matches = history.filter(record =>
+      record.due === due || record.caption === caption || record.post.id === binding?.bufferPostId);
     const [match] = matches;
     const isDue = now.getTime() >= due;
     const overdue = now.getTime() >= due + graceMs;
@@ -121,27 +132,51 @@ function evaluateHistory({ campaign, state, posts, now, graceMs }) {
     }
 
     metrics.matchedPosts += 1;
-    if (match.post.status === 'error') {
+    const remotePost = match.post;
+    if (binding && remotePost.id !== binding.bufferPostId) {
+      incidents.push(healthIncident('post_configuration', entry));
+      continue;
+    }
+    if (remotePost.status === 'error') {
       incidents.push(healthIncident('post_failed', entry));
       continue;
     }
-    postMetadataComplete(match.post);
-    if (!isAutomaticFeedImage(match.post)) incidents.push(healthIncident('post_configuration', entry));
-    else if (match.post.status === 'sent') {
-      if (isDue) metrics.sentPosts += 1;
-    } else if (overdue) incidents.push(healthIncident('post_unconfirmed', entry));
+    postMetadataComplete(remotePost);
+    if (isDue && remotePost.status === 'sent') requireMetadata(binding !== undefined);
+    if (!isAutomaticFeedImage(remotePost) || (binding && remotePost.assets[0].id !== binding.assetId)) {
+      incidents.push(healthIncident('post_configuration', entry));
+      continue;
+    }
+    if (remotePost.status === 'sent') {
+      if (!isDue) continue;
+      metrics.sentPosts += 1;
+      successes.push(healthSuccess('post_sent', entry));
+    } else if (overdue) {
+      incidents.push(healthIncident('post_unconfirmed', entry));
+      continue;
+    }
+    if (binding) verifiedStatuses.set(entry.id, remotePost.status);
   }
 
-  return makeHealthReport({ checkedAt, incidents, metrics }, campaign);
+  for (let start = ROUND_SIZE; start < campaign.posts.length; start += ROUND_SIZE) {
+    const predecessors = campaign.posts.slice(0, start);
+    if (!predecessors.every(entry => verifiedStatuses.get(entry.id) === 'sent')) break;
+    const round = campaign.posts.slice(start, start + ROUND_SIZE);
+    if (round.every(entry => verifiedStatuses.has(entry.id))) {
+      successes.push(healthSuccess('round_queued', start / ROUND_SIZE + 1));
+    }
+  }
+  return makeHealthReport({ checkedAt, incidents, metrics, successes }, campaign);
 }
 
-export function evaluatePumHealth({ campaign, channel, posts, now = new Date(), graceMs = GRACE_MS }) {
+export function evaluatePumHealth({ campaign, channel, posts, bindings, now = new Date(), graceMs = GRACE_MS }) {
   if (now.getTime() >= CLOSES_AT) return closed(now);
   let state;
   try {
     validateLoadedCampaign(campaign);
     state = channelState(channel, campaign.target);
-    return evaluateHistory({ campaign, state, posts, now, graceMs });
+    const bindingsById = indexBindings(bindings, campaign);
+    return evaluateHistory({ campaign, state, posts, now, graceMs, bindingsById });
   } catch {
     return unavailable(now, state?.incidents);
   }
@@ -203,7 +238,7 @@ async function listHistory(request, organizationId, channelId) {
   } while (true);
 }
 
-export async function readPumHealth({ client, campaign, now, clock = () => now ?? new Date() } = {}) {
+export async function readPumHealth({ client, campaign, bindings, now, clock = () => now ?? new Date() } = {}) {
   const checkedAt = now ?? clock();
   if (checkedAt.getTime() >= CLOSES_AT) return closed(checkedAt);
   let requests = 0;
@@ -225,23 +260,28 @@ export async function readPumHealth({ client, campaign, now, clock = () => now ?
 
   try {
     validateLoadedCampaign(campaign);
+    const bindingsById = indexBindings(bindings, campaign);
     channel = await findChannel(request, campaign.target);
     const { organizationId, state } = channel;
     const posts = state.usable ? await listHistory(request, organizationId, campaign.target.channelId) : [];
     assertOpen();
-    return evaluateHistory({ campaign, state, posts, now: checkedAt, graceMs: GRACE_MS });
+    return evaluateHistory({ campaign, state, posts, now: checkedAt, graceMs: GRACE_MS, bindingsById });
   } catch {
     return observedClosure ? closed(observedClosure) : unavailable(checkedAt, channel?.state.incidents);
   }
 }
 
-export async function runHealthCheck({ root, client, now, clock = () => now ?? new Date(), campaignLoader = loadCampaign } = {}) {
+export async function runHealthCheck({
+  root, client, now, clock = () => now ?? new Date(), campaignLoader = loadCampaign, bindingsLoader = loadBindings,
+} = {}) {
   const checkedAt = now ?? clock();
   if (checkedAt.getTime() >= CLOSES_AT) return closed(checkedAt);
   try {
     const campaign = await campaignLoader({ root });
-    const effectiveClient = client ?? new BufferClient({ token: process.env.BUFFER_API_KEY, maxRequests: MAX_REQUESTS });
-    return await readPumHealth({ client: effectiveClient, campaign, now: checkedAt, clock });
+    validateLoadedCampaign(campaign);
+    const bindings = await bindingsLoader({ root, campaign });
+    const effectiveClient = client ?? new BufferClient({ token: process.env.BUFFER_API_KEY, maxRequests: MAX_REQUESTS, clock });
+    return await readPumHealth({ client: effectiveClient, campaign, bindings, now: checkedAt, clock });
   } catch {
     return unavailable(checkedAt);
   }

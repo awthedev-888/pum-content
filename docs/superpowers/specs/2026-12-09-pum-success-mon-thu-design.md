@@ -55,4 +55,4 @@ Save durable live verification and the new editorial calendar in the repository.
 
 ## Review and approval
 
-Prepared from the user's requested behaviour and the existing implementation. A fresh builder review passed; its asset-identity, workflow-draining, journal-retention and quota considerations are incorporated above. The first-date default and coordinated migration are implementation proposals, not additional user instructions. Pending user confirmation of this concrete design before implementation, as required by the invoked Superpowers brainstorming skill.
+Prepared from the user's requested behaviour and the existing implementation. A fresh builder review passed; its asset-identity, workflow-draining, journal-retention and quota considerations are incorporated above. The user approved this design and the 14 December 2026 start on 9 December 2026, explicitly instructing implementation. No additional design or execution approval is pending.

@@ -12,10 +12,23 @@ const script = fileURLToPath(new URL('../scripts/check-pum-health.mjs', import.m
 const channelId = '6a977f85065799be466f19c3';
 const early = new Date('2026-12-08T00:35:00.000Z');
 const deadline = new Date('2026-12-14T02:30:00.000Z');
-const closed = new Date('2027-09-14T02:00:00.000Z');
+const closed = new Date('2027-04-30T02:00:00.000Z');
 const campaign = await loadCampaign();
 const first = campaign.posts[0];
 const sentinel = 'private-remote-message-or-token';
+
+function bindingStore(entries = campaign.posts) {
+  return {
+    schemaVersion: 1,
+    campaignId: 'pum-instagram-2026',
+    posts: entries.map(entry => ({
+      postId: entry.id,
+      bufferPostId: 'buffer-' + entry.id,
+      assetId: 'asset-' + entry.id,
+      imageSha256: entry.imageSha256,
+    })),
+  };
+}
 
 function channel(overrides = {}) {
   return {
@@ -57,6 +70,7 @@ function incidentKeys(report) {
 function assertUnavailable(report) {
   assert.equal(report.complete, false);
   assert.equal(report.windowClosed, false);
+  assert.deepEqual(report.successes, []);
   assert.deepEqual(report.incidents, [{ key: 'monitor_unavailable', code: 'monitor_unavailable' }]);
   assert.ok(!JSON.stringify(report).includes(sentinel));
 }
@@ -75,7 +89,7 @@ function transport(responses) {
     if (reply instanceof Error) throw reply;
     return reply instanceof Response ? reply : json({ data: reply });
   };
-  return { calls, client: new BufferClient({ token: sentinel, fetchImpl }) };
+  return { calls, client: new BufferClient({ token: sentinel, fetchImpl, clock: () => early }) };
 }
 
 const organizations = (...ids) => ({ account: { organizations: ids.map(id => ({ id })) } });
@@ -108,13 +122,16 @@ test('an exact scheduled or sending post remains unconfirmed when overdue', asyn
 test('one exact automatic-feed image post is counted sent while unrelated history is ignored', async () => {
   const { evaluatePumHealth } = await api();
   const report = evaluatePumHealth({
-    campaign, channel: channel(), now: deadline,
+    campaign, channel: channel(), now: deadline, bindings: bindingStore(),
     posts: [oldPost(), post(first, { dueAt: '2026-12-14T10:00:00+08:00' })],
   });
   assert.equal(report.complete, true);
   assert.deepEqual(report.incidents, []);
   assert.deepEqual(report.metrics, { inspectedPosts: 2, matchedPosts: 1, duePosts: 1, sentPosts: 1 });
-  for (const privateValue of [first.text, sentinel, 'buffer-01', 'example.invalid']) {
+  assert.deepEqual(report.successes, [{
+    key: 'post_sent:01', code: 'post_sent', postId: '01', dueAt: '2026-12-14T02:00:00.000Z',
+  }]);
+  for (const privateValue of [first.text, sentinel, 'buffer-01', 'asset-01', first.imageSha256, 'example.invalid']) {
     assert.ok(!JSON.stringify(report).includes(privateValue));
   }
 });
@@ -130,8 +147,9 @@ test('the first scheduled round, with later rounds absent, is healthy before the
 
 test('a valid sent entry dated in the future does not increment sentPosts', async () => {
   const { evaluatePumHealth } = await api();
-  const report = evaluatePumHealth({ campaign, channel: channel(), posts: [post()], now: early });
+  const report = evaluatePumHealth({ campaign, channel: channel(), posts: [post()], now: early, bindings: bindingStore() });
   assert.equal(report.metrics.sentPosts, 0);
+  assert.deepEqual(report.successes, []);
   assert.equal(report.metrics.matchedPosts, 1);
 });
 
@@ -182,7 +200,7 @@ test('a nonautomatic, nonfeed, nonimage, multi-image or draft match is misconfig
     { status: 'draft' },
     { status: 'needs_approval' },
   ]) {
-    const report = evaluatePumHealth({ campaign, channel: channel(), posts: [post(first, change)], now: deadline });
+    const report = evaluatePumHealth({ campaign, channel: channel(), posts: [post(first, change)], now: deadline, bindings: bindingStore() });
     assert.equal(report.complete, true);
     assert.deepEqual(incidentKeys(report), ['post_configuration:01']);
     assert.equal(report.metrics.sentPosts, 0);
@@ -231,7 +249,7 @@ test('the pinned channel is selected from the correct organization and complete 
     page([oldPost()], true, 'second'),
     page([post()]),
   ]);
-  const report = await readPumHealth({ client: wire.client, campaign, now: deadline });
+  const report = await readPumHealth({ client: wire.client, campaign, now: deadline, bindings: bindingStore() });
   assert.equal(report.complete, true);
   assert.deepEqual(report.incidents, []);
   assert.equal(report.metrics.sentPosts, 1);
@@ -275,12 +293,12 @@ test('the sixth authenticated request may finish history, but never starts a sev
     page([], true, 'three'), page([], true, 'four'),
   ];
   const finished = transport([...prefix, page()]);
-  const complete = await readPumHealth({ client: finished.client, campaign, now: deadline });
+  const complete = await readPumHealth({ client: finished.client, campaign, now: deadline, bindings: bindingStore() });
   assert.equal(complete.complete, true);
   assert.equal(complete.metrics.sentPosts, 1);
   assert.equal(finished.calls.length, 6);
   const unfinished = transport([...prefix, page([], true, 'five')]);
-  const incomplete = await readPumHealth({ client: unfinished.client, campaign, now: deadline });
+  const incomplete = await readPumHealth({ client: unfinished.client, campaign, now: deadline, bindings: bindingStore() });
   assertUnavailable(incomplete);
   assert.equal(incomplete.metrics.sentPosts, 0);
   assert.equal(unfinished.calls.length, 6);
@@ -366,12 +384,13 @@ test('the campaign closes at the fixed timestamp with no source or external read
   assert.equal(loaded, false);
   assert.equal(wire.calls.length, 0);
   assert.deepEqual(report, {
-    schemaVersion: 1,
+    schemaVersion: 2,
     campaignId: 'pum-instagram-2026',
-    checkedAt: '2027-09-14T02:00:00.000Z',
+    checkedAt: '2027-04-30T02:00:00.000Z',
     windowClosed: true,
     complete: false,
     incidents: [],
+    successes: [],
     metrics: { inspectedPosts: 0, matchedPosts: 0, duePosts: 0, sentPosts: 0 },
   });
   assert.deepEqual(await readPumHealth({ now: closed }), report);
@@ -415,7 +434,7 @@ test('a fatal CLI output write fails with a safe diagnostic without the private 
 
 test('crossing the campaign close between pages prevents further Buffer requests', async () => {
   const { readPumHealth } = await api();
-  const beforeClose = new Date('2027-09-14T01:59:59.999Z');
+  const beforeClose = new Date('2027-04-30T01:59:59.999Z');
   const wire = transport([organizations('org-pum'), channels(channel()), page([post()], true, 'second')]);
   const report = await readPumHealth({
     client: wire.client, campaign, now: beforeClose,
@@ -425,5 +444,161 @@ test('crossing the campaign close between pages prevents further Buffer requests
   assert.equal(report.windowClosed, true);
   assert.equal(report.complete, false);
   assert.deepEqual(report.incidents, []);
-  assert.equal(report.checkedAt, '2027-09-14T02:00:00.000Z');
+  assert.equal(report.checkedAt, '2027-04-30T02:00:00.000Z');
+});
+
+
+test('a due sent post without a verified binding makes the read incomplete', async () => {
+  const { evaluatePumHealth } = await api();
+  for (const bindings of [undefined, bindingStore([]), bindingStore([campaign.posts[1]])]) {
+    assertUnavailable(evaluatePumHealth({
+      campaign, channel: channel(), posts: [post()], now: deadline, bindings,
+    }));
+  }
+  const wrongHash = bindingStore([first]);
+  wrongHash.posts[0].imageSha256 = campaign.posts[1].imageSha256;
+  assertUnavailable(evaluatePumHealth({
+    campaign, channel: channel(), posts: [post()], now: deadline, bindings: wrongHash,
+  }));
+});
+
+test('different Buffer post or asset IDs produce a configuration incident instead of publication evidence', async () => {
+  const { evaluatePumHealth } = await api();
+  for (const change of [
+    { id: 'unbound-buffer-post' },
+    { assets: [{ id: 'unbound-asset', mimeType: 'image/png' }] },
+  ]) {
+    const report = evaluatePumHealth({
+      campaign, channel: channel(), posts: [post(first, change)], now: deadline, bindings: bindingStore(),
+    });
+    assert.equal(report.complete, true);
+    assert.deepEqual(incidentKeys(report), ['post_configuration:01']);
+    assert.deepEqual(report.successes, []);
+    assert.equal(report.metrics.sentPosts, 0);
+  }
+});
+
+test('a pinned post with both its caption and time changed is a conflict', async () => {
+  const { evaluatePumHealth } = await api();
+  const report = evaluatePumHealth({
+    campaign, channel: channel(), now: deadline, bindings: bindingStore(),
+    posts: [post(first, { text: 'Edited in Buffer', dueAt: '2026-12-14T04:00:00.000Z' })],
+  });
+  assert.deepEqual(incidentKeys(report), ['post_conflict:01']);
+  assert.deepEqual(report.successes, []);
+});
+
+test('post evidence starts at the exact Thursday campaign slot', async () => {
+  const { evaluatePumHealth } = await api();
+  const input = {
+    campaign, channel: channel(), posts: [post(), post(campaign.posts[1])], bindings: bindingStore(),
+  };
+  const premature = evaluatePumHealth({ ...input, now: new Date('2026-12-17T01:59:59.999Z') });
+  assert.deepEqual(premature.successes.map(({ key }) => key), ['post_sent:01']);
+  const due = evaluatePumHealth({ ...input, now: new Date('2026-12-17T02:00:00.000Z') });
+  assert.deepEqual(due.successes[1], {
+    key: 'post_sent:02', code: 'post_sent', postId: '02', dueAt: '2026-12-17T02:00:00.000Z',
+  });
+});
+
+test('a complete round can be recovered after it begins, including sending and already sent posts', async () => {
+  const { evaluatePumHealth } = await api();
+  const posts = campaign.posts.slice(0, 20).map((entry, index) => post(entry, {
+    status: index <= 10 ? 'sent' : index === 11 ? 'sending' : 'scheduled',
+  }));
+  const report = evaluatePumHealth({
+    campaign, channel: channel(), posts, bindings: bindingStore(), now: new Date('2027-01-18T02:00:00.000Z'),
+  });
+  assert.equal(report.complete, true);
+  assert.deepEqual(report.incidents, []);
+  assert.equal(report.metrics.sentPosts, 11);
+  assert.deepEqual(report.successes.slice(-2), [
+    { key: 'post_sent:11', code: 'post_sent', postId: '11', dueAt: '2027-01-18T02:00:00.000Z' },
+    { key: 'round_queued:2', code: 'round_queued', round: 2 },
+  ]);
+  assert.equal(report.successes.length, 12);
+});
+
+test('a later round needs every predecessor and all ten verified entries with no premature sent or conflicts', async () => {
+  const { evaluatePumHealth } = await api();
+  const posts = campaign.posts.slice(0, 20)
+    .map((entry, index) => post(entry, { status: index < 10 ? 'sent' : 'scheduled' }));
+  const bindings = bindingStore();
+  const input = { campaign, channel: channel(), posts, bindings, now: new Date('2027-01-14T02:00:00.000Z') };
+  const complete = evaluatePumHealth(input);
+  assert.deepEqual(complete.successes.at(-1), { key: 'round_queued:2', code: 'round_queued', round: 2 });
+  const variants = [
+    { posts: posts.slice(0, 19) },
+    { posts: posts.slice(1) },
+    { now: new Date('2027-01-14T01:59:59.999Z') },
+    { posts: [...posts.slice(0, 19), { ...posts[19], status: 'sent' }] },
+    { posts: [...posts, { ...posts[19], id: 'duplicate-round-entry' }] },
+    { posts: [...posts.slice(0, 19), post(campaign.posts[19], {
+      status: 'scheduled', assets: [{ id: 'unbound-asset', mimeType: 'image/png' }],
+    })] },
+    { bindings: { ...bindings, posts: bindings.posts.slice(0, 19) } },
+  ];
+  for (const variant of variants) {
+    const report = evaluatePumHealth({ ...input, ...variant });
+    assert.equal(report.complete, true);
+    assert.ok(report.successes.every(({ code }) => code === 'post_sent'));
+  }
+});
+
+test('an overdue unsent entry prevents round success while verified post successes remain', async () => {
+  const { evaluatePumHealth } = await api();
+  const posts = campaign.posts.slice(0, 20).map((entry, index) => post(entry, {
+    status: index < 10 ? 'sent' : 'scheduled',
+  }));
+  const report = evaluatePumHealth({
+    campaign, channel: channel(), posts, bindings: bindingStore(), now: new Date('2027-01-18T02:30:00.000Z'),
+  });
+  assert.equal(report.complete, true);
+  assert.deepEqual(incidentKeys(report), ['post_unconfirmed:11']);
+  assert.equal(report.successes.length, 10);
+  assert.ok(report.successes.every(({ code }) => code === 'post_sent'));
+});
+
+test('a fully observed campaign recovers rounds two through four without a round one event', async () => {
+  const { evaluatePumHealth } = await api();
+  const report = evaluatePumHealth({
+    campaign, channel: channel(), posts: campaign.posts.map(entry => post(entry)),
+    bindings: bindingStore(), now: new Date('2027-04-29T02:00:00.000Z'),
+  });
+  assert.equal(report.successes.length, 43);
+  assert.deepEqual(report.successes.slice(-3).map(({ key }) => key), [
+    'round_queued:2', 'round_queued:3', 'round_queued:4',
+  ]);
+});
+
+test('runHealthCheck loads campaign bindings before any Buffer request and uses them as evidence', async () => {
+  const { runHealthCheck } = await api();
+  const wire = transport([organizations('org-pum'), channels(channel()), page([post()])]);
+  let loaded = false;
+  const report = await runHealthCheck({
+    root: '/fixture-root', now: deadline, client: wire.client,
+    campaignLoader: async () => campaign,
+    bindingsLoader: async ({ root, campaign: source }) => {
+      assert.equal(root, '/fixture-root');
+      assert.equal(source, campaign);
+      assert.equal(wire.calls.length, 0);
+      loaded = true;
+      return bindingStore([first]);
+    },
+  });
+  assert.equal(loaded, true);
+  assert.deepEqual(report.successes.map(({ key }) => key), ['post_sent:01']);
+});
+
+test('runHealthCheck never reads Buffer after the binding store loader fails', async () => {
+  const { runHealthCheck } = await api();
+  const wire = transport([]);
+  let loaded = false;
+  const report = await runHealthCheck({
+    now: deadline, client: wire.client, campaignLoader: async () => campaign,
+    bindingsLoader: async () => { loaded = true; throw new Error(sentinel); },
+  });
+  assert.equal(loaded, true);
+  assert.equal(wire.calls.length, 0);
+  assertUnavailable(report);
 });

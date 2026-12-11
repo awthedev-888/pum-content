@@ -13,18 +13,39 @@ const api = `https://api.github.com/repos/${repository}`;
 const owner = { login: 'awthedev-888', type: 'User' };
 const bot = { login: 'github-actions[bot]', type: 'Bot' };
 const now = new Date('2026-12-14T02:45:00.000Z');
-const closesAt = new Date('2027-09-14T02:00:00.000Z');
+const closesAt = new Date('2027-04-30T02:00:00.000Z');
 
 function report(incidents = [], complete = true) {
   return {
-    schemaVersion: 1, campaignId: 'pum-instagram-2026', checkedAt: now.toISOString(),
-    windowClosed: false, complete, incidents,
+    schemaVersion: 2, campaignId: 'pum-instagram-2026', checkedAt: now.toISOString(),
+    windowClosed: false, complete, incidents, successes: [],
     metrics: { inspectedPosts: 0, matchedPosts: 0, duePosts: 0, sentPosts: 0 },
   };
 }
 const disconnected = { key: 'buffer_disconnected', code: 'buffer_disconnected' };
 const unavailable = { key: 'monitor_unavailable', code: 'monitor_unavailable' };
 const disconnectMarker = '<!-- pum-cloud-alert:v1 health buffer_disconnected -->';
+const postSent = { key: 'post_sent:01', code: 'post_sent', postId: '01', dueAt: '2026-12-14T02:00:00.000Z' };
+const roundQueued = { key: 'round_queued:2', code: 'round_queued', round: 2 };
+const postSentMarker = '<!-- pum-cloud-alert:v1 success post_sent:01 -->';
+const roundQueuedMarker = '<!-- pum-cloud-alert:v1 success round_queued:2 -->';
+
+function successReport(options = {}) {
+  return {
+    ...report(), successes: [postSent],
+    metrics: { inspectedPosts: 1, matchedPosts: 1, duePosts: 1, sentPosts: 1 },
+    ...options,
+  };
+}
+
+function sentEvents(count) {
+  const day = 24 * 60 * 60 * 1000;
+  return Array.from({ length: count }, (_, index) => {
+    const postId = String(index + 1).padStart(2, '0');
+    const dueAt = new Date(Date.parse(postSent.dueAt) + (7 * Math.floor(index / 2) + 3 * (index % 2)) * day).toISOString();
+    return { key: `post_sent:${postId}`, code: 'post_sent', postId, dueAt };
+  });
+}
 
 function issue(number, body, { state = 'open', user = bot, assignees = [owner], ...extra } = {}) {
   return {
@@ -36,6 +57,7 @@ function issue(number, body, { state = 'open', user = bot, assignees = [owner], 
 
 function github({
   pages = [[]], omitAssignment = false, failWrite = false, failReopen = 0,
+  failClose = 0, loseCreateResponse = 0, loseCloseResponse = 0,
   loseCommentResponse = () => false, loseBodyResponse = () => false,
 } = {}) {
   const issues = pages.map(page => page.map(item => structuredClone(item)));
@@ -65,6 +87,10 @@ function github({
         title: body.title, assignees: omitAssignment ? [] : [owner],
       });
       issues.at(-1).push(created);
+      if (loseCreateResponse > 0) {
+        loseCreateResponse -= 1;
+        throw new Error('fixture create response lost');
+      }
       return Response.json(created, { status: 201 });
     }
     const match = /^\/(\d+)(\/comments)?$/.exec(relative);
@@ -86,6 +112,10 @@ function github({
       failReopen -= 1;
       throw new Error('fixture reopen request lost');
     }
+    if (body.state === 'closed' && failClose > 0) {
+      failClose -= 1;
+      throw new Error('fixture close request lost');
+    }
     if (body.state) {
       item.state = body.state;
       item.closed_at = body.state === 'closed' ? '2026-12-14T02:45:00Z' : null;
@@ -94,6 +124,10 @@ function github({
     if (Object.hasOwn(body, 'body')) {
       item.body = body.body;
       if (loseBodyResponse(item)) throw new Error('fixture issue body response lost');
+    }
+    if (body.state === 'closed' && loseCloseResponse > 0) {
+      loseCloseResponse -= 1;
+      throw new Error('fixture close response lost');
     }
     return Response.json(item);
   };
@@ -148,6 +182,157 @@ test('opens one issue in the fixed repository assigned to and mentioning the own
   assert.deepEqual(write.body.assignees, ['awthedev-888']);
   assert.match(write.body.body, /^<!-- pum-cloud-alert:v1 health buffer_disconnected -->\n/);
   assert.match(write.body.body, /@awthedev-888\b/);
+});
+
+test('delivers and closes a single assigned issue for each Buffer-confirmed post and round', async () => {
+  const checkedAt = new Date('2027-01-14T02:45:00.000Z');
+  const sent = sentEvents(10);
+  const alreadyDelivered = sent.slice(1).map(({ key }, index) =>
+    issue(index + 1, `<!-- pum-cloud-alert:v1 success ${key} -->`, { state: 'closed' }));
+  const fixture = github({ pages: [alreadyDelivered] });
+  const client = makeClient(GitHubAlertClient, fixture, { clock: () => checkedAt });
+  const observed = successReport({
+    checkedAt: checkedAt.toISOString(), successes: [...sent, roundQueued],
+    metrics: { inspectedPosts: 20, matchedPosts: 20, duePosts: 10, sentPosts: 10 },
+  });
+
+  await reconcileHealthAlerts({ client, report: observed, now: checkedAt });
+
+  const deliveredIssues = fixture.issues[0].slice(alreadyDelivered.length);
+  assert.equal(deliveredIssues.length, 2);
+  const [post, round] = deliveredIssues;
+  assert.equal(post.body.split('\n')[0], postSentMarker);
+  assert.equal(round.body.split('\n')[0], roundQueuedMarker);
+  assert.match(post.title, /postingan 01.*terkirim/i);
+  assert.match(post.body, /Buffer.*postingan 01.*terkirim/i);
+  assert.match(post.body, /2026-12-14T02:00:00.000Z.*UTC/);
+  assert.match(post.body, /Waktu pemeriksaan.*2027-01-14T02:45:00.000Z/i);
+  assert.match(round.title, /putaran 2.*Buffer/i);
+  assert.match(round.body, /Buffer.*10 postingan.*putaran 2/i);
+  assert.match(round.body, /Waktu pemeriksaan.*2027-01-14T02:45:00.000Z/i);
+  for (const delivered of [post, round]) {
+    assert.equal(delivered.state, 'closed');
+    assert.deepEqual(delivered.assignees, [owner]);
+    assert.equal(delivered.body.match(/@awthedev-888\b/g)?.length, 1);
+  }
+  assert.deepEqual(fixture.writes().map(request => request.method), ['POST', 'PATCH', 'POST', 'PATCH']);
+});
+
+test('exact closed bot success markers prevent repeats across reports and issue pages', async () => {
+  const fixture = github({ pages: [[], [issue(1, postSentMarker, { state: 'closed' })]] });
+  const client = makeClient(GitHubAlertClient, fixture);
+
+  await reconcileHealthAlerts({ client, report: successReport(), now });
+
+  assert.equal(fixture.writes().length, 0);
+  assert.equal(fixture.requests.length, 2);
+});
+
+test('human, pull request and misplaced success markers cannot suppress a real notification', async () => {
+  const fixture = github({ pages: [[
+    issue(1, postSentMarker, { user: owner }), issue(2, postSentMarker, { pull_request: {} }),
+    issue(3, 'Catatan\n' + postSentMarker), issue(4, postSentMarker + ' '),
+  ]] });
+
+  await reconcileHealthAlerts({ client: makeClient(GitHubAlertClient, fixture), report: successReport(), now });
+
+  assert.equal(fixture.issues[0][4].body.split('\n')[0], postSentMarker);
+  assert.equal(fixture.issues[0][4].state, 'closed');
+  assert.ok(fixture.issues[0].slice(0, 4).every(item => item.state === 'open'));
+});
+
+test('duplicate bot success markers fail safely after processing an independent health incident', async () => {
+  const fixture = github({ pages: [[issue(1, postSentMarker), issue(2, postSentMarker, { state: 'closed' })]] });
+
+  await assert.rejects(reconcileHealthAlerts({
+    client: makeClient(GitHubAlertClient, fixture), report: successReport({ incidents: [disconnected] }), now,
+  }), /multiple bot issues.*success marker/i);
+
+  assert.equal(fixture.issues[0][0].state, 'open');
+  assert.equal(fixture.issues[0][1].state, 'closed');
+  assert.equal(fixture.writes().length, 1);
+  assert.equal(fixture.issues[0][2].body.split('\n')[0], disconnectMarker);
+});
+
+for (const [options, expectedState, expectedReplayWrites] of [
+  [{ loseCreateResponse: 1 }, 'open', ['PATCH']],
+  [{ failClose: 1 }, 'open', ['PATCH']],
+  [{ loseCloseResponse: 1 }, 'closed', []],
+]) {
+  test(`a success scan recovers ${Object.keys(options)[0]} without a second notification`, async () => {
+    const fixture = github(options);
+    const client = makeClient(GitHubAlertClient, fixture);
+    const input = { client, report: successReport(), now };
+
+    await assert.rejects(reconcileHealthAlerts(input), /outcome is uncertain/i);
+    const [delivered] = fixture.issues[0];
+    assert.equal(delivered.state, expectedState);
+    const writesBeforeReplay = fixture.writes().length;
+
+    await reconcileHealthAlerts(input);
+    await reconcileHealthAlerts(input);
+
+    assert.deepEqual(fixture.writes().slice(writesBeforeReplay).map(request => request.method), expectedReplayWrites);
+    assert.equal(fixture.issues[0].length, 1);
+    assert.equal(delivered.state, 'closed');
+    assert.equal(delivered.body.match(/@awthedev-888\b/g)?.length, 1);
+    assert.equal(fixture.comments.size, 0);
+  });
+}
+
+test('an open success is assigned before being closed without a duplicate mention', async () => {
+  const fixture = github({ pages: [[issue(1, `${postSentMarker}\n\n@awthedev-888, Buffer mengonfirmasi postingan 01.`, { assignees: [] })]] });
+
+  await reconcileHealthAlerts({ client: makeClient(GitHubAlertClient, fixture), report: successReport(), now });
+
+  assert.deepEqual(fixture.writes().map(request => request.body), [
+    { state: 'open', assignees: ['awthedev-888'] }, { state: 'closed', state_reason: 'completed' },
+  ]);
+  assert.equal(fixture.issues[0][0].body.match(/@awthedev-888\b/g)?.length, 1);
+});
+
+test('resolves an existing open success before creating a newly observed success', async () => {
+  const checkedAt = new Date('2026-12-17T02:45:00.000Z');
+  const fixture = github({ pages: [[issue(1, `${postSentMarker}\n\n@awthedev-888, Buffer mengonfirmasi postingan 01.`)]] });
+  const second = { ...postSent, key: 'post_sent:02', postId: '02', dueAt: '2026-12-17T02:00:00.000Z' };
+
+  await reconcileHealthAlerts({
+    client: makeClient(GitHubAlertClient, fixture, { clock: () => checkedAt }), now: checkedAt,
+    report: successReport({ checkedAt: checkedAt.toISOString(), successes: [second, postSent],
+      metrics: { inspectedPosts: 2, matchedPosts: 2, duePosts: 2, sentPosts: 2 } }),
+  });
+
+  assert.deepEqual(fixture.writes().map(({ method }) => method), ['PATCH', 'POST', 'PATCH']);
+  assert.ok(fixture.writes()[0].url.pathname.endsWith('/issues/1'));
+});
+
+test('leaves a new success issue open when GitHub omits the owner assignment', async () => {
+  const fixture = github({ omitAssignment: true });
+
+  await assert.rejects(reconcileHealthAlerts({
+    client: makeClient(GitHubAlertClient, fixture), report: successReport(), now,
+  }), /assignment.*not.*confirmed/i);
+
+  assert.equal(fixture.issues[0][0].state, 'open');
+  assert.equal(fixture.issues[0][0].body.split('\n')[0], postSentMarker);
+  assert.deepEqual(fixture.writes().map(request => request.method), ['POST']);
+});
+
+test('a full campaign can backfill its 43 success notifications alongside failure recovery', async () => {
+  const checkedAt = new Date('2027-04-29T02:45:00.000Z');
+  const sent = sentEvents(40);
+  const fixture = github({ pages: [sent.map(({ postId }, index) => issue(index + 1, `<!-- pum-cloud-alert:v1 health post_unconfirmed:${postId} -->`)), []] });
+  const client = makeClient(GitHubAlertClient, fixture, { clock: () => checkedAt });
+  const rounds = [roundQueued, { ...roundQueued, key: 'round_queued:3', round: 3 }, { ...roundQueued, key: 'round_queued:4', round: 4 }];
+
+  await reconcileHealthAlerts({ client, now: checkedAt, report: successReport({
+    checkedAt: checkedAt.toISOString(), successes: [...sent, ...rounds],
+    metrics: { inspectedPosts: 40, matchedPosts: 40, duePosts: 40, sentPosts: 40 },
+  }) });
+
+  assert.equal(fixture.issues[1].length, 43);
+  assert.ok(fixture.issues.flat().every(item => item.state === 'closed'));
+  assert.ok(fixture.requests.length <= 160);
 });
 
 test('paginates through closed and open issues before reconciling and ignores PRs and imitation markers', async () => {
@@ -337,6 +522,74 @@ test('health dry-run defaults to no GitHub reads or writes, even with a real inc
   assert.equal(fixture.requests.length, 0);
 });
 
+test('health dry-run reports verified success keys without contacting GitHub', async t => {
+  const fixture = github();
+  const path = await jsonFixture(t, successReport({ incidents: [disconnected] }));
+
+  const result = await runAlertNotifier({
+    env: env({ PUM_HEALTH_REPORT: path, PUM_ALERT_DRY_RUN: 'true', GITHUB_TOKEN: undefined }),
+    fetchImpl: fixture.fetchImpl, now,
+  });
+
+  assert.deepEqual(result, {
+    status: 'dry-run', complete: true, incidentKeys: ['buffer_disconnected'], successKeys: ['post_sent:01'],
+  });
+  assert.equal(fixture.requests.length, 0);
+});
+
+test('untrusted success evidence leaves existing success issues untouched and emits no new successes', async () => {
+  const failures = [
+    { checkedAt: '2026-12-14T02:14:59.999Z' }, { checkedAt: '2026-12-14T02:50:00.001Z' },
+    { complete: false, incidents: [unavailable] }, { schemaVersion: 1 },
+    { successes: [{ ...postSent, dueAt: '2026-12-15T02:00:00.000Z' }] },
+    { successes: [roundQueued], metrics: report().metrics },
+  ];
+  for (const invalid of failures) {
+    const fixture = github({ pages: [[issue(1, postSentMarker)]] });
+    await reconcileHealthAlerts({
+      client: makeClient(GitHubAlertClient, fixture), report: successReport(invalid), now,
+    });
+    assert.equal(fixture.issues[0][0].state, 'open');
+    assert.equal(fixture.writes().length, 1);
+    assert.match(fixture.writes()[0].body.body, /health monitor_unavailable -->/);
+  }
+});
+
+test('the new campaign cutoff prevents a real success at expiry', async () => {
+  const fixture = github();
+  const result = await reconcileHealthAlerts({
+    client: makeClient(GitHubAlertClient, fixture, { clock: () => closesAt }), now: closesAt,
+    report: successReport({ checkedAt: new Date(closesAt - 1).toISOString() }),
+  });
+  assert.deepEqual(result, { status: 'expired' });
+  assert.equal(fixture.requests.length, 0);
+});
+
+test('a success observation timestamped at closure is rejected before the current clock reaches closure', async () => {
+  const fixture = github();
+  const justBeforeClosure = new Date(closesAt - 1);
+  await reconcileHealthAlerts({
+    client: makeClient(GitHubAlertClient, fixture, { clock: () => justBeforeClosure }), now: justBeforeClosure,
+    report: successReport({ checkedAt: closesAt.toISOString() }),
+  });
+
+  assert.equal(fixture.writes().length, 1);
+  assert.match(fixture.writes()[0].body.body, /health monitor_unavailable -->/);
+});
+
+test('a writer-only rerun cannot use a prior attempt to deliver a confirmed success', async t => {
+  const fixture = github();
+  const path = await jsonFixture(t, successReport());
+  const input = { env: env({ PUM_HEALTH_REPORT: path, GITHUB_RUN_ATTEMPT: '2' }), fetchImpl: fixture.fetchImpl, now };
+
+  await assert.rejects(runAlertNotifier(input), /fresh health observation required/i);
+  assert.equal(fixture.requests.length, 0);
+
+  await runAlertNotifier({ ...input, env: { ...input.env, PUM_HEALTH_PRODUCING_ATTEMPT: '2' } });
+  assert.equal(fixture.issues[0][0].body.split('\n')[0], postSentMarker);
+  assert.equal(fixture.issues[0][0].state, 'closed');
+});
+
 test('campaign closure skips all GitHub activity and leaves open incidents unresolved', async () => {
   const fixture = github({ pages: [[issue(1, disconnectMarker)]] });
 
@@ -384,6 +637,77 @@ test('a delivery test with unverified assignment does not claim success or close
 
   assert.equal(fixture.writes().length, 1);
   assert.equal(fixture.issues[0][0].state, 'open');
+});
+
+test('explicit success-format delivery tests have their own run marker and never emit real success', async t => {
+  const fixture = github();
+  const path = await jsonFixture(t, successReport());
+  const testEnv = env({ PUM_ALERT_TEST: 'true', GITHUB_EVENT_NAME: 'workflow_dispatch', PUM_HEALTH_REPORT: path });
+  await runAlertNotifier({ env: testEnv, fetchImpl: fixture.fetchImpl, now });
+  const input = { env: { ...testEnv, PUM_ALERT_TEST_KIND: 'success' }, fetchImpl: fixture.fetchImpl, now };
+
+  for (const untrusted of [{ PUM_ALERT_DRY_RUN: 'true' }, { GITHUB_EVENT_NAME: 'schedule' }]) {
+    const requestCount = fixture.requests.length;
+    await runAlertNotifier({ ...input, env: { ...input.env, ...untrusted } });
+    assert.equal(fixture.requests.length, requestCount);
+  }
+  const result = await runAlertNotifier(input);
+  await runAlertNotifier(input);
+
+  const [generic, delivered] = fixture.issues[0];
+  assert.equal(fixture.issues[0].length, 2);
+  assert.equal(generic.body.split('\n')[0], '<!-- pum-cloud-alert:v1 test 9999 -->');
+  assert.equal(delivered.body.split('\n')[0], '<!-- pum-cloud-alert:v1 test-success 9999 -->');
+  assert.match(delivered.title, /uji.*keberhasilan/i);
+  assert.match(delivered.body, /@awthedev-888\b/);
+  assert.doesNotMatch(delivered.body, /post_sent|round_queued/);
+  assert.deepEqual(delivered.assignees, [owner]);
+  assert.equal(delivered.state, 'closed');
+  assert.equal(result.issueUrl, `https://github.com/${repository}/issues/${delivered.number}`);
+});
+
+test('manual post and round simulations deliver distinct assigned and closed test issues once per run', async t => {
+  const fixture = github();
+  const path = await jsonFixture(t, successReport());
+  const testEnv = env({ PUM_ALERT_TEST: 'true', GITHUB_EVENT_NAME: 'workflow_dispatch', PUM_HEALTH_REPORT: path });
+  const formats = [
+    ['post-success', /uji.*post terbit/i],
+    ['round-success', /uji.*putaran/i],
+  ];
+  for (const [kind, title] of formats) {
+    const input = { env: { ...testEnv, PUM_ALERT_TEST_KIND: kind }, fetchImpl: fixture.fetchImpl, now };
+    const requestCount = fixture.requests.length;
+    for (const untrusted of [{ PUM_ALERT_DRY_RUN: 'true' }, { GITHUB_EVENT_NAME: 'schedule' }]) {
+      await runAlertNotifier({ ...input, env: { ...input.env, ...untrusted } });
+    }
+    assert.equal(fixture.requests.length, requestCount);
+
+    const result = await runAlertNotifier(input);
+    await runAlertNotifier(input);
+    const delivered = fixture.issues[0].at(-1);
+
+    assert.equal(result.status, 'delivery-test');
+    assert.equal(delivered.body.split('\n')[0], `<!-- pum-cloud-alert:v1 test-${kind} 9999 -->`);
+    assert.match(delivered.title, title);
+    assert.match(delivered.body, /simulasi/i);
+    assert.match(delivered.body, /@awthedev-888\b/);
+    assert.doesNotMatch(delivered.body, /post_sent|round_queued/);
+    assert.deepEqual(delivered.assignees, [owner]);
+    assert.equal(delivered.state, 'closed');
+    assert.equal(result.issueUrl, `https://github.com/${repository}/issues/${delivered.number}`);
+  }
+
+  assert.equal(fixture.issues[0].length, 2);
+  assert.deepEqual(fixture.writes().map(({ method }) => method), ['POST', 'PATCH', 'POST', 'PATCH']);
+});
+
+test('an unknown live delivery test kind is rejected before any GitHub request', async () => {
+  const fixture = github();
+  await assert.rejects(runAlertNotifier({
+    env: env({ PUM_ALERT_TEST: 'true', PUM_ALERT_TEST_KIND: 'unknown', GITHUB_EVENT_NAME: 'workflow_dispatch' }),
+    fetchImpl: fixture.fetchImpl, now,
+  }), /invalid PUM alert test kind/i);
+  assert.equal(fixture.requests.length, 0);
 });
 
 test('the listener CLI facade consumes its own webhook payload with a fixed target and owner', async t => {
