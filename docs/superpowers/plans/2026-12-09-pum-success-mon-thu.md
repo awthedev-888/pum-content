@@ -40,9 +40,9 @@ Interfaces:
 - `persistBufferBindings({env=process.env,now,fetchImpl})` in `record-pum-bindings.mjs`: fixed repo/main schedule|manual only; live only, positive run/attempt and `PUM_BINDINGS_PRODUCING_ATTEMPT` match, bounded local receipt from `PUM_BINDINGS_REPORT`, fresh <=30min/future<=5min. GET/PUT only fixed bindings file using contents API and SHA precondition; full validation/immutable merge, no retry on uncertain writes. Sources/campaign may be loaded locally; no Buffer access. CLI logs only added count/status.
 - Journal accepts exact original full window or new full window, never hybrid. New receipts use new window. Existing two legacy receipts stay unchanged, plus byte-exact archive. Existing retention stays80.
 
-- [ ] Write failing calendar/binding/receipt/history tests; observe red before implementation.
-- [ ] Implement interfaces and new dates; update existing legitimate schedule expectations without weakening safeguards.
-- [ ] Run focused test files green, source validator and full suite; report temporarily dependent failures precisely. Root owns staging/commits.
+- [x] Write failing calendar/binding/receipt/history tests; observe red before implementation.
+- [x] Implement interfaces and new dates; update existing legitimate schedule expectations without weakening safeguards.
+- [x] Run focused test files green, source validator and full suite; report temporarily dependent failures precisely. Root owns staging/commits.
 
 ## Task 2: Bounded health success evidence
 
@@ -56,8 +56,8 @@ Interfaces:
 - Sent event only for exact automatic feed single image and due passed. Complete later-round evidence requires all predecessors due and sent, every ten round entries exact bound scheduled/sending/sent, no premature sent or conflicts. Support history recovery even if a round has begun before health resumes.
 - Continue metadata-only API reads, six-query budget, same failure distinctions and expiry; no asset downloads/mutations.
 
-- [ ] Add failing evidence/schema/asset/partial/early-sent/calendar tests, then implement.
-- [ ] Run both focused files plus full suite; report dependency failures. Root owns staging/commits.
+- [x] Add failing evidence/schema/asset/partial/early-sent/calendar tests, then implement.
+- [x] Run both focused files plus full suite; report dependency failures. Root owns staging/commits.
 
 ## Task 3: GitHub success delivery
 
@@ -70,16 +70,18 @@ Interfaces:
 - Indonesian messages explicitly identify Buffer confirmation and canonical post/round; observation time is not invented Instagram publish time. No captions/raw remote data.
 - Add optional explicit manual `PUM_ALERT_TEST_KIND=success` branch to current delivery-test: clearly titled success-format **uji**, own run marker, assigned+mention+closed, never a real post/round success key. Existing generic test remains supported. Root wires input.
 
-- [ ] Red tests for sent/round delivery, persistent/replayed events, uncertain create/close, bad assignment, partial/stale reports, dry run and success-format test.
-- [ ] Implement; run focused and full suite, report dependency failures. Root owns commits.
+- [x] Red tests for sent/round delivery, persistent/replayed events, uncertain create/close, bad assignment, partial/stale reports, dry run and success-format test.
+- [x] Implement; run focused and full suite, report dependency failures. Root owns commits.
 
 ## Task 4: Migration, cloud integration, review and activation
 
 Owner: root. Files: new `scripts/migrate-pum-buffer-schedule.mjs`, `tests/migrate-pum-buffer-schedule.test.mjs`, `.github/workflows/pum-reschedule.yml`; update three existing YAMLs, workflow security tests and operational/calendar docs.
 
-- [ ] Test and implement pinned preflight for ten scheduled old/new dates, exact captions/images/settings, no unrelated active targets; ascending in-place `editPost` with ONLYid/mode/dueAt; targets future at every edit; uncertain results stop; reruns skip exact targets; final complete readback confirms all ten unchanged IDs/assets/settings with new dates. Export injectable `runScheduleMigration`; CLI dry defaulttrue, main-only cloud env, same finite window. Produce bounded before/after dates and binding receipt only after complete confirmation.
-- [ ] Wire daily refill and same-attempt bindings artifact to isolated journal writer; migration gets isolated binding writer. Add manual success-format test input. Update close guards/MonThu health cron; no new credential scopes.
-- [ ] Run all tests, strict batch/source validators, validate YAML and image/caption hash preservation. Independent review and fixes before deployment.
-- [ ] Push draft PR; CI; pause/drain publisher+health including old jobs; merge and run migration dry then live on main. Read back ten dates and publish verified bindings before restoring prior workflow states. Keep durable cutover evidence/recovery steps if interrupted.
-- [ ] Run ordinary live health, trusted completion listener, publisher preview and labelled success-format notification test; verify actual recipient Inbox. Do not induce or fake real post/round success.
-- [ ] Persist editorial calendar and live evidence; merge verification docs; confirm all cloud workflows active and final tests passing.
+- [x] Test and implement pinned preflight for ten scheduled old/new dates, exact captions/images/settings, no unrelated active targets; ascending in-place `editPost` with ONLYid/mode/dueAt; targets future at every edit; uncertain results stop; reruns skip exact targets; final complete readback confirms all ten unchanged IDs/assets/settings with new dates. Export injectable `runScheduleMigration`; CLI dry defaulttrue, main-only cloud env, same finite window. Produce bounded before/after dates and binding receipt only after complete confirmation.
+- [x] Wire daily refill and same-attempt bindings artifact to isolated journal writer; migration gets isolated binding writer. Add manual success-format test input. Update close guards/MonThu health cron; no new credential scopes.
+- [x] Run all tests, strict batch/source validators, validate YAML and image/caption hash preservation. Independent review and fixes before deployment.
+- [x] Push draft PR; CI; pause/drain publisher+health including old jobs; merge and run migration dry then live on main. Read back ten dates and publish verified bindings before restoring prior workflow states. Keep durable cutover evidence/recovery steps if interrupted.
+- [x] Run ordinary live health, trusted completion listener, publisher preview and labelled success-format notification test; verify actual recipient Inbox. Do not induce or fake real post/round success.
+- [x] Persist editorial calendar and live evidence; merge verification docs; confirm all cloud workflows active and final tests passing.
+
+Activation verified 11 December 2026; evidence: `docs/superpowers/verification/2026-12-11-pum-mon-thu.md`. Runtime/source checks and both actual Inbox simulations passed; final audit files are shipped together in the activation-record PR.

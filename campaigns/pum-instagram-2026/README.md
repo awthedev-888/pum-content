@@ -4,6 +4,8 @@ This finite campaign schedules forty images with their corresponding Bahasa Indo
 
 The **Monday/Thursday cutover** covers ten posts already queued in Buffer. Post 01 keeps its date and posts 02–10 move earlier in place. The cutover runbook covers the queue readback, durable evidence and recovery. [Schedule cutover and recovery](SCHEDULE-CUTOVER.md)
 
+**Activated and verified on 11 December 2026:** nine dates changed, ten preserved post/image identities and target dates confirmed, both success simulation notices matched the recipient's actual GitHub Inbox, and all four cloud workflows are active. [Live verification](../../docs/superpowers/verification/2026-12-11-pum-mon-thu.md) · [Durable cutover receipt](schedule-cutover-2026-12-11.json)
+
 Buffer is scheduled to publish one automatic feed image with its matching caption every **Monday and Thursday at 10:00 WITA (02:00 UTC)**, from **14 December 2026 to 29 April 2027**. The source batches are `batches/2026-12-07-pum-instagram/` (01–10) and `batches/2026-12-07-pum-instagram-30/` (11–40). Their approved image and caption bytes, hashes and order carry over to the new calendar. The pinned Buffer channel ID is `6a977f85065799be466f19c3` in timezone Asia/Makassar. [Editorial calendar](EDITORIAL-CALENDAR.csv) · [Campaign source manifest](campaign.json)
 
 | Round | Posts | First slot | Last slot |
