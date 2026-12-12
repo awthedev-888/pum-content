@@ -1,6 +1,6 @@
 # PUM Monday/Thursday cutover and success Inbox verification
 
-**Verified on 11 December 2026, Asia/Makassar.** The forty-post campaign now uses Mondays and Thursdays at **10:00 WITA**, beginning **14 December 2026**. The existing ten Buffer posts were verified and rescheduled in place. The thirty later posts remain ready in GitHub for three further complete rounds. GitHub Inbox success and failure automation is active without a running Mac or Codex session.
+**Verified on 11 December 2026, Asia/Makassar.** The forty-post campaign now uses Mondays and Thursdays at **10:00 WITA**, beginning **14 December 2026**. All ten queued Buffer posts were verified. Nine were rescheduled in place, and post 01 kept its date. The thirty later posts remain ready in GitHub for three further complete rounds. GitHub Inbox success and failure automation is active without a running Mac or Codex session.
 
 ## Schedule and original content
 
@@ -54,6 +54,6 @@ All four workflows were read back as **active**: publisher `443992421`, health `
 
 GitHub cannot self-report a total outage while its monitor is not running. Device push and email follow account preferences; this verification establishes actual GitHub Inbox receipt. Buffer's `sent` is provider-reported confirmation; direct Instagram verification or an unavailable actual publication timestamp is not claimed. No paid service, direct Meta credential or local recurring scheduler was introduced.
 
-The unchanged publisher still prints a historical hard-coded “original draft brand status: pending” summary line. Current metadata and the [approved Canva-kit audit](2026-12-08-pum-brand-kit-audit.md) record verified status within the accepted available-kit scope. That legacy text is not a new brand verdict.
+The publisher still prints a historical hard-coded “original draft brand status: pending” summary line. Current metadata and the [approved Canva-kit audit](2026-12-08-pum-brand-kit-audit.md) record verified status within the accepted available-kit scope. That legacy text is not a new brand verdict.
 
 Operational guide: [ALERTS.md](../../../campaigns/pum-instagram-2026/ALERTS.md). Recovery guide: [SCHEDULE-CUTOVER.md](../../../campaigns/pum-instagram-2026/SCHEDULE-CUTOVER.md).
