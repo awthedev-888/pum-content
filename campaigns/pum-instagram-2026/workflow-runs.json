@@ -91,6 +91,21 @@
         "lastDueAt": "2027-04-29T02:00:00.000Z",
         "closesAt": "2027-04-30T02:00:00.000Z"
       }
+    },
+    {
+      "runId": "49655226499",
+      "runAttempt": 1,
+      "runUrl": "https://github.com/awthedev-888/pum-content/actions/runs/49655226499",
+      "executedAt": "2026-12-15T21:46:25.340Z",
+      "sourceSha": "6de1f5422ff1eaa4682e1f91ab621cc9bcd5395d",
+      "event": "schedule",
+      "validateResult": "success",
+      "refillResult": "success",
+      "campaignWindow": {
+        "firstDueAt": "2026-12-14T02:00:00.000Z",
+        "lastDueAt": "2027-04-29T02:00:00.000Z",
+        "closesAt": "2027-04-30T02:00:00.000Z"
+      }
     }
   ]
 }
